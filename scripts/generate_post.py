@@ -23,7 +23,7 @@ from pathlib import Path
 API = "https://api.x.ai/v1/chat/completions"
 FLAG = "[À VÉRIFIER]"
 
-SYSTEM = """Tu écris des brouillons pour Plus de Millage, une chaîne YouTube et un balado québécois sur les véhicules électriques, animés par deux passionnés dont un ingénieur mécanique.
+SYSTEM = """Tu écris des brouillons pour Plus de Millage, une chaîne YouTube et un balado québécois sur les véhicules électriques, animés par deux ingénieurs passionnés, Alex (ingénieur mécanique) et Gabriel.
 Ton : clair, précis, français québécois, une pointe d'humour, jamais de jargon sans l'expliquer. Texte à la première personne du pluriel (« on »).
 
 Règles strictes :
