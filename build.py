@@ -112,19 +112,35 @@ def charger_articles():
     return articles
 
 
-def carte_article(a, prefixe):
+def vignette_article(a, racine):
+    """Style de miniature : image de l'article, sinon miniature YouTube de sa vidéo, sinon dégradé."""
+    c1, c2 = GRADIENTS[a["date"].toordinal() % len(GRADIENTS)]
+    style = ""
+    image = a["meta"].get("image")
+    vid = youtube_id(a["corps"])
+    if image:
+        style += "--img:url('%s%s');" % (racine, esc(image))
+    elif vid:
+        style += "--img:url('https://i.ytimg.com/vi/%s/maxresdefault.jpg');" % vid
+    if vid:
+        style += "--img2:url('https://i.ytimg.com/vi/%s/mqdefault.jpg');" % vid
+    return style + "--c1:%s;--c2:%s" % (c1, c2)
+
+
+def carte_article(a, prefixe, racine):
     return ('        <a class="post" href="%s%s/">\n'
+            '          <div class="thumb" style="%s"></div>\n'
             '          <span class="tag">%s</span>\n'
             '          <h3>%s</h3>\n'
             '          <p>%s</p>\n'
-            '        </a>' % (prefixe, esc(a["slug"]), date_fr(a["date"]),
+            '        </a>' % (prefixe, esc(a["slug"]), vignette_article(a, racine), date_fr(a["date"]),
                               esc(a["meta"]["titre"]), esc(a["meta"].get("resume", ""))))
 
 
 def section_accueil(articles):
     if not articles:
         return ""
-    cartes = "\n".join(carte_article(a, "blog/") for a in articles[:3])
+    cartes = "\n".join(carte_article(a, "blog/", "") for a in articles[:3])
     return ('  <section id="blogue" style="padding-top:0">\n'
             '    <div class="wrap">\n'
             '      <div class="head">\n'
@@ -162,8 +178,19 @@ def gabarit_page(index_html, titre, description, racine, contenu):
         entete, corriger(haut), contenu, corriger(bas))
 
 
+def integrer_videos(corps):
+    def remplacer(m):
+        vid = youtube_id(m.group(1))
+        if not vid:
+            return m.group(0)
+        return ('<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/%s" '
+                'title="Vidéo YouTube" loading="lazy" allowfullscreen '
+                'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>' % vid)
+    return re.sub(r"^\[[^\]]*\]\((https?://(?:www\.)?(?:youtube\.com|youtu\.be)/[^)\s]+)\)[ \t]*$", remplacer, corps, flags=re.M)
+
+
 def page_article(a, index_html):
-    corps = markdown.markdown(a["corps"], extensions=["extra", "sane_lists"])
+    corps = markdown.markdown(integrer_videos(a["corps"]), extensions=["extra", "sane_lists"])
     note = ""
     if a["meta"].get("ia", "").lower() in ("true", "oui", "1"):
         note = ('<p class="notice">Cet article a été rédigé avec l’aide de l’IA, '
@@ -182,7 +209,7 @@ def page_article(a, index_html):
 
 def page_liste(articles, index_html):
     if articles:
-        cartes = "\n".join(carte_article(a, "") for a in articles)
+        cartes = "\n".join(carte_article(a, "", "../") for a in articles)
         liste = '<div class="posts">\n%s\n      </div>' % cartes
     else:
         liste = '<p style="color:var(--muted)">Aucun article pour le moment.</p>'
