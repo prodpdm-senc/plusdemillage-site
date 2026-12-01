@@ -1,0 +1,30 @@
+[
+  {
+    "titre": "Simulateur Défi 500 km : de LaSalle à Lévis",
+    "type": "Outil",
+    "description": "La formule de notre défi, pour estimer le trajet avec le véhicule de votre choix.",
+    "url": "https://simulateur.plusdemillage.com",
+    "image": "img/simulateur-defi-500km.jpg"
+  },
+  {
+    "titre": "Porsche Macan GTS électrique : l’essai de Gabriel",
+    "type": "Essai",
+    "description": "Le Macan GTS au volant, et le détour qu’il aimerait bien refaire.",
+    "url": "https://www.youtube.com/@PlusdeMillage/videos",
+    "image": "img/porsche-macan-gts.jpg"
+  },
+  {
+    "titre": "Kia EV5 : notre premier contact",
+    "type": "Premier contact",
+    "description": "Un VUS compact entièrement électrique, vu de près pour la première fois.",
+    "url": "https://www.youtube.com/@PlusdeMillage/videos",
+    "image": "img/kia-ev5.jpg"
+  },
+  {
+    "titre": "Mitsubishi Eclipse Sportback 2027",
+    "type": "Premières impressions",
+    "description": "Nos premières impressions sur le modèle 2027.",
+    "url": "https://www.youtube.com/@PlusdeMillage/videos",
+    "image": "img/mitsubishi-eclipse-sportback.jpg"
+  }
+]
