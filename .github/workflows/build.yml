@@ -1,0 +1,45 @@
+name: Reconstruire le site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos.json"
+      - "posts/**"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reconstruction
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer la dépendance
+        run: pip install markdown
+
+      - name: Reconstruire index.html et blog/
+        run: python build.py
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien à changer."
+          else
+            git commit -m "Reconstruction automatique du site"
+            git push
+          fi

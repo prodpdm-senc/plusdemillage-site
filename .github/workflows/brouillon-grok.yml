@@ -1,0 +1,54 @@
+name: Brouillon d'article (Grok)
+
+# Déclenchement manuel : Actions → « Brouillon d'article (Grok) » → Run workflow.
+# Le brouillon arrive dans une pull request. Rien n'est publié avant que vous la fusionniez.
+on:
+  workflow_dispatch:
+    inputs:
+      sujet:
+        description: "Sujet de l'article"
+        required: true
+        type: string
+      consignes:
+        description: "Faits, chiffres vérifiés et angle à utiliser (tout le reste sera marqué [À VÉRIFIER])"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  brouillon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Générer le brouillon avec Grok
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
+          SUJET: ${{ inputs.sujet }}
+          CONSIGNES: ${{ inputs.consignes }}
+        run: python scripts/generate_post.py
+
+      - name: Ouvrir la pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          POST="$(cat post_path.txt)"
+          NOM="$(basename "$POST" .md)"
+          BRANCHE="brouillon/$NOM"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCHE"
+          git add "$POST"
+          git commit -m "Brouillon d'article : $NOM"
+          git push origin "$BRANCHE"
+          gh pr create --base main --head "$BRANCHE" \
+            --title "Brouillon : $NOM" --body-file pr_body.md
