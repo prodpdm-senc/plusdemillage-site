@@ -2,6 +2,7 @@
 titre: Quand tu peux avoir un moteur de corvette...
 date: 2021-09-18
 auteur: Plus de Millage
+image: img/blog/2021-gmc-sierra-denali.jpg
 resume: La semaine dernière, nous avons eu l'opportunité d'essayer le GMC Sierra Denali 2021.
 ---
 
