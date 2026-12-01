@@ -61,8 +61,7 @@ python build.py
 ```
 
 ## À compléter dans index.html
-- Liens des pages Courbes de recharge, Dashboard énergétique et Confidentialité (adresses provisoires)
-- Liens Instagram et X (actuellement `#`)
+- - Liens Instagram et X (actuellement `#`)
 - Lien du balado (Spotify / Apple Podcasts) si disponible
 
 ## Mise en ligne
