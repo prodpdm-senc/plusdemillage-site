@@ -9,4 +9,4 @@ La semaine dernière, nous avons eu l'opportunité d'essayer le GMC Sierra Denal
 
 <iframe src="https://open.spotify.com/embed/episode/2kiepcotL3VqMawL9AsMY9?theme=0" width="100%" height="232" frameBorder="0" allowtransparency="true" allow="encrypted-media"></iframe>
 
-![](https://static.wixstatic.com/media/a1661b_23f87d05a444462a9b0609e1e572da12~mv2.jpg)
+![GMC Sierra Denali 2021](../../img/blog/2021-gmc-sierra-denali.jpg)
