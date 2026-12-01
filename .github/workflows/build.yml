@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "videos.json"
+      - "i18n/**"
+      - "index.html"
       - "posts/**"
       - "build.py"
   schedule:
