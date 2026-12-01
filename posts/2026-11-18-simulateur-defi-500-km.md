@@ -2,6 +2,7 @@
 titre: Simulateur Défi 500 km : de LaSalle à Lévis
 date: 2026-11-18
 auteur: Plus de Millage
+image: img/simulateur-defi-500km.jpg
 resume: Nous mettons en ligne le Simulateur Défi 500 km.
 ---
 
