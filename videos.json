@@ -1,30 +1,22 @@
 [
   {
-    "titre": "Simulateur Défi 500 km : de LaSalle à Lévis",
-    "type": "Outil",
-    "description": "La formule de notre défi, pour estimer le trajet avec le véhicule de votre choix.",
-    "url": "https://simulateur.plusdemillage.com",
-    "image": "img/simulateur-defi-500km.jpg"
+    "titre": "Jusqu'où peut aller le Hyundai Kona 2026 ? Le test réel",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=DFpOsLVjT7M"
   },
   {
-    "titre": "Porsche Macan GTS électrique : l’essai de Gabriel",
-    "type": "Essai",
-    "description": "Le Macan GTS au volant, et le détour qu’il aimerait bien refaire.",
-    "url": "https://www.youtube.com/@PlusdeMillage/videos",
-    "image": "img/porsche-macan-gts.jpg"
+    "titre": "Autonomie des VÉ : pourquoi vous ne l'atteignez (presque) jamais",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=LND-uDXjgCU"
   },
   {
-    "titre": "Kia EV5 : notre premier contact",
-    "type": "Premier contact",
-    "description": "Un VUS compact entièrement électrique, vu de près pour la première fois.",
-    "url": "https://www.youtube.com/@PlusdeMillage/videos",
-    "image": "img/kia-ev5.jpg"
+    "titre": "Le Nissan Rogue PHEV 2026 n'existera qu'un an : faut-il l'acheter ?",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=Mf4FRFwOqK0"
   },
   {
-    "titre": "Mitsubishi Eclipse Sportback 2027",
-    "type": "Premières impressions",
-    "description": "Nos premières impressions sur le modèle 2027.",
-    "url": "https://www.youtube.com/@PlusdeMillage/videos",
-    "image": "img/mitsubishi-eclipse-sportback.jpg"
+    "titre": "Le nouveau Scion Kei-01 est INTERDIT au Canada!",
+    "type": "Vidéo",
+    "url": "https://www.youtube.com/watch?v=IybN30iuUE0"
   }
 ]
