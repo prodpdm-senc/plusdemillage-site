@@ -5,8 +5,8 @@ Ce dépôt est le site de Plus de Millage (chaîne YouTube et balado québécois
 ## Interdits (sans exception)
 
 - Ne jamais pousser sur `main`. Ne jamais fusionner une pull request.
-- Ne modifier que le fichier de l'article, dans `posts/`. Rien d'autre : ni `index.html`, ni `blog/`, ni `post/`, ni `build.py`, ni `.github/`, ni `videos.json`.
-- Ne jamais utiliser `git add -A` ni `git add .` : ajouter le fichier de l'article par son nom.
+- Ne modifier que les deux fichiers de l'article : la version française dans `posts/` et la version anglaise dans `posts/en/`. Rien d'autre : ni `index.html`, ni `blog/`, ni `en/`, ni `post/`, ni `i18n/`, ni `build.py`, ni `.github/`, ni `videos.json`.
+- Ne jamais utiliser `git add -A` ni `git add .` : ajouter les fichiers de l'article par leur nom.
 - Ne jamais modifier ni supprimer un article existant.
 - Ne jamais écrire de clé, de mot de passe ni de secret dans un fichier.
 
@@ -14,10 +14,11 @@ Ce dépôt est le site de Plus de Millage (chaîne YouTube et balado québécois
 
 1. `git checkout main && git pull`, puis une nouvelle branche `article/<titre-court>`.
 2. Créer `posts/AAAA-MM-JJ-titre-court.md` : date d'aujourd'hui, titre court en minuscules, sans accents, sans espaces (tirets).
-3. Écrire l'article (voir le format et les règles ci-dessous).
-4. `git add posts/<le-fichier>.md`, commit, push de la branche.
-5. `gh pr create --base main --title "Brouillon : <titre>"` avec une description qui liste : le sujet, les faits fournis par Alex, le nombre de `[À VÉRIFIER]` restants.
-6. Dire à Alex que la pull request est prête à relire. Ne rien fusionner.
+3. Écrire l'article en français (voir le format et les règles ci-dessous).
+4. Écrire la version anglaise dans `posts/en/`, sous le **même nom de fichier** (voir « Version anglaise »).
+5. `git add posts/<le-fichier>.md posts/en/<le-fichier>.md`, commit, push de la branche.
+6. `gh pr create --base main --title "Brouillon : <titre>"` avec une description qui liste : le sujet, les faits fournis par Alex, le nombre de `[À VÉRIFIER]` restants.
+7. Dire à Alex que la pull request est prête à relire. Ne rien fusionner.
 
 Ne pas construire le site : GitHub le reconstruit tout seul après la fusion.
 
@@ -58,6 +59,17 @@ Donc :
 - N'ajoute **pas** de champ `image:` dans l'en-tête et ne télécharge, ne génère et ne copie **aucune** image : la miniature vient de YouTube.
 - Utilise le lien tel qu'Alex le donne. N'invente jamais un identifiant de vidéo. Si Alex n'a pas donné de lien, n'en mets pas : la carte aura simplement le dégradé du site, et dis-le-lui dans la pull request.
 - Ne mets qu'une seule vidéo par article.
+
+## Version anglaise
+
+Chaque article existe en deux langues. Le fichier anglais porte le même nom que le français et se trouve dans `posts/en/`.
+
+- Même en-tête, mêmes clés (`titre`, `date`, `auteur`, `resume`, `ia` si présent), avec en plus `traduit_par_ia: true` : le site affiche alors « This article was translated from French with the help of AI. » (Alex le retire une fois la traduction relue.)
+- Traduis fidèlement : mêmes chiffres, mêmes faits, mêmes liens, même ligne `[Video](…)`. N'ajoute rien, n'enlève rien. Les `[À VÉRIFIER]` restent tels quels dans les deux versions.
+- Anglais canadien (colour, litre, kilometre, neighbourhood). « Nous » devient « we ».
+- Vocabulaire : « Défi 500 km » devient « 500 km Challenge »; VÉ devient EV; RNCan devient NRCan; PDSF devient MSRP; « thermopompe » devient « heat pump »; « Superchargeur » devient « Supercharger ». Les noms de marques, de modèles et de réseaux (Circuit électrique, Sprint) ne se traduisent pas.
+- Montants : « 46 048 $ » devient « $46,048 »; unités : « lb-pi » devient « lb-ft ».
+- Image locale dans un article anglais : chemin depuis la racine, `![description](/img/blog/nom.jpg)` (et non `../../img/…`).
 
 ## Règles de rédaction
 

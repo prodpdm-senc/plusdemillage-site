@@ -8,7 +8,10 @@ Une petite étape de construction (`build.py`) remplit l'accueil et le blogue à
 |---|---|
 | `index.html` | Page d'accueil (logo et favicon intégrés). Les zones `<!-- VIDEOS -->`, `<!-- POSTS -->` et `<!-- BLOGNAV -->` sont remplies par `build.py` : ne pas les modifier à la main |
 | `videos.json` | Liste de secours des vidéos de l'accueil (utilisée seulement si YouTube ne répond pas) |
-| `posts/` | Les articles du blogue (un fichier Markdown par article) |
+| `posts/` | Les articles du blogue en français (un fichier Markdown par article) |
+| `posts/en/` | Les mêmes articles en anglais, **même nom de fichier** |
+| `i18n/` | `accueil_en.json` (textes de l'accueil anglais) et `videos_en.json` (titres de vidéos en anglais) |
+| `en/` | Version anglaise du site, **générée** : ne pas modifier à la main |
 | `blog/` | Pages du blogue, **générées** : ne pas modifier à la main |
 | `build.py` | Construit les cartes, le blogue et le fil « Derniers articles » |
 | `scripts/generate_post.py` | Brouillon d'article avec Grok (voir plus bas) |
@@ -22,6 +25,13 @@ de la chaîne et se reconstruit seul s'il y a du nouveau. Pour forcer la mise à
 → Run workflow.
 
 `videos.json` ne sert que de secours si YouTube ne répond pas. Le blogue est indépendant de cette section.
+
+## 1b. Version anglaise
+Le site est bilingue : français à la racine, anglais sous `/en/`, avec un bouton FR/EN dans l'en-tête qui mène à la page jumelle.
+
+- **Article** : même nom de fichier dans `posts/en/` (mêmes clés d'en-tête, plus `traduit_par_ia: true` tant que la traduction n'est pas relue). Un article sans version anglaise n'apparaît que sur le site français.
+- **Titre d'une vidéo** : ajouter `"IDVIDEO": "English title"` dans `i18n/videos_en.json` (l'identifiant est la fin du lien YouTube). Sans entrée, le titre reste en français sur la page anglaise.
+- **Textes de l'accueil** : `i18n/accueil_en.json` (paires « texte français exact », « texte anglais »). Si on modifie un texte français de `index.html`, la construction affiche un AVERTISSEMENT avec la phrase à mettre à jour, et ce passage reste en français sur la page anglaise (le site n'est pas bloqué).
 
 ## 2. Publier un article
 Voir `posts/LISEZ-MOI.md`. En résumé : copier `posts/_exemple.md`, le renommer

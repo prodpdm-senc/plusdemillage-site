@@ -1,0 +1,182 @@
+[
+ [
+  "<html lang=\"fr-CA\">",
+  "<html lang=\"en\">"
+ ],
+ [
+  "<meta name=\"description\" content=\"Essais de véhicules électriques au Québec : consommation réelle, recharge et autonomie en hiver.\">",
+  "<meta name=\"description\" content=\"Electric vehicle tests in Quebec: real-world consumption, charging and winter range.\">"
+ ],
+ [
+  "<nav aria-label=\"Navigation principale\">",
+  "<nav aria-label=\"Main navigation\">"
+ ],
+ [
+  "aria-label=\"Plus de Millage, accueil\"",
+  "aria-label=\"Plus de Millage, home\""
+ ],
+ [
+  "<a href=\"#videos\">Vidéos</a>",
+  "<a href=\"#videos\">Videos</a>"
+ ],
+ [
+  "<a href=\"#outils\">Outils</a>",
+  "<a href=\"#outils\">Tools</a>"
+ ],
+ [
+  "<a href=\"#a-propos\">À propos</a>",
+  "<a href=\"#a-propos\">About</a>"
+ ],
+ [
+  ">S’abonner</a>",
+  ">Subscribe</a>"
+ ],
+ [
+  "aria-label=\"Passer au thème clair\" data-label-light=\"Passer au thème clair\" data-label-dark=\"Passer au thème sombre\"",
+  "aria-label=\"Switch to light theme\" data-label-light=\"Switch to light theme\" data-label-dark=\"Switch to dark theme\""
+ ],
+ [
+  "<span class=\"eyebrow\">Essais de véhicules électriques au Québec</span>",
+  "<span class=\"eyebrow\">Electric vehicle tests in Quebec</span>"
+ ],
+ [
+  "<h1>Des chiffres <em>réels</em>, pas ceux de la fiche technique.</h1>",
+  "<h1><em>Real-world</em> numbers, not the spec sheet’s.</h1>"
+ ],
+ [
+  "Consommation, recharge, autonomie en hiver : on roule les véhicules électriques sur nos routes, dans notre climat, puis on vous donne ce qu’on a mesuré.",
+  "Consumption, charging, winter range: we drive electric vehicles on our roads, in our climate, then tell you what we measured."
+ ],
+ [
+  ">Voir les derniers essais</a>",
+  ">See the latest tests</a>"
+ ],
+ [
+  ">Essayer le simulateur</a>",
+  ">Try the simulator</a>"
+ ],
+ [
+  "aria-label=\"Défi 500 km\"",
+  "aria-label=\"500 km Challenge\""
+ ],
+ [
+  "<span>Défi 500 km</span><span>LaSalle ⇄ Lévis</span>",
+  "<span>500 km Challenge</span><span>LaSalle ⇄ Lévis</span>"
+ ],
+ [
+  "aria-label=\"Trajet aller-retour de LaSalle à Lévis\"",
+  "aria-label=\"Round trip from LaSalle to Lévis\""
+ ],
+ [
+  "Un aller-retour, une seule question : votre véhicule y arrive-t-il ? Entrez le vôtre et estimez le trajet.",
+  "One round trip, one question: can your vehicle make it? Enter yours and estimate the trip."
+ ],
+ [
+  "Ouvrir le simulateur →",
+  "Open the simulator →"
+ ],
+ [
+  "<h3>Consommation réelle</h3><p>Mesurée sur route, pas calculée en laboratoire.</p>",
+  "<h3>Real-world consumption</h3><p>Measured on the road, not calculated in a lab.</p>"
+ ],
+ [
+  "<h3>Recharge</h3><p>Puissance, durée et courbes sur de vraies bornes.</p>",
+  "<h3>Charging</h3><p>Power, duration and curves at real chargers.</p>"
+ ],
+ [
+  "<h3>Autonomie en hiver</h3><p>Ce qu’il reste quand il fait −20 °C.</p>",
+  "<h3>Winter range</h3><p>What’s left when it’s −20 °C.</p>"
+ ],
+ [
+  "<span class=\"eyebrow\">Derniers essais</span><h2>À l’écran cette semaine</h2>",
+  "<span class=\"eyebrow\">Latest tests</span><h2>On screen this week</h2>"
+ ],
+ [
+  ">Toutes les vidéos</a>",
+  ">All videos</a>"
+ ],
+ [
+  "<span class=\"eyebrow\">Nos outils</span><h2>Faites vos propres calculs</h2>",
+  "<span class=\"eyebrow\">Our tools</span><h2>Run your own numbers</h2>"
+ ],
+ [
+  "<h3>Simulateur Défi 500 km</h3>",
+  "<h3>500 km Challenge simulator</h3>"
+ ],
+ [
+  "Estimez si votre véhicule complète le trajet LaSalle–Lévis et retour.",
+  "Estimate whether your vehicle completes the LaSalle–Lévis round trip."
+ ],
+ [
+  "<span class=\"go\">Ouvrir →</span>",
+  "<span class=\"go\">Open →</span>"
+ ],
+ [
+  "<h3>Courbes de recharge</h3>",
+  "<h3>Charging curves</h3>"
+ ],
+ [
+  "Comparez la vitesse de recharge des véhicules que nous avons testés.",
+  "Compare the charging speed of the vehicles we’ve tested."
+ ],
+ [
+  "<span class=\"go\">Comparer →</span>",
+  "<span class=\"go\">Compare →</span>"
+ ],
+ [
+  "<h3>Tableau de bord énergétique</h3>",
+  "<h3>Energy dashboard</h3>"
+ ],
+ [
+  "La production et la demande d’électricité au Canada, en direct.",
+  "Electricity production and demand in Canada, live."
+ ],
+ [
+  "<span class=\"go\">Consulter →</span>",
+  "<span class=\"go\">View →</span>"
+ ],
+ [
+  "<span class=\"eyebrow\">À propos</span>",
+  "<span class=\"eyebrow\">About</span>"
+ ],
+ [
+  "<h2 style=\"margin-top:12px\">Deux passionnés, une même question</h2>",
+  "<h2 style=\"margin-top:12px\">Two enthusiasts, one question</h2>"
+ ],
+ [
+  "<p><strong>Alex et Gabriel</strong>, tous deux ingénieurs, animent Plus de Millage, une chaîne et un balado québécois sur les véhicules électriques. Alex, ingénieur mécanique, aime comprendre pourquoi un véhicule consomme ce qu’il consomme, puis le vérifier sur la route.</p>",
+  "<p><strong>Alex and Gabriel</strong>, both engineers, host Plus de Millage, a Quebec YouTube channel and podcast about electric vehicles. Alex, a mechanical engineer, likes to understand why a vehicle uses the energy it uses, then check it on the road.</p>"
+ ],
+ [
+  "Depuis<br>2020<small>CHAÎNE YOUTUBE ET BALADO</small>",
+  "Since<br>2020<small>YOUTUBE CHANNEL AND PODCAST</small>"
+ ],
+ [
+  "<span class=\"eyebrow\">Balado</span><h2>Écoutez-nous en route</h2>",
+  "<span class=\"eyebrow\">Podcast</span><h2>Listen to us on the road</h2>"
+ ],
+ [
+  ">Écouter sur YouTube</a>",
+  ">Listen on YouTube</a>"
+ ],
+ [
+  "Les discussions de fond sur les véhicules, la recharge et les technologies qui les rendent possibles.",
+  "In-depth conversations about vehicles, charging and the technologies that make them possible."
+ ],
+ [
+  "<h2>Un essai à suggérer? Une question?</h2>",
+  "<h2>A test to suggest? A question?</h2>"
+ ],
+ [
+  ">S’abonner sur YouTube</a>",
+  ">Subscribe on YouTube</a>"
+ ],
+ [
+  "<nav aria-label=\"Pied de page\">",
+  "<nav aria-label=\"Footer\">"
+ ],
+ [
+  ">Confidentialité</a>",
+  ">Privacy</a>"
+ ]
+]
