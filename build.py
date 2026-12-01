@@ -346,6 +346,32 @@ def construire_blogue(lang, articles, slugs_autre, index_html):
             page_article(a, index_html, lang, a["slug"] in slugs_autre), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- pages fixes
+PAGES_FIXES = [  # (langue, source Markdown, dossier de sortie, adresse de la jumelle)
+    ("fr", "pages/confidentialite.md", "confidentialite", "/en/privacy/"),
+    ("en", "pages/en/privacy.md", "en/privacy", "/confidentialite/"),
+]
+
+
+def construire_pages_fixes(index_par_langue):
+    for lang, source, sortie, jumelle in PAGES_FIXES:
+        chemin = ROOT / source
+        if not chemin.exists():
+            continue
+        p = lire_article(chemin)
+        corps = markdown.markdown(p["corps"], extensions=["extra", "sane_lists"])
+        notes = '<p class="notice">%s</p>' % UI[lang]["trad"].replace("article", "page") if oui(p["meta"].get("traduit_par_ia")) else ""
+        contenu = ('<main>\n  <article class="wrap article">\n    <h1>%s</h1>\n    %s\n    %s\n  </article>\n</main>'
+                   % (esc(p["meta"]["titre"]), notes, corps))
+        moi = "/" + sortie + "/"
+        alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
+        page = gabarit_page(index_par_langue[lang], p["meta"]["titre"] + " | Plus de Millage",
+                            p["meta"].get("resume", ""), lang, 1 + sortie.count("/") - (1 if lang == "en" else 0), contenu, jumelle, alt)
+        dossier = ROOT / sortie
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "index.html").write_text(page, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- accueil anglais
 def accueil_anglais(modele, videos, articles_en):
     """Construit l'accueil anglais : le gabarit français, avec les textes de i18n/accueil_en.json."""
@@ -394,6 +420,7 @@ def main():
     accueil_en = accueil_anglais(modele, videos, articles["en"])
     (ROOT / "en" / "index.html").write_text(accueil_en, encoding="utf-8")
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
+    construire_pages_fixes({"fr": texte, "en": accueil_en})
     print("OK : %d article(s) en français, %d en anglais" % (len(articles["fr"]), len(articles["en"])))
 
 
