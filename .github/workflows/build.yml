@@ -7,10 +7,13 @@ on:
       - "videos.json"
       - "posts/**"
       - "build.py"
+  schedule:
+    - cron: "17 9 * * *"   # chaque jour : va chercher les nouvelles vidéos YouTube
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: reconstruction
@@ -33,6 +36,8 @@ jobs:
         run: python build.py
 
       - name: Enregistrer les changements
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,4 +47,6 @@ jobs:
           else
             git commit -m "Reconstruction automatique du site"
             git push
+            # un push fait avec le jeton de l'Action ne relance pas Pages : on le demande
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
           fi

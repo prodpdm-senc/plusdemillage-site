@@ -13,6 +13,8 @@ import json
 import re
 import shutil
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 
@@ -21,6 +23,8 @@ import markdown
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.html"
 CHAINE = "https://www.youtube.com/@PlusdeMillage/videos"
+FIL_YOUTUBE = "https://www.youtube.com/feeds/videos.xml?channel_id=UCa2FsBpzMkMDrsYoWxh0Y4g"
+NB_VIDEOS = 4
 FLAG = "[À VÉRIFIER]"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
@@ -43,8 +47,33 @@ def youtube_id(url):
     return m.group(1) if m else None
 
 
+def videos_youtube():
+    """Les dernières vidéos de la chaîne (sans les Shorts), lues dans le fil public de YouTube.
+    Renvoie None si YouTube ne répond pas : on se rabat alors sur videos.json."""
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    try:
+        req = urllib.request.Request(FIL_YOUTUBE, headers={"User-Agent": "plusdemillage-site/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            racine = ET.fromstring(r.read())
+        videos = []
+        for e in racine.findall("a:entry", ns):
+            lien = e.find("a:link", ns).get("href")
+            if "/shorts/" in lien:
+                continue
+            videos.append({"titre": e.find("a:title", ns).text.strip(), "url": lien,
+                           "type": date_fr(date.fromisoformat(e.find("a:published", ns).text[:10]))})
+            if len(videos) == NB_VIDEOS:
+                break
+        return videos or None
+    except Exception as err:
+        print("YouTube indisponible (%s) : videos.json utilisé" % err)
+        return None
+
+
 def video_cards():
-    videos = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
+    videos = videos_youtube()
+    if videos is None:
+        videos = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
     cartes = []
     for i, v in enumerate(videos):
         url = v.get("url") or CHAINE
@@ -60,14 +89,13 @@ def video_cards():
             style += "--img2:url('https://i.ytimg.com/vi/%s/mqdefault.jpg');" % vid
         c1, c2 = GRADIENTS[i % len(GRADIENTS)]
         style += "--c1:%s;--c2:%s" % (c1, c2)
+        resume = ('\n          <p>%s</p>' % esc(v["description"])) if v.get("description") else ""
         cartes.append(
             '        <a class="video" href="%s">\n'
             '          <div class="thumb" style="%s"><span class="play"></span></div>\n'
             '          <span class="tag">%s</span>\n'
-            '          <h3>%s</h3>\n'
-            '          <p>%s</p>\n'
-            '        </a>' % (esc(url), style, esc(v.get("type", "Vidéo")),
-                              esc(v.get("titre", "")), esc(v.get("description", ""))))
+            '          <h3>%s</h3>%s\n'
+            '        </a>' % (esc(url), style, esc(v.get("type", "Vidéo")), esc(v.get("titre", "")), resume))
     return "\n".join(cartes)
 
 
@@ -242,8 +270,7 @@ def main():
     texte = remplacer_bloc(texte, "BLOGNAV", '<a href="blog/">Blogue</a>' if articles else "")
     INDEX.write_text(texte, encoding="utf-8")
     construire_blogue(articles, texte)
-    print("OK : %d vidéo(s), %d article(s) publié(s)" % (
-        len(json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))), len(articles)))
+    print("OK : %d article(s) publié(s)" % len(articles))
 
 
 if __name__ == "__main__":

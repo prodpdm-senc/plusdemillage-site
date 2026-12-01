@@ -7,7 +7,7 @@ Une petite étape de construction (`build.py`) remplit l'accueil et le blogue à
 | Fichier / dossier | Rôle |
 |---|---|
 | `index.html` | Page d'accueil (logo et favicon intégrés). Les zones `<!-- VIDEOS -->`, `<!-- POSTS -->` et `<!-- BLOGNAV -->` sont remplies par `build.py` : ne pas les modifier à la main |
-| `videos.json` | Les cartes vidéo de l'accueil |
+| `videos.json` | Liste de secours des vidéos de l'accueil (utilisée seulement si YouTube ne répond pas) |
 | `posts/` | Les articles du blogue (un fichier Markdown par article) |
 | `blog/` | Pages du blogue, **générées** : ne pas modifier à la main |
 | `build.py` | Construit les cartes, le blogue et le fil « Derniers articles » |
@@ -15,23 +15,13 @@ Une petite étape de construction (`build.py`) remplit l'accueil et le blogue à
 | `.github/workflows/` | Les deux automatisations |
 | `404.html`, `CNAME`, `.nojekyll`, `img/` | Page d'erreur, domaine, réglage Pages, miniatures |
 
-## 1. Ajouter ou changer une vidéo
-Modifier `videos.json` (une entrée par carte) :
+## 1. Les vidéos de l'accueil (automatique)
+La section « À l'écran cette semaine » affiche les **4 dernières vidéos de la chaîne YouTube** (sans les Shorts),
+avec leur miniature. Rien à faire : le site va les chercher chaque jour vers 4 h (heure de Montréal) dans le fil public
+de la chaîne et se reconstruit seul s'il y a du nouveau. Pour forcer la mise à jour : Actions → « Reconstruire le site »
+→ Run workflow.
 
-```json
-{
-  "titre": "Kia EV5 : notre premier contact",
-  "type": "Premier contact",
-  "description": "Une phrase.",
-  "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-}
-```
-
-- Si `url` est un lien de vidéo YouTube, **la miniature est prise automatiquement** : rien d'autre à faire.
-- Sinon, ajouter `"image": "img/nom-du-fichier.jpg"` et déposer le JPG (16:9) dans `img/`.
-- L'ordre du fichier est l'ordre sur la page. Sans image, la carte affiche un fond de couleur.
-
-Dès que le changement arrive dans `main`, le site se reconstruit tout seul (Actions → « Reconstruire le site »).
+`videos.json` ne sert que de secours si YouTube ne répond pas. Le blogue est indépendant de cette section.
 
 ## 2. Publier un article
 Voir `posts/LISEZ-MOI.md`. En résumé : copier `posts/_exemple.md`, le renommer
