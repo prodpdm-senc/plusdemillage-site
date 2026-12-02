@@ -7,7 +7,7 @@ resume: We are putting the 500 km Challenge Simulator online.
 traduit_par_ia: true
 ---
 
-We are putting the 500 km Challenge Simulator online. It reuses the formula of our famous 500 km Challenge, a round trip between LaSalle and Lévis at 110 km/h on the highway, to estimate the trip for the vehicle of your choice: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)
+We are putting the 500 km Challenge Simulator online. It reuses the formula of our famous 500 km Challenge, a Quebec adaptation of the Norwegian Bjørn Nyland’s 1000 km Challenge: a round trip between LaSalle and Lévis at 110 km/h on the highway, to estimate the trip for the vehicle of your choice: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)
 
 You first choose the vehicle: the year, the make, the model according to the NRCan trim, the NRCan range, the usable battery, the maximum DC charging power, whether it has a heat pump, an 800 V architecture and winter tires.
 

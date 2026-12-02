@@ -6,7 +6,7 @@ image: img/simulateur-defi-500km.jpg
 resume: Nous mettons en ligne le Simulateur Défi 500 km.
 ---
 
-Nous mettons en ligne le Simulateur Défi 500 km. Il reprend la formule de notre célèbre Défi 500 km, un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, pour estimer le trajet du véhicule de votre choix : [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)
+Nous mettons en ligne le Simulateur Défi 500 km. Il reprend la formule de notre célèbre Défi 500 km, une adaptation québécoise du 1000 km Challenge du Norvégien Bjørn Nyland : un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, pour estimer le trajet du véhicule de votre choix : [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)
 
 Vous choisissez d'abord le véhicule : l'année, la marque, le modèle selon la version RNCan, l'autonomie RNCan, la batterie utilisable, la puissance maximale de recharge en courant continu, la présence d'une thermopompe, une architecture 800 V et des pneus d'hiver.
 
