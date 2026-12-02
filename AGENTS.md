@@ -30,7 +30,6 @@ titre: Titre de l'article
 date: AAAA-MM-JJ
 auteur: Plus de Millage
 resume: Une phrase de 160 caractères maximum, tirée de l'article.
-ia: true
 ---
 
 Paragraphe d'ouverture : dire tout de suite de quoi parle l'article.
@@ -41,7 +40,7 @@ Texte en Markdown (liens, **emphase**, listes, tableaux).
 ```
 
 - `titre`, `date` et `resume` tiennent chacun sur UNE seule ligne.
-- `ia: true` affiche la mention « rédigé avec l'aide de l'IA ». Alex la retire s'il réécrit l'article lui-même.
+- Aucune mention d'IA : ne jamais ajouter de clé `ia` ni `traduit_par_ia`.
 - Ne pas répéter le titre dans le corps (le site l'affiche déjà) : pas de `# Titre`.
 ## Vidéo YouTube et miniature (automatiques)
 
@@ -64,7 +63,7 @@ Donc :
 
 Chaque article existe en deux langues. Le fichier anglais porte le même nom que le français et se trouve dans `posts/en/`.
 
-- Même en-tête, mêmes clés (`titre`, `date`, `auteur`, `resume`, `ia` si présent), avec en plus `traduit_par_ia: true` : le site affiche alors « This article was translated from French with the help of AI. » (Alex le retire une fois la traduction relue.)
+- Même en-tête, mêmes clés (`titre`, `date`, `auteur`, `resume`).
 - Traduis fidèlement : mêmes chiffres, mêmes faits, mêmes liens, même ligne `[Video](…)`. N'ajoute rien, n'enlève rien. Les `[À VÉRIFIER]` restent tels quels dans les deux versions.
 - Anglais canadien (colour, litre, kilometre, neighbourhood). « Nous » devient « we ».
 - Vocabulaire : « Défi 500 km » devient « 500 km Challenge »; VÉ devient EV; RNCan devient NRCan; PDSF devient MSRP; « thermopompe » devient « heat pump »; « Superchargeur » devient « Supercharger ». Les noms de marques, de modèles et de réseaux (Circuit électrique, Sprint) ne se traduisent pas.

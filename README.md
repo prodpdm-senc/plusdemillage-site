@@ -29,7 +29,7 @@ de la chaîne et se reconstruit seul s'il y a du nouveau. Pour forcer la mise à
 ## 1b. Version anglaise
 Le site est bilingue : français à la racine, anglais sous `/en/`, avec un bouton FR/EN dans l'en-tête qui mène à la page jumelle.
 
-- **Article** : même nom de fichier dans `posts/en/` (mêmes clés d'en-tête, plus `traduit_par_ia: true` tant que la traduction n'est pas relue). Un article sans version anglaise n'apparaît que sur le site français.
+- **Article** : même nom de fichier dans `posts/en/` (mêmes clés d'en-tête). Un article sans version anglaise n'apparaît que sur le site français.
 - **Titre d'une vidéo** : ajouter `"IDVIDEO": "English title"` dans `i18n/videos_en.json` (l'identifiant est la fin du lien YouTube). Sans entrée, le titre reste en français sur la page anglaise.
 - **Textes de l'accueil** : `i18n/accueil_en.json` (paires « texte français exact », « texte anglais »). Si on modifie un texte français de `index.html`, la construction affiche un AVERTISSEMENT avec la phrase à mettre à jour, et ce passage reste en français sur la page anglaise (le site n'est pas bloqué).
 
@@ -51,8 +51,7 @@ Réglages à faire une seule fois dans GitHub :
    « Allow GitHub Actions to create and approve pull requests ».
 
 Garde-fous : Grok n'a pas le droit d'inventer un chiffre ni une citation (tout fait non fourni est marqué
-`[À VÉRIFIER]`, ce qui bloque la publication), l'article porte `ia: true` (mention « rédigé avec l'aide de
-l'IA », à retirer si vous préférez) et la pull request contient une liste de contrôle.
+`[À VÉRIFIER]`, ce qui bloque la publication) et la pull request contient une liste de contrôle.
 
 ## Tester localement
 ```

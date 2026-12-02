@@ -3,7 +3,6 @@ titre: 2027 Mitsubishi Eclipse Sportback: our first impressions
 date: 2026-11-13
 auteur: Plus de Millage
 resume: Mitsubishi is returning to Canada with a 100% electric vehicle, the 2027 Eclipse Sportback.
-traduit_par_ia: true
 ---
 
 Mitsubishi is returning to Canada with a 100% electric vehicle, the 2027 Eclipse Sportback. In this video, published on November 12, 2026, we go over this model, which shares its technical base with the Nissan LEAF, and we place it against today's competition.

@@ -3,7 +3,6 @@ titre: 2026 Toyota RAV4: everything you need to know
 date: 2026-09-28
 auteur: Plus de Millage
 resume: The Toyota RAV4 is one of Canada's best-selling vehicles, and it is often the benchmark when you shop for a compact SUV.
-traduit_par_ia: true
 ---
 
 The Toyota RAV4 is one of Canada's best-selling vehicles, and it is often the benchmark when you shop for a compact SUV. In this video, published in October 2025, we go over the 2026 model to help you see clearly before you head to the dealership.

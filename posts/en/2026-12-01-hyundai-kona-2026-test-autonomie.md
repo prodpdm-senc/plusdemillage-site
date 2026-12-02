@@ -3,8 +3,6 @@ titre: 2026 Hyundai Kona Electric: Gabriel's range test
 date: 2026-12-01
 auteur: Plus de Millage
 resume: Gabriel put the 2026 Hyundai Kona Electric through an express range test, on a round trip of about 385 to 390 km to Saint-Liboire.
-ia: true
-traduit_par_ia: true
 ---
 
 Gabriel took advantage of a real trip to put the range of the 2026 Hyundai Kona Electric to the test. In a video published on November 29, 2026, he goes to pick up a trailer axle in Saint-Liboire, a trip of about 385 to 390 km, while the Kona advertises 420 km of range. Will it make it, and when will he have to stop?

@@ -4,7 +4,6 @@ date: 2026-11-18
 auteur: Plus de Millage
 image: img/simulateur-defi-500km.jpg
 resume: We are putting the 500 km Challenge Simulator online.
-traduit_par_ia: true
 ---
 
 We are putting the 500 km Challenge Simulator online. It reuses the formula of our famous 500 km Challenge, a Quebec adaptation of the Norwegian Bjørn Nyland’s 1000 km Challenge: a round trip between LaSalle and Lévis at 110 km/h on the highway, to estimate the trip for the vehicle of your choice: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)

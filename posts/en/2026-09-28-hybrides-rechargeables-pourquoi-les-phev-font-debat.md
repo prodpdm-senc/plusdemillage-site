@@ -3,7 +3,6 @@ titre: Plug-in hybrids: why PHEVs spark debate
 date: 2026-09-28
 auteur: Plus de Millage
 resume: Plug-in hybrid vehicles, or PHEVs, are often presented as an ideal compromise between gasoline and electric.
-traduit_par_ia: true
 ---
 
 Plug-in hybrid vehicles, or PHEVs, are often presented as an ideal compromise between gasoline and electric. Yet they generate a lot of discussion among consumers and industry observers alike. In this video, published in January 2026, we explain why these vehicles are so controversial.
