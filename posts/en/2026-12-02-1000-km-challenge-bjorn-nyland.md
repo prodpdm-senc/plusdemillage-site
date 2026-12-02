@@ -3,9 +3,12 @@ titre: Bjørn Nyland's 1000 km Challenge: where our 500 km Challenge comes from
 date: 2026-12-02
 auteur: Plus de Millage
 resume: Our 500 km Challenge is inspired by Norwegian Bjørn Nyland's 1000 km Challenge. Here is who he is and how his test works.
+image: img/blog/defi-500-km-embleme.jpg
 ---
 
 Our 500 km Challenge didn't come out of nowhere: it is a Quebec adaptation of Norwegian Bjørn Nyland's 1000 km Challenge. Here is who this electric vehicle enthusiast is and how his test works.
+
+![500 km Challenge emblem in Quebec colours: LaSalle ⇄ Lévis](/img/blog/defi-500-km-embleme.jpg)
 
 ## A Norwegian and his Model S
 
