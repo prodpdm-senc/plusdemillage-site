@@ -44,8 +44,8 @@
   "<h1><em>Real-world</em> numbers, not the spec sheet’s.</h1>"
  ],
  [
-  "Consommation, recharge, autonomie en hiver : on roule les véhicules électriques sur nos routes, dans notre climat, puis on vous donne ce qu’on a mesuré.",
-  "Consumption, charging, winter range: we drive electric vehicles on our roads, in our climate, then tell you what we measured."
+  "Consommation, recharge, autonomie en hiver : on teste les véhicules électriques sur nos routes, dans notre climat, et on vous donne ce qu’on a mesuré.",
+  "Consumption, charging, winter range: we test electric vehicles on our roads, in our climate, and tell you what we measured."
  ],
  [
   ">Voir les derniers essais</a>",
@@ -68,8 +68,8 @@
   "aria-label=\"Round trip from LaSalle to Lévis\""
  ],
  [
-  "Un aller-retour, une seule question : votre véhicule y arrive-t-il ? Entrez le vôtre et estimez le trajet.",
-  "One round trip, one question: can your vehicle make it? Enter yours and estimate the trip."
+  "Un aller-retour, une seule question : votre véhicule y arrive-t-il? Entrez-le dans le simulateur pour estimer le trajet.",
+  "One round trip, one question: can your vehicle make it? Enter it in the simulator to estimate the trip."
  ],
  [
   "Ouvrir le simulateur →",
@@ -88,8 +88,8 @@
   "<h3>Winter range</h3><p>What’s left when it’s −20 °C.</p>"
  ],
  [
-  "<span class=\"eyebrow\">Derniers essais</span><h2>À l’écran cette semaine</h2>",
-  "<span class=\"eyebrow\">Latest tests</span><h2>On screen this week</h2>"
+  "<span class=\"eyebrow\">Derniers essais</span><h2>Nos dernières vidéos</h2>",
+  "<span class=\"eyebrow\">Latest tests</span><h2>Our latest videos</h2>"
  ],
  [
   ">Toutes les vidéos</a>",
@@ -128,16 +128,16 @@
   "<span class=\"eyebrow\">About</span>"
  ],
  [
-  "<h2 style=\"margin-top:12px\">Deux passionnés, une même question</h2>",
-  "<h2 style=\"margin-top:12px\">Two enthusiasts, one question</h2>"
+  "<h2 style=\"margin-top:12px\">Des ingénieurs au volant</h2>",
+  "<h2 style=\"margin-top:12px\">Engineers behind the wheel</h2>"
  ],
  [
-  "<p><strong>Alex et Gabriel</strong>, tous deux ingénieurs, animent Plus de Millage, une chaîne et un balado québécois sur les véhicules électriques. Alex, ingénieur mécanique, aime comprendre pourquoi un véhicule consomme ce qu’il consomme, puis le vérifier sur la route.</p>",
-  "<p><strong>Alex and Gabriel</strong>, both engineers, host Plus de Millage, a Quebec YouTube channel and podcast about electric vehicles. Alex, a mechanical engineer, likes to understand why a vehicle uses the energy it uses, then check it on the road.</p>"
+  "<p><strong>Alex et Gabriel</strong>, tous deux ingénieurs, animent Plus de Millage, une chaîne et un balado québécois sur les véhicules électriques. Alex, ingénieur mécanique, cherche à comprendre pourquoi un véhicule consomme ce qu’il consomme, puis le vérifie sur la route.</p>",
+  "<p><strong>Alex and Gabriel</strong>, both engineers, host Plus de Millage, a Quebec YouTube channel and podcast about electric vehicles. Alex, a mechanical engineer, wants to understand why a vehicle uses the energy it uses, then checks it on the road.</p>"
  ],
  [
-  "Depuis<br>2020<small>CHAÎNE YOUTUBE ET BALADO</small>",
-  "Since<br>2020<small>YOUTUBE CHANNEL AND PODCAST</small>"
+  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alex et Gabriel\"><small>ALEX ET GABRIEL · DEPUIS 2020</small></div>",
+  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alex and Gabriel\"><small>ALEX AND GABRIEL · SINCE 2020</small></div>"
  ],
  [
   "<span class=\"eyebrow\">Balado</span><h2>Écoutez-nous en route</h2>",
@@ -148,8 +148,8 @@
   ">Listen on YouTube</a>"
  ],
  [
-  "Les discussions de fond sur les véhicules, la recharge et les technologies qui les rendent possibles.",
-  "In-depth conversations about vehicles, charging and the technologies that make them possible."
+  "Des discussions de fond sur les véhicules électriques, la recharge et la technologie qui se cache derrière.",
+  "In-depth conversations about electric vehicles, charging and the technology behind them."
  ],
  [
   "<h2>Un essai à suggérer? Une question?</h2>",
