@@ -33,7 +33,7 @@ On ne rentrera donc pas à la maison sans recharger. Gabriel s'arrêtera avant d
 
 Sur le retour, il reste 171 km à faire, pour 157 km d'autonomie affichée : exactement la distance jusqu'à une borne à Saint-Nicolas. À 20 % de charge, le Kona signale un niveau de batterie faible. L'autonomie affichée sera trop juste de trois ou quatre kilomètres pour atteindre Saint-Nicolas. Gabriel ne veut pas se retrouver en puissance réduite, surtout dans la côte d'Henri IV, alors il s'arrête plutôt à Saint-Apollinaire. Une seule recharge suffira, le temps d'ajouter une dizaine de pourcents.
 
-À la station du Circuit électrique, il a parcouru 345,7 km et il lui reste 19 km d'autonomie. Gabriel arrondit le tout à 365 km. Branché sur une borne Sprint de 180 kW, le véhicule lance le préconditionnement de la batterie, qu'il n'avait pas prévu d'utiliser. Celui-ci s'arrête toutefois à 12 % de charge, et Gabriel trouve la logique un peu niaiseuse : on vous dit de recharger à 20 %, puis il ne reste que 8 % pour préconditionner.
+À la station du Circuit électrique, il a parcouru 345 km et il lui reste 19 km d'autonomie. Gabriel arrondit le tout à 365 km. Branché sur une borne Sprint de 180 kW, le véhicule lance le préconditionnement de la batterie, qu'il n'avait pas prévu d'utiliser. Celui-ci s'arrête toutefois à 12 % de charge, et Gabriel trouve la logique un peu niaiseuse : on vous dit de recharger à 20 %, puis il ne reste que 8 % pour préconditionner.
 
 La recharge se fait à 75 kW, après un pic d'environ 80 kW. En théorie, le Kona pourrait atteindre 100 kW en situation idéale, loin des plus de 270 kW que Gabriel croit avoir vus dans l'EV6. Il ne recharge que jusqu'à environ 20 %, assez pour terminer le trajet.
 
