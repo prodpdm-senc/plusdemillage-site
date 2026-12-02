@@ -62,7 +62,6 @@ python build.py
 
 ## À compléter dans index.html
 - - Liens Instagram et X (actuellement `#`)
-- Lien du balado (Spotify / Apple Podcasts) si disponible
 
 ## Mise en ligne
 Settings → Pages → Deploy from a branch → `main` / root, puis « Custom domain » : `plusdemillage.com`.
