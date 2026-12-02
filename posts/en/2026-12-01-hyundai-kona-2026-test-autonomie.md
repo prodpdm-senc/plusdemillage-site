@@ -34,7 +34,7 @@ So the car won't make it home without charging. Gabriel will stop before arrivin
 
 On the way back, 171 km remain, for 157 km of displayed range: exactly the distance to a charger in Saint-Nicolas. At 20% charge, the Kona signals a low battery. The displayed range will be short by three or four kilometres to reach Saint-Nicolas. Gabriel doesn't want to end up in reduced power, especially on the Henri IV hill, so he stops in Saint-Apollinaire instead. A single charge will do, just enough to add about ten percent.
 
-At the Circuit électrique station, he has driven 245.7 km and has 19 km of range left. Gabriel rounds the whole thing to 365 km. Plugged into a 180 kW Sprint charger, the vehicle starts preconditioning the battery, which he hadn't planned to use. It stops, however, at 12% charge, and Gabriel finds the logic a bit silly: you are told to charge at 20%, then only 8% is left to precondition.
+At the Circuit électrique station, he has driven 345.7 km and has 19 km of range left. Gabriel rounds the whole thing to 365 km. Plugged into a 180 kW Sprint charger, the vehicle starts preconditioning the battery, which he hadn't planned to use. It stops, however, at 12% charge, and Gabriel finds the logic a bit silly: you are told to charge at 20%, then only 8% is left to precondition.
 
 Charging runs at 75 kW, after a peak of about 80 kW. In theory, the Kona could reach 100 kW in ideal conditions, far from the more than 270 kW Gabriel thinks he has seen in the EV6. He only charges to about 20%, enough to finish the trip.
 
