@@ -7,28 +7,39 @@ ia: true
 traduit_par_ia: true
 ---
 
-Gabriel took advantage of a real trip to put the range of the 2026 Hyundai Kona Electric to the test. In a video published on November 29, 2026, he goes to pick up a trailer axle in Saint-Liboire, a trip of about 385 to 390 km, while the Kona advertises 420 km of range. Will it make it, and after how many kilometres will he have to stop?
+Gabriel took advantage of a real trip to put the range of the 2026 Hyundai Kona Electric to the test. In a video published on November 29, 2026, he goes to pick up a trailer axle in Saint-Liboire, a trip of about 385 to 390 km, while the Kona advertises 420 km of range. Will it make it, and when will he have to stop?
 
 [Video](https://www.youtube.com/watch?v=DFpOsLVjT7M)
 
 ## An express test, not a 500 km Challenge
 
-Gabriel presents the exercise as a return to basics and an express range test, not the highly structured 500 km Challenge that Alexandre popularized on the channel. He aims for baseline conditions: traffic toward the South Shore, normal speed and normal driving mode. The Kona, refreshed two or three years ago, sits for him among entry-level electric vehicles, alongside the Bolt and the Leaf, at around 400 to 420 km of range with the largest battery. It is between 5 and 10 °C. He starts at 100%. The display shows 350 km. After resetting everything and recharging, he has already driven 1 km, which he includes in the test. Alexandre, in a test four years ago, had estimated about 375 km with the previous generation of the Kona Electric, or the Niro: Gabriel can't remember which of the two.
+Gabriel says it himself: this is not the highly structured 500 km Challenge that Alex popularized on the channel, but a return to basics. He drives in ordinary conditions: traffic toward the South Shore, at normal speed, in normal driving mode. For him, the Kona, refreshed two or three years ago, is one of the entry-level electric vehicles, like the Bolt and the Leaf, with about 400 to 420 km of range on the largest battery.
+
+It is between 5 and 10 °C. Gabriel leaves with the battery at 100%, and the display shows 350 km. He had reset everything before charging, and he has already driven 1 km, which he counts in the test. For comparison, Alex got about 375 km in a test four years ago with the previous generation of the Kona Electric, or the Niro: Gabriel no longer remembers which of the two.
 
 ## Settings and highway pace
 
-Before leaving, he shows the Kona's "driver only" climate control, limited to the driver's seat, to gain a little range without sacrificing comfort. As soon as he turns it on, the displayed range drops by 10 km: it had been at 341 km. On Highway 20, he stays in the right lane, at about the pace of the trucks. At 120 km/h rather than 100 km/h, he reminds us, drag rises by about 44%, since it varies with the square of speed.
+Before leaving, Gabriel turns on the Kona's "driver only" climate control, limited to the driver's seat. It saves a bit of range without giving up too much comfort. As soon as he turns it on, the displayed range drops by 10 km, to 341 km. On Highway 20, he stays in the right lane, at about the pace of the trucks. He points out that at 120 km/h instead of 100 km/h, drag rises by about 44%, since it varies with the square of speed.
 
 ## The numbers along the way
 
-After 18 km, 325 km of projected range remain and average consumption is 19 kWh/100 km. At 80 km, 280 km are displayed as remaining, which points to about 360 km in total, probably not enough for the 385 km trip. Consumption is then 16.9 kWh/100 km. At 100 km, the display shows 266 km remaining, about 366 km in total, with 76% charge. A rule of three on that percentage would give about 400 km of theoretical range, a result Gabriel finds a bit doubtful. He remembers Alexandre having already said that the state-of-charge calculation in a Hyundai is not reliable. At the destination, he has driven 191 km. 53% of the battery and 190 km of range remain, whereas the display had shown 195 km just before arriving. We won't be getting home without charging. Gabriel will stop if he is going to arrive with less than 3% charge.
+- **18 km:** 325 km of projected range remain, and average consumption is 19 kWh/100 km.
+- **80 km:** the display shows 280 km remaining, pointing to about 360 km in total, probably too little for the 385 km trip. Consumption is then 16.9 kWh/100 km.
+- **100 km:** 266 km are displayed as remaining, or about 366 km in total, with 76% charge. A rule of three on that percentage would give about 400 km, a result Gabriel finds a bit doubtful. He remembers Alex having said that the state-of-charge calculation is not reliable in a Hyundai.
+- **At the destination:** 191 km driven. 53% of the battery and 190 km of range remain, while the display showed 195 just before arriving.
 
-## A stop in Saint-Apollinaire, and a verdict at 365 km
+So the car won't make it home without charging. Gabriel will stop before arriving with less than 3% charge.
 
-On the way back, 171 km remain to be driven and 157 km of range is displayed, exactly the distance to a charger in Saint-Nicolas. At 20% charge, the Kona signals a low battery level. The displayed range will be short by three or four kilometres for Saint-Nicolas. Gabriel does not want to end up in reduced power, notably on the Henri IV hill, and stops in Saint-Apollinaire instead. A single charge will do, just long enough to add about ten percent.
+## A stop in Saint-Apollinaire, and a verdict of 365 km
 
-At the Circuit électrique station, he has driven 245.7 km and 19 km of range remain. Gabriel rounds it all to 365 km. Plugged into a 180 kW Sprint charger, the vehicle starts battery preconditioning, which he had not planned to use. Preconditioning stops at 12% charge, however. Gabriel finds the logic a bit silly: you are told to charge at 20%, and then only 8% is left to precondition. Charging runs at 75 kW, after a peak of about 80 kW. In ideal conditions, the Kona could reach up to 100 kW in theory, far from the more than 270 kW that Gabriel believes he saw in the EV6. He only charges to about 20%, enough to finish the trip.
+On the way back, 171 km remain, for 157 km of displayed range: exactly the distance to a charger in Saint-Nicolas. At 20% charge, the Kona signals a low battery. The displayed range will be short by three or four kilometres to reach Saint-Nicolas. Gabriel doesn't want to end up in reduced power, especially on the Henri IV hill, so he stops in Saint-Apollinaire instead. A single charge will do, just enough to add about ten percent.
 
-Four years ago, Alexandre had arrived at 375 km with the previous generation. Gabriel places the result in the same ballpark as other entry-level EVs: about 400 km according to Natural Resources Canada's combined cycle, then around 15% less on the highway. He ran a little short on range. Before arriving at the destination, the display would have been enough to get home. On restarting for the return, he lost about 15 km of projected range, and he found himself a few kilometres short for Saint-Nicolas.
+At the Circuit électrique station, he has driven 245.7 km and has 19 km of range left. Gabriel rounds the whole thing to 365 km. Plugged into a 180 kW Sprint charger, the vehicle starts preconditioning the battery, which he hadn't planned to use. It stops, however, at 12% charge, and Gabriel finds the logic a bit silly: you are told to charge at 20%, then only 8% is left to precondition.
 
-If you like the format, Gabriel invites you to say so in the comments. The video is on YouTube: [https://www.youtube.com/watch?v=DFpOsLVjT7M](https://www.youtube.com/watch?v=DFpOsLVjT7M)
+Charging runs at 75 kW, after a peak of about 80 kW. In theory, the Kona could reach 100 kW in ideal conditions, far from the more than 270 kW Gabriel thinks he has seen in the EV6. He only charges to about 20%, enough to finish the trip.
+
+## The verdict
+
+According to Gabriel, the result is comparable to other entry-level electric vehicles: about 400 km on Natural Resources Canada's combined cycle, then around 15% less on the highway. At 365 km, the Kona ran a little short on range, and it shows on the way back: on restarting, he lost about 15 km of projected range, and he found himself a few kilometres short for Saint-Nicolas.
+
+If you like the format, say so in the comments under the video.
