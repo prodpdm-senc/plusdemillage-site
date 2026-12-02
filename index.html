@@ -104,7 +104,7 @@ header .btn{padding:11px 18px;font-size:14px}
 
 /* Ce qu'on mesure */
 .measure{border-block:1px solid var(--line);background:var(--bg-2)}
-.measure ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.measure ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .measure li{padding:26px clamp(14px,2.5vw,32px);border-left:1px solid var(--line)}
 .measure li:first-child{border-left:0;padding-left:0}
 .measure h3{font-size:clamp(24px,2.8vw,34px);margin:10px 0 6px}
@@ -184,6 +184,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media (max-width:820px){.posts{grid-template-columns:1fr}}
 @media (max-width:1000px){
   .videos{grid-template-columns:repeat(2,1fr)}
+  .measure ul{grid-template-columns:repeat(2,1fr)}
+  .measure li:nth-child(3){border-left:0;padding-left:0}
+  .measure li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:820px){
   .hero-grid,.about-grid{grid-template-columns:1fr}
@@ -263,6 +266,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <li><span class="eyebrow">01</span><h3>Consommation réelle</h3><p>Mesurée sur route, pas calculée en laboratoire.</p></li>
         <li><span class="eyebrow">02</span><h3>Recharge</h3><p>Puissance, durée et courbes sur de vraies bornes.</p></li>
         <li><span class="eyebrow">03</span><h3>Autonomie en hiver</h3><p>Ce qu’il reste quand il fait −20 °C.</p></li>
+        <li><span class="eyebrow">04</span><h3>Contenu ludique et éducatif</h3><p>Sur les véhicules électrifiés.</p></li>
       </ul>
     </div>
   </div>
