@@ -3,7 +3,6 @@ titre: 500 km Challenge: the Kia EV5 completes the course in 5 h 05
 date: 2026-10-04
 auteur: Plus de Millage
 resume: Alex Gosselin put the 2027 Kia EV5 through the 500 km Challenge, in an express format.
-traduit_par_ia: true
 ---
 
 Alex Gosselin put the 2027 Kia EV5 through the 500 km Challenge, in an express format. The electric SUV completed the round trip between Montreal and Lévis on Highway 20 in a normalized time of 5 h 05, with a single charging stop. Here is what to take away from his verdict.

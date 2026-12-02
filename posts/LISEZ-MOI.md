@@ -12,7 +12,6 @@ Copiez `_exemple.md`, renommez-le et remplissez l'en-tête :
 | `resume`   | Une phrase, affichée sur les cartes                             |
 | `auteur`   | Nom affiché (par défaut : Plus de Millage)                      |
 | `brouillon`| `true` pour garder l'article hors du site                       |
-| `ia`       | `true` pour afficher la mention « rédigé avec l'aide de l'IA »  |
 
 Dès que le fichier arrive dans la branche `main`, le site se reconstruit tout seul
 (Actions → « Reconstruire le site »). Il n'y a rien d'autre à faire.

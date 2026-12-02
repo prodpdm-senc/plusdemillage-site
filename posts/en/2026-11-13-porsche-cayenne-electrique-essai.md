@@ -3,7 +3,6 @@ titre: Electric Porsche Cayenne: testing the first battery-powered Cayenne
 date: 2026-11-13
 auteur: Plus de Millage
 resume: We got behind the wheel of the first fully electric Porsche Cayenne, for an express test drive.
-traduit_par_ia: true
 ---
 
 We got behind the wheel of the first fully electric Porsche Cayenne, for an express test drive. In this video, published on November 1, 2026, we go over the numbers, the storage and the road behaviour of this performance SUV.

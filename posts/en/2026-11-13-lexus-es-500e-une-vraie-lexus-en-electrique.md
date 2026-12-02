@@ -3,7 +3,6 @@ titre: Lexus ES 500e: a real Lexus, in electric form
 date: 2026-11-13
 auteur: Plus de Millage
 resume: We got behind the wheel of the Lexus ES 500e, the first electric sedan from Lexus and Toyota.
-traduit_par_ia: true
 ---
 
 We got behind the wheel of the Lexus ES 500e, the first electric sedan from Lexus and Toyota. In this video, published on October 25, 2026, we mainly measure fast charging, highway efficiency and comfort, rather than going through our 500 km Challenge.

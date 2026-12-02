@@ -105,7 +105,7 @@ def main():
         sys.exit("%s existe déjà : rien n'a été écrit." % chemin)
     chemin.parent.mkdir(exist_ok=True)
     chemin.write_text(
-        "---\ntitre: %s\ndate: %s\nauteur: Plus de Millage\nresume: %s\nia: true\n---\n\n%s\n"
+        "---\ntitre: %s\ndate: %s\nauteur: Plus de Millage\nresume: %s\n---\n\n%s\n"
         % (titre, aujourdhui, resume, corps), encoding="utf-8")
 
     nb = corps.count(FLAG)
@@ -116,7 +116,6 @@ def main():
         "- [ ] Relire tout le texte et le réécrire à votre voix (anecdotes, humour, opinions).\n"
         "- [ ] Vérifier chaque chiffre et chaque fait. **%d** repère(s) `%s` à régler : "
         "tant qu'il en reste un, l'article n'est pas publié.\n"
-        "- [ ] Retirer `ia: true` de l'en-tête si vous ne voulez pas la mention « rédigé avec l'aide de l'IA ».\n"
         "- [ ] Fusionner : le site se reconstruit tout seul.\n"
         % (modele, sujet.replace("\n", " "), nb, FLAG), encoding="utf-8")
     print("Brouillon écrit : %s (%d repère(s) à vérifier)" % (chemin, nb))

@@ -3,7 +3,6 @@ titre: Electric Porsche Macan GTS: Gabriel's test drive
 date: 2026-11-13
 auteur: Plus de Millage
 resume: Gabriel got behind the wheel of the electric Porsche Macan GTS and says it plainly: he would like to get one.
-traduit_par_ia: true
 ---
 
 Gabriel got behind the wheel of the electric Porsche Macan GTS and says it plainly: he would like to get one. In this video, published on November 8, 2026, he shares his driving impressions and places this sporty SUV within Porsche's current electric lineup.

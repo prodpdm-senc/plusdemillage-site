@@ -3,7 +3,6 @@ titre: Hyundai Kona électrique 2026 : le test d'autonomie de Gabriel
 date: 2026-12-01
 auteur: Plus de Millage
 resume: Gabriel a soumis le Hyundai Kona électrique 2026 à un test d'autonomie express, sur un aller-retour d'environ 385 à 390 km vers Saint-Liboire.
-ia: true
 ---
 
 Gabriel a profité d'un vrai déplacement pour mettre à l'épreuve l'autonomie du Hyundai Kona électrique 2026. Dans une vidéo publiée le 29 novembre 2026, il part chercher un essieu de remorque à Saint-Liboire, un trajet d'environ 385 à 390 km, alors que le Kona annonce 420 km d'autonomie. Est-ce que ça passe, et à quel moment faudra-t-il s'arrêter?

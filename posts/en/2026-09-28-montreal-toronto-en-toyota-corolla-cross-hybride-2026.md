@@ -3,7 +3,6 @@ titre: Montreal to Toronto in a 2026 Toyota Corolla Cross Hybrid
 date: 2026-09-28
 auteur: Plus de Millage
 resume: The 2026 Toyota Corolla Cross Hybrid went on a long drive between Montreal and Toronto.
-traduit_par_ia: true
 ---
 
 The 2026 Toyota Corolla Cross Hybrid went on a long drive between Montreal and Toronto. This kind of highway test shows how a compact hybrid SUV behaves over a long distance, far from the ideal conditions of a simple spin around the neighbourhood.

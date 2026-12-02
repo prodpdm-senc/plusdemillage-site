@@ -3,7 +3,6 @@ titre: Le 1000 km Challenge de Bjørn Nyland : d'où vient notre Défi 500 km
 date: 2026-12-02
 auteur: Plus de Millage
 resume: Notre Défi 500 km s'inspire du 1000 km Challenge du Norvégien Bjørn Nyland. Voici qui il est et comment fonctionne son test.
-ia: true
 ---
 
 Notre Défi 500 km n'est pas sorti de nulle part : c'est une adaptation québécoise du 1000 km Challenge du Norvégien Bjørn Nyland. Voici qui est ce passionné de véhicules électriques et comment fonctionne son test.

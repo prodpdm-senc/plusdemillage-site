@@ -3,7 +3,6 @@ titre: Tesla Roadster 2028: promises to take with caution
 date: 2026-11-13
 auteur: Plus de Millage
 resume: Tesla has unveiled the Roadster again, announced for 2028, almost nine years after the 2017 concept.
-traduit_par_ia: true
 ---
 
 Tesla has unveiled the Roadster again, announced for 2028, almost nine years after the 2017 concept. In this video, published on October 18, 2026, Gabriel analyzes the demonstrations and the numbers put forward, and separates what is innovation from what is show and what is uncertainty.

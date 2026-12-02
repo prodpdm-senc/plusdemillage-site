@@ -3,7 +3,6 @@ titre: Kia EV5: our first contact
 date: 2026-11-13
 auteur: Plus de Millage
 resume: The Kia EV5 is a fully electric compact SUV built on the 400 V version of the E-GMP platform.
-traduit_par_ia: true
 ---
 
 The Kia EV5 is a fully electric compact SUV built on the 400 V version of the E-GMP platform. In this first-contact review in Quebec, published in May 2026, we go over its positioning, its exterior, its aerodynamics and its practical details.

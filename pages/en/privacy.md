@@ -1,7 +1,6 @@
 ---
 titre: Privacy
 resume: What the plusdemillage.com website does, and does not do, with your information.
-traduit_par_ia: true
 ---
 
 *Updated: December 2026.*

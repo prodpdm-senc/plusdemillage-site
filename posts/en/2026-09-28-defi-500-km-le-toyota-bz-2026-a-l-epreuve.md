@@ -3,7 +3,6 @@ titre: 500 km Challenge: the 2026 Toyota bZ put to the test
 date: 2026-09-28
 auteur: Plus de Millage
 resume: The 2026 Toyota bZ took on our 500 km Challenge, a road test we always run the same way.
-traduit_par_ia: true
 ---
 
 The 2026 Toyota bZ took on our 500 km Challenge, a road test we always run the same way. We leave early in the morning from LaSalle, then take Highway 20 to the bridgehead in Lévis before heading back to Montreal. The clock stops at the 500 km mark, and breaks are subtracted from the total time.
