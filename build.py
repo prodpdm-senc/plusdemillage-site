@@ -10,6 +10,7 @@
 - Flux RSS du blogue (/feed.xml et /en/feed.xml)
 - SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
 - Polices locales (Anton, Montserrat, JetBrains Mono) et feuille /assets/style.css
+- Mention discrète en bas du pied de page (français sur les pages FR, anglais sur /en/)
 - Redirections des anciennes adresses Wix encore vues dans Search Console
 
 Usage : python build.py   (nécessite : pip install markdown)
@@ -52,14 +53,21 @@ UI = {
            "blog_title": "Blogue | Plus de Millage",
            "blog_desc": "Articles de Plus de Millage sur les véhicules électriques au Québec.",
            "ia": "Cet article a été rédigé avec l’aide de l’IA, puis relu et approuvé par l’équipe de Plus de Millage.",
-           "trad": "", "video_title": "Vidéo YouTube", "prefix": ""},
+           "trad": "", "video_title": "Vidéo YouTube", "prefix": "",
+           "disclaimer": ("Ce site web a été développé à l'aide d'outils d'intelligence artificielle propres "
+                          "à l'équipe de Plus de Millage et entraînés avec les données de Plus de Millage. "
+                          "Le contenu est original et produit par les auteurs de ce site, Alexandre Gosselin "
+                          "et Gabriel Cyr.")},
     "en": {"blog": "Blog", "latest": "Latest articles", "all": "All articles", "none": "No articles yet.",
            "back": "← All articles", "video": "Video", "switch": "FR", "switch_label": "Version française",
            "blog_title": "Blog | Plus de Millage",
            "blog_desc": "Plus de Millage articles about electric vehicles in Quebec.",
            "ia": "This article was written with the help of AI, then reviewed and approved by the Plus de Millage team.",
            "trad": "This article was translated from French with the help of AI.",
-           "video_title": "YouTube video", "prefix": "en/"},
+           "video_title": "YouTube video", "prefix": "en/",
+           "disclaimer": ("This website was developed using artificial intelligence tools unique to the "
+                          "Plus de Millage team and trained with Plus de Millage data. The content is original "
+                          "and produced by the authors of this site, Alexandre Gosselin and Gabriel Cyr.")},
 }
 # Fonds de secours des cartes vidéo (affichés si l'image ne charge pas)
 GRADIENTS = [("#2b2b26", "#121210"), ("#17353a", "#0b1415"),
@@ -1206,6 +1214,19 @@ def mettre_a_jour_404(liens):
     chemin.write_text(page, encoding="utf-8")
 
 
+def poser_mention(html_page, lang):
+    """Ajoute la mention en bas du <footer>, dans la langue de la page.
+
+    Idempotent : un second passage retire la mention déjà écrite et la remet
+    à l'identique, sous la rangée existante (droits et liens), sans y toucher.
+    """
+    html_page = re.sub(r'\n *<p class="foot-note wrap">.*?</p>', "", html_page, count=1, flags=re.S)
+    if "</footer>" not in html_page:
+        sys.exit("Pied de page introuvable : mention non ajoutée")
+    mention = '  <p class="foot-note wrap">%s</p>\n' % esc(UI[lang]["disclaimer"])
+    return html_page.replace("</footer>", mention + "</footer>", 1)
+
+
 def preparer_styles(html_index):
     """Sort le CSS commun vers /assets/style.css et branche les polices locales.
 
@@ -1242,13 +1263,14 @@ def main():
     entete, corps = texte.split("<body>", 1)
     texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
     texte = poser_seo(texte, "fr", SITE + "/", "website", graph_accueil("fr", description_page(texte)))
+    texte = poser_mention(texte, "fr")
     INDEX.write_text(texte, encoding="utf-8")
     slugs = {l: {a["slug"] for a in articles[l]} for l in articles}
     construire_blogue("fr", articles["fr"], slugs["en"], texte)
 
     # --- anglais
     (ROOT / "en").mkdir(exist_ok=True)
-    accueil_en = accueil_anglais(modele, videos, articles["en"])
+    accueil_en = poser_mention(accueil_anglais(modele, videos, articles["en"]), "en")
     (ROOT / "en" / "index.html").write_text(accueil_en, encoding="utf-8")
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
