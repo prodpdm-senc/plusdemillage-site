@@ -141,7 +141,7 @@ def _ligne_html(rang, d, t):
     cellules = ['<td class="rk">%d</td>' % rang, '<th scope="row" class="veh">%s</th>' % nom,
                 '<td><span class="pill %s">%s</span></td>' % (saison, esc(_cellule_valeur("saison", d, t)))]
     for cle in ("temps_total", "recharges", "temps_recharge", "conso", "temp", "vmoy", "vmoy_recharge", "batterie", "pmax"):
-        cellules.append('<td class="num%s">%s</td>' % (" big" if cle == "temps_total" else "", esc(_cellule_valeur(cle, d, t))))
+        cellules.append('<td class="num%s">%s</td>' % (" tt" if cle == "temps_total" else "", esc(_cellule_valeur(cle, d, t))))
     cellules.append('<td class="txt">%s</td>' % esc(d["trajet"]))
     cellules.append('<td class="txt note">%s</td>' % esc(d["note"]))
     return '<tr data-s="%s" data-q="%s">%s</tr>' % (
@@ -178,7 +178,7 @@ CSS = """
 .res th.veh .mk{display:block;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .res th.veh b{font-weight:700}
 .res td.num{font-family:var(--mono);font-size:14px}
-.res td.big{font-weight:700;color:var(--accent-text);font-size:16px}
+.res td.tt{font-weight:500;color:var(--accent-text);font-size:15px}
 .res td.txt{text-align:left;color:var(--muted);font-size:14px}
 .res td.note{white-space:normal;min-width:220px}
 .res .pill{display:inline-block;font:700 12px/1 var(--mono);padding:6px 10px;border-radius:999px;letter-spacing:.04em}
@@ -223,7 +223,7 @@ JS = r"""
       + '<th scope="row" class="veh"><span class="mk">'+esc(d.constructeur)+'</span><b>'+esc(d.modele)+'</b></th>'
       + '<td><span class="pill '+s+'">'+(s==="hiver"?T.hiver:T.ete)+'</span></td>';
     ["temps_total","recharges","temps_recharge","conso","temp","vmoy","vmoy_recharge","batterie","pmax"].forEach(function(k){
-      h += '<td class="num'+(k==="temps_total"?" big":"")+'">'+esc(val(k,d))+'</td>';});
+      h += '<td class="num'+(k==="temps_total"?" tt":"")+'">'+esc(val(k,d))+'</td>';});
     return h + '<td class="txt">'+esc(d.trajet)+'</td><td class="txt note">'+esc(d.note)+'</td></tr>';
   }
   function render(){
