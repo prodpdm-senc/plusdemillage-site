@@ -6,6 +6,16 @@ Alex et Gabriel, ingénieurs de métier, animent Plus de Millage depuis 2020. La
 
 Contact : info@plusdemillage.com
 
+## Cofondateurs
+
+Alexandre Gosselin est cofondateur de Plus de Millage et journaliste automobile. Il essaie des véhicules électriques au Québec et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
+
+- [Wikidata](https://www.wikidata.org/wiki/Q141630776)
+- [Ecoloauto](https://ecoloauto.com/author/alexandre-gosselin/)
+- [Motor Illustrated](https://motorillustrated.com/author/alexandre-gosselin/)
+
+Gabriel Cyr est cofondateur et ingénieur (ing.).
+
 ## Défi 500 km
 
 Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 km Challenge de Bjørn Nyland. Une seule question : votre véhicule y arrive-t-il?
@@ -27,7 +37,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Confidentialité](https://plusdemillage.com/confidentialite/)
 - [Privacy](https://plusdemillage.com/en/privacy/)
 - [Tableau de bord énergétique](https://prodpdm-senc.github.io/Hydro_quebec_dashboard/) : la production et la demande d’électricité au Canada, en direct.
-- [YouTube](https://www.youtube.com/@PlusdeMillage)
+- [YouTube](https://www.youtube.com/@plusdemillage)
 - [Balado](https://www.youtube.com/playlist?list=PLGt8UUiVi4yVIH0jVKUwIOBLZZPzzdh5Z)
 - [Instagram](https://www.instagram.com/plusdemillage/)
 - [X](https://x.com/charlesalexg)
