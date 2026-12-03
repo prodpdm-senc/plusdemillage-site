@@ -124,7 +124,9 @@ def video_cards(videos, lang="fr"):
         style = ""
         vid = youtube_id(url)
         if image:
-            style += "--img:url('%s%s');" % (racine, esc(image))
+            # chemin absolu : le CSS est dans /assets/style.css, un chemin relatif y serait lu depuis /assets/
+            chemin = image if image.startswith(("http://", "https://", "/")) else "/" + image
+            style += "--img:url('%s');" % esc(chemin)
         if vid:
             # Miniatures YouTube : HD si elle existe, sinon format moyen
             if not image:
@@ -193,7 +195,9 @@ def vignette_article(a, racine):
     image = a["meta"].get("image")
     vid = youtube_id(a["corps"])
     if image:
-        style += "--img:url('%s%s');" % (racine, esc(image))
+        # chemin absolu : le CSS est dans /assets/style.css, un chemin relatif y serait lu depuis /assets/
+        chemin = image if image.startswith(("http://", "https://", "/")) else "/" + image
+        style += "--img:url('%s');" % esc(chemin)
     elif vid:
         style += "--img:url('https://i.ytimg.com/vi/%s/maxresdefault.jpg');" % vid
     if vid:
