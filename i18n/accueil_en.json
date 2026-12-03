@@ -174,5 +174,21 @@
  [
   "<a href=\"/confidentialite/\">Confidentialité</a>",
   "<a href=\"/en/privacy/\">Privacy</a>"
+ ],
+ [
+  "<a class=\"tool\" href=\"/resultats/\">",
+  "<a class=\"tool\" href=\"/en/results/\">"
+ ],
+ [
+  "<h3>Résultats du Défi 500 km</h3>",
+  "<h3>500 km Challenge results</h3>"
+ ],
+ [
+  "<p>Tous les véhicules testés : temps total, recharges, consommation et conditions de chaque essai.</p>",
+  "<p>Every vehicle tested: total time, charging stops, consumption and the conditions of each run.</p>"
+ ],
+ [
+  "<span class=\"go\">Voir le tableau →</span>",
+  "<span class=\"go\">See the table →</span>"
  ]
 ]

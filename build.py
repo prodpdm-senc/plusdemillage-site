@@ -22,6 +22,8 @@ from pathlib import Path
 
 import markdown
 
+import resultats
+
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.html"
 CHAINE = "https://www.youtube.com/@PlusdeMillage/videos"
@@ -372,6 +374,23 @@ def construire_pages_fixes(index_par_langue):
         (dossier / "index.html").write_text(page, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- résultats du Défi 500 km
+def construire_resultats(index_par_langue):
+    lignes = resultats.charger_resultats()
+    if not lignes:
+        print("AVERTISSEMENT : aucune donnée de résultats ; page non générée")
+        return
+    for lang, sortie, jumelle in (("fr", "resultats", "/en/results/"), ("en", "en/results", "/resultats/")):
+        t = resultats.TEXTES[lang]
+        moi = "/" + sortie + "/"
+        alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
+        page = gabarit_page(index_par_langue[lang], t["titre"] + " | Plus de Millage", t["desc"], lang, 1,
+                            resultats.contenu_page(lang, lignes), jumelle, alt)
+        dossier = ROOT / sortie
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "index.html").write_text(page, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- accueil anglais
 def accueil_anglais(modele, videos, articles_en):
     """Construit l'accueil anglais : le gabarit français, avec les textes de i18n/accueil_en.json."""
@@ -421,6 +440,7 @@ def main():
     (ROOT / "en" / "index.html").write_text(accueil_en, encoding="utf-8")
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
+    construire_resultats({"fr": texte, "en": accueil_en})
     print("OK : %d article(s) en français, %d en anglais" % (len(articles["fr"]), len(articles["en"])))
 
 
