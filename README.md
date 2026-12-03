@@ -13,7 +13,9 @@ Une petite étape de construction (`build.py`) remplit l'accueil et le blogue à
 | `i18n/` | `accueil_en.json` (textes de l'accueil anglais) et `videos_en.json` (titres de vidéos en anglais) |
 | `en/` | Version anglaise du site, **générée** : ne pas modifier à la main |
 | `blog/` | Pages du blogue, **générées** : ne pas modifier à la main |
-| `build.py` | Construit les cartes, le blogue, le fil « Derniers articles », la page méthodologie, les flux RSS, le SEO (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`, `llms.txt` et `favicon.ico` |
+| `build.py` | Construit les cartes, le blogue, le fil « Derniers articles », la page méthodologie, les flux RSS, le SEO (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.ico` et la feuille `/assets/style.css` |
+| `assets/site.css` | CSS commun du site (source). `build.py` le copie dans `/assets/style.css` avec les `@font-face` locaux |
+| `assets/fonts/` | Polices auto-hébergées (Anton, Montserrat, JetBrains Mono), sous-ensembles latin et latin-ext |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `feed.xml`, `favicon.ico` | Générés par `build.py` : ne pas les modifier à la main |
 | `methodologie/`, `en/methodology/` | Page « Méthodologie du Défi 500 km », **générée** : ne pas la modifier à la main |
 | `scripts/generate_post.py` | Brouillon d'article avec Grok (voir plus bas) |
