@@ -9,6 +9,7 @@ on:
       - "index.html"
       - "posts/**"
       - "build.py"
+      - "assets/**"
   schedule:
     - cron: "17 9 * * *"   # chaque jour : va chercher les nouvelles vidéos YouTube
   workflow_dispatch:

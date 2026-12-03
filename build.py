@@ -9,11 +9,13 @@
 - Page « Méthodologie du Défi 500 km » (/methodologie/ et /en/methodology/)
 - Flux RSS du blogue (/feed.xml et /en/feed.xml)
 - SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
+- Polices locales (Anton, Montserrat, JetBrains Mono) et feuille /assets/style.css
 - Redirections des anciennes adresses Wix encore vues dans Search Console
 
 Usage : python build.py   (nécessite : pip install markdown)
 Le script est sans danger à relancer : le résultat est toujours le même.
 """
+import hashlib
 import html
 import json
 import re
@@ -1040,6 +1042,102 @@ def accueil_anglais(modele, videos, articles_en):
     return poser_seo(texte, "en", SITE + "/en/", "website", graph_accueil("en", description_page(texte)))
 
 
+# ---------------------------------------------------------------- polices locales et CSS partagé
+ASSETS = ROOT / "assets"
+FONTS_DIR = ASSETS / "fonts"
+SITE_CSS = ASSETS / "site.css"
+STYLE_CSS = ASSETS / "style.css"
+FACES_CSS = FONTS_DIR / "faces.css"
+# Titres et texte courant, visibles tout de suite. Les autres graisses arrivent avec la feuille.
+POLICES_PRECHARGEES = ("anton-latin.woff2", "montserrat-latin.woff2")
+
+
+def assembler_style():
+    """Assemble /assets/style.css : @font-face locaux + CSS commun. Renvoie le hash court."""
+    if not FACES_CSS.is_file():
+        sys.exit("assets/fonts/faces.css introuvable")
+    if not SITE_CSS.is_file():
+        sys.exit("assets/site.css introuvable : le <style> commun doit être dans index.html au premier passage")
+    faces = FACES_CSS.read_text(encoding="utf-8").strip()
+    site = SITE_CSS.read_text(encoding="utf-8").strip()
+    for nom in re.findall(r'url\("fonts/([^"]+)"\)', faces):
+        if not (FONTS_DIR / nom).is_file():
+            sys.exit("Police manquante : assets/fonts/%s" % nom)
+    css = faces + "\n\n" + site + "\n"
+    STYLE_CSS.parent.mkdir(parents=True, exist_ok=True)
+    STYLE_CSS.write_text(css, encoding="utf-8")
+    return hashlib.sha256(css.encode("utf-8")).hexdigest()[:10]
+
+
+def liens_style(version):
+    lignes = [
+        '<link rel="preload" href="/assets/fonts/%s" as="font" type="font/woff2" crossorigin>' % nom
+        for nom in POLICES_PRECHARGEES
+    ]
+    lignes.append('<link rel="stylesheet" href="/assets/style.css?v=%s">' % version)
+    return "\n".join(lignes)
+
+
+def retirer_polices_google(html_page):
+    html_page = re.sub(r'\n?<link rel="preconnect" href="https://fonts\.googleapis\.com">', "", html_page)
+    html_page = re.sub(r'\n?<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>', "", html_page)
+    html_page = re.sub(r'\n?<link href="https://fonts\.googleapis\.com/[^"]+" rel="stylesheet">', "", html_page)
+    html_page = re.sub(
+        r'\n?<link rel="preload" href="/assets/fonts/[^"]+" as="font" type="font/woff2" crossorigin>',
+        "", html_page)
+    html_page = re.sub(r'\n?<link rel="stylesheet" href="/assets/style\.css\?v=[0-9a-f]+">', "", html_page)
+    return html_page
+
+
+def retirer_style_tete(html_page):
+    """Retire le <style> du <head>. S'il contient le CSS commun du site, le renvoie."""
+    head, sep, rest = html_page.partition("</head>")
+    if not sep:
+        sys.exit("Balise </head> introuvable")
+    m = re.search(r"\n?<style>(.*?)</style>", head, re.S)
+    css = None
+    if m:
+        contenu = m.group(1).strip() + "\n"
+        if ".article" in contenu and "--display" in contenu:
+            css = contenu
+        head = head[:m.start()] + head[m.end():]
+    return head + sep + rest, css
+
+
+def brancher_feuille(html_page, liens):
+    html_page = retirer_polices_google(html_page)
+    html_page, css = retirer_style_tete(html_page)
+    html_page = re.sub(r"\n*</head>", "\n" + liens + "\n</head>", html_page, count=1)
+    return html_page, css
+
+
+def mettre_a_jour_404(liens):
+    chemin = ROOT / "404.html"
+    if not chemin.is_file():
+        return
+    page, _ = brancher_feuille(chemin.read_text(encoding="utf-8"), liens)
+    chemin.write_text(page, encoding="utf-8")
+
+
+def preparer_styles(html_index):
+    """Sort le CSS commun vers /assets/style.css et branche les polices locales.
+
+    Le <style> de index.html reste la source au premier passage (il est copié dans
+    assets/site.css). Les passages suivants relisent assets/site.css : le résultat
+    est le même.
+    """
+    html_index = retirer_polices_google(html_index)
+    html_index, css = retirer_style_tete(html_index)
+    if css:
+        ASSETS.mkdir(parents=True, exist_ok=True)
+        SITE_CSS.write_text(css, encoding="utf-8")
+    version = assembler_style()
+    liens = liens_style(version)
+    html_index = re.sub(r"\n*</head>", "\n" + liens + "\n</head>", html_index, count=1)
+    mettre_a_jour_404(liens)
+    return html_index
+
+
 def main():
     articles = {"fr": charger_articles("fr"), "en": charger_articles("en")}
     videos = videos_youtube()
@@ -1048,6 +1146,7 @@ def main():
 
     # --- français
     modele = retirer_bloc_seo(INDEX.read_text(encoding="utf-8"))
+    modele = preparer_styles(modele)
     ecrire_favicon(modele)
     texte = remplacer_bloc(modele, "VIDEOS", video_cards(videos, "fr"))
     texte = remplacer_bloc(texte, "POSTS", section_accueil(articles["fr"], "fr"))
