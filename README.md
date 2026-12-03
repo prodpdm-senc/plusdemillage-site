@@ -13,7 +13,8 @@ Une petite étape de construction (`build.py`) remplit l'accueil et le blogue à
 | `i18n/` | `accueil_en.json` (textes de l'accueil anglais) et `videos_en.json` (titres de vidéos en anglais) |
 | `en/` | Version anglaise du site, **générée** : ne pas modifier à la main |
 | `blog/` | Pages du blogue, **générées** : ne pas modifier à la main |
-| `build.py` | Construit les cartes, le blogue et le fil « Derniers articles » |
+| `build.py` | Construit les cartes, le blogue, le fil « Derniers articles », le SEO (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`, `llms.txt` et `favicon.ico` |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.ico` | Générés par `build.py` : ne pas les modifier à la main |
 | `scripts/generate_post.py` | Brouillon d'article avec Grok (voir plus bas) |
 | `.github/workflows/` | Les deux automatisations |
 | `404.html`, `CNAME`, `.nojekyll`, `img/` | Page d'erreur, domaine, réglage Pages, miniatures |
