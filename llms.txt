@@ -44,6 +44,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 
 ## Articles (français)
 
+- [Autonomie réelle d'une voiture électrique l'hiver au Québec : ce que dit le Défi 500 km](https://plusdemillage.com/blog/autonomie-reelle-ve-hiver-quebec/) (2026-12-03) : On ne promet pas un chiffre unique. Nos 10 essais en pneus d'hiver sur le Défi 500 km vont de 5 h 06 à 5 h 57, entre 3 °C et -20 °C.
 - [Le 1000 km Challenge de Bjørn Nyland : d'où vient notre Défi 500 km](https://plusdemillage.com/blog/1000-km-challenge-bjorn-nyland/) (2026-12-02) : Notre Défi 500 km s'inspire du 1000 km Challenge du Norvégien Bjørn Nyland. Voici qui il est et comment fonctionne son test.
 - [Hyundai Kona électrique 2026 : le test d'autonomie de Gabriel](https://plusdemillage.com/blog/hyundai-kona-2026-test-autonomie/) (2026-12-01) : Gabriel a soumis le Hyundai Kona électrique 2026 à un test d'autonomie express, sur un aller-retour d'environ 385 à 390 km vers Saint-Liboire.
 - [Simulateur Défi 500 km : de LaSalle à Lévis](https://plusdemillage.com/blog/simulateur-defi-500-km/) (2026-11-18) : Nous mettons en ligne le Simulateur Défi 500 km.
