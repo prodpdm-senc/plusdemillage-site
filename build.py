@@ -6,6 +6,8 @@
 - Version anglaise : posts/en/ (mêmes noms de fichiers), i18n/accueil_en.json (textes de l'accueil)
   et i18n/videos_en.json (titres de vidéos), publiées dans en/
 - Fil « Derniers articles » de l'accueil et lien « Blogue » du menu
+- SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
+- Redirections des anciennes adresses Wix encore vues dans Search Console
 
 Usage : python build.py   (nécessite : pip install markdown)
 Le script est sans danger à relancer : le résultat est toujours le même.
@@ -251,11 +253,310 @@ def alternates_paire(chemin_fr, chemin_en):
     return [("fr-CA", SITE + chemin_fr), ("en", SITE + chemin_en), ("x-default", SITE + chemin_fr)]
 
 
+# ---------------------------------------------------------------- SEO, sitemap, redirections
+SEO_DEBUT = "<!-- SEO:START -->"
+SEO_FIN = "<!-- SEO:END -->"
+IMAGE_EQUIPE = "/img/equipe.webp"
+IMAGE_EQUIPE_W = 698
+IMAGE_EQUIPE_H = 524
+SAME_AS = [
+    "https://www.youtube.com/@PlusdeMillage",
+    "https://www.instagram.com/plusdemillage/",
+    "https://x.com/charlesalexg",
+]
+EMAIL = "info@plusdemillage.com"
+SIMULATEUR = "https://simulateur.plusdemillage.com"
+TABLEAU_BORD = "https://prodpdm-senc.github.io/Hydro_quebec_dashboard/"
+BALADO = "https://www.youtube.com/playlist?list=PLGt8UUiVi4yVIH0jVKUwIOBLZZPzzdh5Z"
+
+# Anciennes adresses Wix qui reçoivent encore des impressions dans Search Console.
+# (dossier servi par GitHub Pages, destination sur le site actuel)
+REDIRECTIONS_WIX = [
+    ("contact", "/#contact"),
+    ("a-propos", "/#a-propos"),
+    ("à-propos", "/#a-propos"),
+    ("courbes-de-recharge", "/resultats/"),
+    ("dashboard-énergétique", "/#outils"),
+    ("dashboard-energetique", "/#outils"),
+    ("s-projects-basic", "/"),
+    ("general-4", "/"),
+]
+
+
+def retirer_bloc_seo(texte):
+    return re.sub(r"\n?%s.*?%s\n?" % (re.escape(SEO_DEBUT), re.escape(SEO_FIN)), "\n", texte, count=1, flags=re.S)
+
+
+def json_ld(graph):
+    brut = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return '<script type="application/ld+json">%s</script>' % brut.replace("<", "\\u003c")
+
+
+def organisation():
+    return {
+        "@type": "Organization",
+        "@id": SITE + "/#organization",
+        "name": "Plus de Millage",
+        "url": SITE + "/",
+        "email": EMAIL,
+        "logo": SITE + "/favicon.ico",
+        "sameAs": SAME_AS,
+    }
+
+
+def fil_ariane(crumbs):
+    """crumbs : liste de (nom, url absolue)."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": nom, "item": url}
+            for i, (nom, url) in enumerate(crumbs)
+        ],
+    }
+
+
+def nom_accueil(lang):
+    return "Home" if lang == "en" else "Accueil"
+
+
+def url_accueil(lang):
+    return SITE + ("/en/" if lang == "en" else "/")
+
+
+def poser_seo(page, lang, canon, og_type, graph, image=None, autre_langue=True):
+    page = retirer_bloc_seo(page)
+    m_titre = re.search(r"<title>(.*?)</title>", page, re.S)
+    m_desc = re.search(r'<meta name="description" content="(.*?)">', page, re.S)
+    if not m_titre or not m_desc:
+        sys.exit("Titre ou meta description introuvable pour %s" % canon)
+    titre = html.unescape(m_titre.group(1))
+    description = html.unescape(m_desc.group(1))
+    locale = "en_CA" if lang == "en" else "fr_CA"
+    if image is None:
+        image = {"url": SITE + IMAGE_EQUIPE, "width": IMAGE_EQUIPE_W, "height": IMAGE_EQUIPE_H,
+                 "alt": "Alex and Gabriel" if lang == "en" else "Alex et Gabriel"}
+    lignes = [
+        '<link rel="canonical" href="%s">' % esc(canon),
+        '<meta property="og:title" content="%s">' % esc(titre),
+        '<meta property="og:description" content="%s">' % esc(description),
+        '<meta property="og:type" content="%s">' % esc(og_type),
+        '<meta property="og:url" content="%s">' % esc(canon),
+        '<meta property="og:site_name" content="Plus de Millage">',
+        '<meta property="og:locale" content="%s">' % locale,
+    ]
+    if autre_langue:
+        lignes.append('<meta property="og:locale:alternate" content="%s">' % ("fr_CA" if lang == "en" else "en_CA"))
+    lignes.append('<meta property="og:image" content="%s">' % esc(image["url"]))
+    if image.get("width"):
+        lignes.append('<meta property="og:image:width" content="%d">' % image["width"])
+        lignes.append('<meta property="og:image:height" content="%d">' % image["height"])
+    if image.get("alt"):
+        lignes.append('<meta property="og:image:alt" content="%s">' % esc(image["alt"]))
+    lignes += [
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % esc(titre),
+        '<meta name="twitter:description" content="%s">' % esc(description),
+        '<meta name="twitter:image" content="%s">' % esc(image["url"]),
+        json_ld(graph),
+    ]
+    bloc = SEO_DEBUT + "\n" + "\n".join(lignes) + "\n" + SEO_FIN + "\n"
+    if "</head>" not in page:
+        sys.exit("Balise </head> introuvable pour %s" % canon)
+    return page.replace("</head>", bloc + "</head>", 1)
+
+
+def description_page(page):
+    m = re.search(r'<meta name="description" content="(.*?)">', page, re.S)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def graph_accueil(lang, description):
+    url = url_accueil(lang)
+    return [
+        organisation(),
+        {
+            "@type": "WebSite",
+            "@id": url + "#website",
+            "name": "Plus de Millage",
+            "url": url,
+            "inLanguage": "en" if lang == "en" else "fr-CA",
+            "description": description,
+            "publisher": {"@id": SITE + "/#organization"},
+        },
+    ]
+
+
+def image_article(a):
+    image = a["meta"].get("image")
+    if not image:
+        return None
+    if image.startswith("http://") or image.startswith("https://"):
+        url = image
+    else:
+        url = SITE + "/" + image.lstrip("/")
+    return {"url": url, "alt": a["meta"]["titre"]}
+
+
+def graph_article(a, lang, url):
+    blog = SITE + ("/en/blog/" if lang == "en" else "/blog/")
+    nom_blog = "Blog" if lang == "en" else "Blogue"
+    auteur = a["meta"].get("auteur") or "Plus de Millage"
+    noeud = {
+        "@type": "BlogPosting",
+        "headline": a["meta"]["titre"],
+        "description": a["meta"].get("resume", ""),
+        "datePublished": a["date"].isoformat(),
+        "inLanguage": "en" if lang == "en" else "fr-CA",
+        "mainEntityOfPage": url,
+        "url": url,
+        "author": {"@type": "Organization", "name": auteur, "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+    }
+    image = image_article(a)
+    if image:
+        noeud["image"] = image["url"]
+    return [
+        noeud,
+        fil_ariane([(nom_accueil(lang), url_accueil(lang)), (nom_blog, blog), (a["meta"]["titre"], url)]),
+    ]
+
+
+def graph_fil(lang, nom, url):
+    return [fil_ariane([(nom_accueil(lang), url_accueil(lang)), (nom, url)])]
+
+
+def ecrire_robots():
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
+
+
+def ecrire_sitemap(articles):
+    entrees = [
+        (SITE + "/", None),
+        (SITE + "/en/", None),
+        (SITE + "/blog/", None),
+        (SITE + "/en/blog/", None),
+        (SITE + "/resultats/", None),
+        (SITE + "/en/results/", None),
+        (SITE + "/confidentialite/", None),
+        (SITE + "/en/privacy/", None),
+    ]
+    en_par_slug = {a["slug"]: a for a in articles["en"]}
+    fr_slugs = {a["slug"] for a in articles["fr"]}
+    for a in articles["fr"]:
+        entrees.append((SITE + "/blog/%s/" % a["slug"], a["date"].isoformat()))
+        jumelle = en_par_slug.get(a["slug"])
+        if jumelle:
+            entrees.append((SITE + "/en/blog/%s/" % a["slug"], jumelle["date"].isoformat()))
+    for a in articles["en"]:
+        if a["slug"] not in fr_slugs:
+            entrees.append((SITE + "/en/blog/%s/" % a["slug"], a["date"].isoformat()))
+    lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod in entrees:
+        lignes.append("  <url>")
+        lignes.append("    <loc>%s</loc>" % esc(loc))
+        if lastmod:
+            lignes.append("    <lastmod>%s</lastmod>" % lastmod)
+        lignes.append("  </url>")
+    lignes.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+
+
+def ecrire_llms(articles):
+    def ligne(a, prefixe):
+        return "- [%s](%s%s/) (%s) : %s" % (
+            a["meta"]["titre"], SITE, prefixe + a["slug"], a["date"].isoformat(), a["meta"].get("resume", ""))
+    fr = "\n".join(ligne(a, "/blog/") for a in articles["fr"])
+    en = "\n".join(ligne(a, "/en/blog/") for a in articles["en"])
+    texte = """# Plus de Millage
+
+> Essais de véhicules électriques au Québec : consommation réelle, recharge et autonomie en hiver.
+
+Alex et Gabriel, ingénieurs de métier, animent Plus de Millage depuis 2020. La chaîne est consacrée à l’automobile et surtout à la transition vers les véhicules électrifiés. Le site est en français (Québec), avec une version anglaise.
+
+Contact : %s
+
+## Défi 500 km
+
+Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 km Challenge de Bjørn Nyland. Une seule question : votre véhicule y arrive-t-il?
+
+- [Simulateur Défi 500 km](%s)
+- [Résultats du Défi 500 km](%s/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
+- [500 km Challenge results](%s/en/results/)
+
+## Pages
+
+- [Accueil](%s/)
+- [English home](%s/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
+- [Blogue](%s/blog/) : articles sur les véhicules électriques au Québec.
+- [Blog](%s/en/blog/)
+- [Confidentialité](%s/confidentialite/)
+- [Privacy](%s/en/privacy/)
+- [Tableau de bord énergétique](%s) : la production et la demande d’électricité au Canada, en direct.
+- [YouTube](%s)
+- [Balado](%s)
+- [Instagram](https://www.instagram.com/plusdemillage/)
+- [X](https://x.com/charlesalexg)
+
+## Articles (français)
+
+%s
+
+## Articles (English)
+
+%s
+""" % (EMAIL, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, TABLEAU_BORD,
+       SAME_AS[0], BALADO, fr, en)
+    (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
+
+
+def ecrire_redirections():
+    """Pages stub (meta refresh, lien visible, canonical), sur le modèle de /post/."""
+    for dossier, destination in REDIRECTIONS_WIX:
+        canon = SITE + destination
+        page = (
+            "<!doctype html>\n"
+            '<html lang="fr-CA">\n'
+            "<head>\n"
+            '<meta charset="utf-8">\n'
+            "<title>Redirection | Plus de Millage</title>\n"
+            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            '<link rel="canonical" href="%s">\n'
+            '<meta http-equiv="refresh" content="0; url=%s">\n'
+            '<script>location.replace("%s");</script>\n'
+            "</head>\n"
+            '<body><p>Cette page a déménagé : <a href="%s">cliquez ici</a>.</p></body>\n'
+            "</html>\n"
+        ) % (esc(canon), esc(destination), destination, esc(destination))
+        chemin = ROOT / dossier
+        chemin.mkdir(parents=True, exist_ok=True)
+        (chemin / "index.html").write_text(page, encoding="utf-8")
+
+
+def ecrire_favicon(html_source):
+    import base64
+    import struct
+    m = re.search(r'rel="icon" type="image/png" href="data:image/png;base64,([^"]+)"', html_source)
+    if not m:
+        sys.exit("Icône PNG introuvable dans index.html : favicon.ico non généré")
+    png = base64.b64decode(m.group(1))
+    if png[:8] != b"\x89PNG\r\n\x1a\n":
+        sys.exit("L'icône du site n'est pas un PNG valide")
+    largeur = int.from_bytes(png[16:20], "big")
+    hauteur = int.from_bytes(png[20:24], "big")
+    entree = struct.pack("<BBBBHHII", largeur if largeur < 256 else 0, hauteur if hauteur < 256 else 0,
+                         0, 0, 1, 32, len(png), 22)
+    entete = struct.pack("<HHH", 0, 1, 1)
+    (ROOT / "favicon.ico").write_bytes(entete + entree + png)
+
+
 # ---------------------------------------------------------------- pages du blogue
-def gabarit_page(index_html, titre, description, lang, profondeur, contenu, href_autre, alternates):
+def gabarit_page(index_html, titre, description, lang, profondeur, contenu, href_autre, alternates,
+                 canon, graph, og_type="website", image=None):
     """index_html : page d'accueil de la langue (sert de gabarit : en-tête, pied de page, styles)."""
     racine = "../" * profondeur           # vers l'accueil de la langue
-    entete = index_html.split("<body>")[0]
+    entete = retirer_bloc_seo(index_html.split("<body>")[0])
     entete = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(titre), entete, flags=re.S)
     entete = re.sub(r'<meta name="description" content=".*?">',
                     lambda m: '<meta name="description" content="%s">' % esc(description), entete)
@@ -271,8 +572,9 @@ def gabarit_page(index_html, titre, description, lang, profondeur, contenu, href
         bloc = bloc.replace('class="logo" href="/en/"', 'class="logo" href="%s"' % accueil)
         return poser_lien_langue(bloc, lang, href_autre)
 
-    return "%s<body>\n\n%s\n\n%s\n\n%s\n\n</body>\n</html>\n" % (
+    page = "%s<body>\n\n%s\n\n%s\n\n%s\n\n</body>\n</html>\n" % (
         entete, corriger(haut), contenu, bas)
+    return poser_seo(page, lang, canon, og_type, graph, image, autre_langue=bool(alternates))
 
 
 def integrer_videos(corps, lang="fr"):
@@ -308,15 +610,16 @@ def page_article(a, index_html, lang, autre_existe):
             date_lang(a["date"], lang), esc(a["meta"].get("auteur", "Plus de Millage")),
             esc(a["meta"]["titre"]), notes, corps, u["back"]))
     chemin_fr, chemin_en = "/blog/%s/" % a["slug"], "/en/blog/%s/" % a["slug"]
-    autre = ("fr" if lang == "en" else "en")
     if autre_existe:
         href_autre = chemin_fr if lang == "en" else chemin_en
         alternates = alternates_paire(chemin_fr, chemin_en)
     else:
         href_autre = "/blog/" if lang == "en" else "/en/blog/"
         alternates = []
+    url = SITE + (chemin_en if lang == "en" else chemin_fr)
     return gabarit_page(index_html, a["meta"]["titre"] + " | Plus de Millage",
-                        a["meta"].get("resume", ""), lang, 2, contenu, href_autre, alternates)
+                        a["meta"].get("resume", ""), lang, 2, contenu, href_autre, alternates,
+                        url, graph_article(a, lang, url), "article", image_article(a))
 
 
 def page_liste(articles, index_html, lang):
@@ -330,9 +633,11 @@ def page_liste(articles, index_html, lang):
     contenu = (
         '<main>\n  <section>\n    <div class="wrap">\n'
         '      <div class="head"><div><span class="eyebrow">%s</span>'
-        '<h2>%s</h2></div></div>\n      %s\n    </div>\n  </section>\n</main>' % (u["blog"], u["all"], liste))
+        '<h1>%s</h1></div></div>\n      %s\n    </div>\n  </section>\n</main>' % (u["blog"], u["all"], liste))
+    url = SITE + ("/en/blog/" if lang == "en" else "/blog/")
     return gabarit_page(index_html, u["blog_title"], u["blog_desc"], lang, 1, contenu,
-                        "/blog/" if lang == "en" else "/en/blog/", alternates_paire("/blog/", "/en/blog/"))
+                        "/blog/" if lang == "en" else "/en/blog/", alternates_paire("/blog/", "/en/blog/"),
+                        url, graph_fil(lang, u["blog"], url))
 
 
 def construire_blogue(lang, articles, slugs_autre, index_html):
@@ -367,8 +672,10 @@ def construire_pages_fixes(index_par_langue):
                    % (esc(p["meta"]["titre"]), notes, corps))
         moi = "/" + sortie + "/"
         alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
+        url = SITE + moi
         page = gabarit_page(index_par_langue[lang], p["meta"]["titre"] + " | Plus de Millage",
-                            p["meta"].get("resume", ""), lang, 1 + sortie.count("/") - (1 if lang == "en" else 0), contenu, jumelle, alt)
+                            p["meta"].get("resume", ""), lang, 1 + sortie.count("/") - (1 if lang == "en" else 0), contenu, jumelle, alt,
+                            url, graph_fil(lang, p["meta"]["titre"], url))
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
@@ -384,8 +691,10 @@ def construire_resultats(index_par_langue):
         t = resultats.TEXTES[lang]
         moi = "/" + sortie + "/"
         alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
+        url = SITE + moi
         page = gabarit_page(index_par_langue[lang], t["titre"] + " | Plus de Millage", t["desc"], lang, 1,
-                            resultats.contenu_page(lang, lignes), jumelle, alt)
+                            resultats.contenu_page(lang, lignes), jumelle, alt,
+                            url, graph_fil(lang, t["titre"], url))
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
@@ -413,7 +722,8 @@ def accueil_anglais(modele, videos, articles_en):
     texte = remplacer_bloc(texte, "BLOGNAV", '<a href="blog/">%s</a>' % UI["en"]["blog"] if articles_en else "")
     texte = poser_lien_langue(texte, "en", "/")
     entete, corps = texte.split("<body>", 1)
-    return poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
+    texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
+    return poser_seo(texte, "en", SITE + "/en/", "website", graph_accueil("en", description_page(texte)))
 
 
 def main():
@@ -423,13 +733,15 @@ def main():
         videos = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
 
     # --- français
-    modele = INDEX.read_text(encoding="utf-8")
+    modele = retirer_bloc_seo(INDEX.read_text(encoding="utf-8"))
+    ecrire_favicon(modele)
     texte = remplacer_bloc(modele, "VIDEOS", video_cards(videos, "fr"))
     texte = remplacer_bloc(texte, "POSTS", section_accueil(articles["fr"], "fr"))
     texte = remplacer_bloc(texte, "BLOGNAV", '<a href="blog/">Blogue</a>' if articles["fr"] else "")
     texte = poser_lien_langue(texte, "fr", "/en/")
     entete, corps = texte.split("<body>", 1)
     texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
+    texte = poser_seo(texte, "fr", SITE + "/", "website", graph_accueil("fr", description_page(texte)))
     INDEX.write_text(texte, encoding="utf-8")
     slugs = {l: {a["slug"] for a in articles[l]} for l in articles}
     construire_blogue("fr", articles["fr"], slugs["en"], texte)
@@ -441,6 +753,10 @@ def main():
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
     construire_resultats({"fr": texte, "en": accueil_en})
+    ecrire_robots()
+    ecrire_sitemap(articles)
+    ecrire_llms(articles)
+    ecrire_redirections()
     print("OK : %d article(s) en français, %d en anglais" % (len(articles["fr"]), len(articles["en"])))
 
 
