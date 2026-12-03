@@ -6,6 +6,8 @@
 - Version anglaise : posts/en/ (mêmes noms de fichiers), i18n/accueil_en.json (textes de l'accueil)
   et i18n/videos_en.json (titres de vidéos), publiées dans en/
 - Fil « Derniers articles » de l'accueil et lien « Blogue » du menu
+- Page « Méthodologie du Défi 500 km » (/methodologie/ et /en/methodology/)
+- Flux RSS du blogue (/feed.xml et /en/feed.xml)
 - SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
 - Redirections des anciennes adresses Wix encore vues dans Search Console
 
@@ -19,7 +21,8 @@ import shutil
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 import markdown
@@ -37,6 +40,8 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
 MOIS_EN = ["January", "February", "March", "April", "May", "June", "July",
            "August", "September", "October", "November", "December"]
 SITE = "https://plusdemillage.com"
+# Date de publication de la page méthodologie (stable d'une construction à l'autre).
+DATE_METHODE = date(2026, 12, 3)
 
 # Textes de l'interface par langue (le contenu de l'accueil anglais vient de i18n/accueil_en.json)
 UI = {
@@ -253,6 +258,22 @@ def alternates_paire(chemin_fr, chemin_en):
     return [("fr-CA", SITE + chemin_fr), ("en", SITE + chemin_en), ("x-default", SITE + chemin_fr)]
 
 
+def nav_blogue(lang, articles):
+    """Lien du blogue et lien vers la méthodologie, dans l'en-tête."""
+    liens = []
+    if articles:
+        liens.append('<a href="blog/">%s</a>' % UI[lang]["blog"])
+    href = "/en/methodology/" if lang == "en" else "/methodologie/"
+    libelle = "Methodology" if lang == "en" else "Méthodologie"
+    liens.append('<a href="%s">%s</a>' % (href, libelle))
+    return "".join(liens)
+
+
+def date_rfc822(d):
+    """Jour de publication, exprimé à minuit UTC (les articles n'ont pas d'heure)."""
+    return format_datetime(datetime(d.year, d.month, d.day, tzinfo=timezone.utc), usegmt=True)
+
+
 # ---------------------------------------------------------------- SEO, sitemap, redirections
 SEO_DEBUT = "<!-- SEO:START -->"
 SEO_FIN = "<!-- SEO:END -->"
@@ -335,7 +356,10 @@ def poser_seo(page, lang, canon, og_type, graph, image=None, autre_langue=True):
     if image is None:
         image = {"url": SITE + IMAGE_EQUIPE, "width": IMAGE_EQUIPE_W, "height": IMAGE_EQUIPE_H,
                  "alt": "Alex and Gabriel" if lang == "en" else "Alex et Gabriel"}
+    flux = SITE + ("/en/feed.xml" if lang == "en" else "/feed.xml")
+    titre_flux = "Plus de Millage — Blog" if lang == "en" else "Plus de Millage — Blogue"
     lignes = [
+        '<link rel="alternate" type="application/rss+xml" title="%s" href="%s">' % (esc(titre_flux), esc(flux)),
         '<link rel="canonical" href="%s">' % esc(canon),
         '<meta property="og:title" content="%s">' % esc(titre),
         '<meta property="og:description" content="%s">' % esc(description),
@@ -438,6 +462,8 @@ def ecrire_sitemap(articles):
         (SITE + "/en/blog/", None),
         (SITE + "/resultats/", None),
         (SITE + "/en/results/", None),
+        (SITE + "/methodologie/", DATE_METHODE.isoformat()),
+        (SITE + "/en/methodology/", DATE_METHODE.isoformat()),
         (SITE + "/confidentialite/", None),
         (SITE + "/en/privacy/", None),
     ]
@@ -484,6 +510,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Simulateur Défi 500 km](%s)
 - [Résultats du Défi 500 km](%s/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](%s/en/results/)
+- [Méthodologie du Défi 500 km](%s/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 %% et un écart absolu moyen de 5,2 %%.
+- [500 km Challenge methodology](%s/en/methodology/)
 
 ## Pages
 
@@ -491,6 +519,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [English home](%s/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
 - [Blogue](%s/blog/) : articles sur les véhicules électriques au Québec.
 - [Blog](%s/en/blog/)
+- [Flux RSS du blogue](%s/feed.xml)
+- [Blog RSS feed](%s/en/feed.xml)
 - [Confidentialité](%s/confidentialite/)
 - [Privacy](%s/en/privacy/)
 - [Tableau de bord énergétique](%s) : la production et la demande d’électricité au Canada, en direct.
@@ -506,8 +536,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 ## Articles (English)
 
 %s
-""" % (EMAIL, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, TABLEAU_BORD,
-       SAME_AS[0], BALADO, fr, en)
+""" % (EMAIL, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
+       SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en)
     (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
 
 
@@ -549,6 +579,290 @@ def ecrire_favicon(html_source):
                          0, 0, 1, 32, len(png), 22)
     entete = struct.pack("<HHH", 0, 1, 1)
     (ROOT / "favicon.ico").write_bytes(entete + entree + png)
+
+
+# ---------------------------------------------------------------- méthodologie du Défi 500 km et flux RSS
+SLUG_ORIGINE = "1000-km-challenge-bjorn-nyland"
+SLUG_SIMULATEUR = "simulateur-defi-500-km"
+IMAGE_EMBLEME = {
+    "fr": {"url": SITE + "/img/blog/defi-500-km-embleme.jpg",
+           "alt": "Emblème du Défi 500 km aux couleurs du Québec : LaSalle ⇄ Lévis"},
+    "en": {"url": SITE + "/img/blog/defi-500-km-embleme.jpg",
+           "alt": "500 km Challenge emblem in Quebec colours: LaSalle ⇄ Lévis"},
+}
+# Chaque phrase reprend un fait déjà publié (articles, résultats, confidentialité)
+# ou un fait vérifié fourni pour cette page. Aucun chiffre ajouté en dehors de ces sources.
+TEXTES_METHODE = {
+    "fr": {
+        "h1": "Méthodologie du Défi 500 km",
+        "desc": "Comment Plus de Millage réalise le Défi 500 km : aller-retour LaSalle–Lévis, temps total, et validation du simulateur sur 23 essais.",
+        "ouverture": "Le Défi 500 km est l'essai routier que Plus de Millage réalise toujours de la même façon. Cette page rassemble ce que le site documente déjà : le trajet, la façon de compter le temps, le tableau des résultats et le Simulateur Défi 500 km.",
+        "h_trajet": "Le trajet",
+        "trajet_1": "Le départ se fait tôt le matin à LaSalle. On emprunte l'autoroute 20 jusqu'à la tête des ponts, à Lévis, avant de revenir vers Montréal. C'est un aller-retour au Québec, dans des conditions réelles.",
+        "trajet_2": "Le format publié avec le simulateur, et dans l'article sur l'origine du défi, précise le rythme : un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, avec les bornes du Québec et notre climat.",
+        "trajet_3": "Le chronomètre s'arrête au jalon des 500 km. Les pauses sont retranchées du temps total. Le temps total comprend la conduite et les recharges. Cette méthode constante permet de comparer les véhicules électriques entre eux sur un même trajet.",
+        "col_repere": "Repère",
+        "col_valeur": "Ce qui est publié",
+        "reperes": [
+            ("Trajet", "Aller-retour LaSalle–Lévis, par l'autoroute 20, dans des conditions réelles"),
+            ("Vitesse du format publié", "110 km/h sur l'autoroute"),
+            ("Fin du chronomètre", "Jalon des 500 km"),
+            ("Temps total", "Conduite et recharges ; les pauses sont retranchées"),
+            ("Validation du simulateur", "23 essais ; écart moyen de consommation de +0,4 % ; écart absolu moyen de 5,2 %"),
+        ],
+        "h_origine": "D'où vient ce format",
+        "origine_1": "Le Défi 500 km est une adaptation québécoise du 1000 km Challenge du Norvégien Bjørn Nyland. Dans son test, un véhicule doit parcourir 1 000 km le plus vite possible. Le résultat additionne le temps de conduite et le temps passé aux bornes de recharge. Un seul chiffre réunit donc l'autonomie réelle, la vitesse de recharge et l'efficacité sur la route.",
+        "origine_2": "Le récit de cette filiation est dans l'article %s.",
+        "lien_origine": "Le 1000 km Challenge de Bjørn Nyland : d'où vient notre Défi 500 km",
+        "h_tableau": "Le tableau des résultats",
+        "tableau_1": "Chaque véhicule testé est inscrit dans les %s, avec les mesures prises par Alex sur la route. Le tableau se met à jour à partir du fichier de résultats. Il est classé par temps total, du plus rapide au plus lent.",
+        "lien_resultats": "résultats du Défi 500 km",
+        "liste_resultats": "Résultats du Défi 500 km",
+        "tableau_2": "Les colonnes affichées sont le véhicule (constructeur et modèle), la saison des pneus, le temps total, les recharges, le temps de recharge, la consommation (kWh/100 km), la température (°C), la vitesse moyenne (km/h), la vitesse moyenne avec recharge (km/h), la batterie (kWh), la puissance maximale de recharge (kW), le trajet et une note.",
+        "tableau_3": "La température, la saison et le trajet varient d'un essai à l'autre : comparez avec prudence. S/O signifie non applicable, lorsqu'aucune recharge n'a été nécessaire.",
+        "h_sim": "Le Simulateur Défi 500 km",
+        "sim_1": "Le %s reprend cette formule pour estimer le trajet du véhicule de votre choix. Les réglages ci-dessous sont ceux décrits dans l'article %s. Ce sont les réglages du simulateur. Le déroulement de l'essai sur la route reste celui décrit plus haut : trajet, chronomètre et temps total.",
+        "lien_sim_outil": "Simulateur Défi 500 km",
+        "lien_sim": "Simulateur Défi 500 km : de LaSalle à Lévis",
+        "sim_vehicule": "Vous choisissez d'abord le véhicule : l'année, la marque, le modèle selon la version RNCan, l'autonomie RNCan, la batterie utilisable, la puissance maximale de recharge en courant continu, la présence d'une thermopompe, une architecture 800 V et des pneus d'hiver.",
+        "sim_trajet": "Vous réglez ensuite le trajet : la date et l'heure de départ, la vitesse, le pourcentage de batterie au départ, la charge maximale, les réserves aux bornes et à l'arrivée, la puissance minimale des bornes, l'accès aux Superchargeurs Tesla, la priorité donnée au Circuit électrique, à Sprint, à Tesla et à Couche-Tard, ainsi que le préchauffage de la batterie avant la recharge.",
+        "sim_meteo": "La météo peut suivre les prévisions Open-Meteo, jusqu'à 16 jours à l'avance ou pour une date passée, ou être saisie à la main.",
+        "sim_prive": "Le simulateur ne demande aucun renseignement personnel. Pour estimer le trajet, il demande la météo à Open-Meteo à partir des coordonnées de l'itinéraire LaSalle–Lévis, pas des vôtres.",
+        "sim_sources": "Les sources du modèle sont les cotes RNCan, un itinéraire établi avec OSRM et OpenStreetMap, les bornes rapides de RNCan et de l'AFDC ainsi que d'OpenStreetMap, et les coefficients Road Load de l'EPA pour les années 2012 à 2026.",
+        "sim_valid": "Le simulateur a été validé sur le tableau Défi 500 km de Plus de Millage : 23 essais, un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %.",
+        "h_suite": "Pour aller plus loin",
+        "lien_blog": "Blogue",
+        "h_faq": "Questions fréquentes",
+        "faq": [
+            ("Qu'est-ce que le Défi 500 km ?",
+             "Le Défi 500 km est un essai routier que Plus de Millage réalise toujours de la même façon, pour comparer des véhicules électriques sur un même trajet, dans des conditions réelles. C'est une adaptation québécoise du 1000 km Challenge de Bjørn Nyland : un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, avec les bornes du Québec et notre climat."),
+            ("Comment le temps total est-il calculé ?",
+             "Le départ se fait tôt le matin à LaSalle. Le trajet emprunte l'autoroute 20 jusqu'à la tête des ponts, à Lévis, puis revient vers Montréal. Le chronomètre s'arrête au jalon des 500 km. Les pauses sont retranchées du temps total. Le temps total comprend la conduite et les recharges."),
+            ("Qu'est-ce qui peut changer d'un essai à l'autre ?",
+             "La méthode reste la même. La température, la saison et le trajet varient d'un essai à l'autre : comparez avec prudence. S/O signifie non applicable, lorsqu'aucune recharge n'a été nécessaire."),
+            ("Comment le simulateur a-t-il été validé ?",
+             "Le Simulateur Défi 500 km reprend la formule du Défi 500 km pour estimer le trajet du véhicule choisi. Il est en ligne à https://simulateur.plusdemillage.com. Il a été validé sur le tableau Défi 500 km de Plus de Millage : 23 essais, un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %."),
+        ],
+    },
+    "en": {
+        "h1": "500 km Challenge methodology",
+        "desc": "How Plus de Millage runs the 500 km Challenge: a LaSalle–Lévis round trip, total time, and simulator checks on 23 runs.",
+        "ouverture": "The 500 km Challenge is a road test we always run the same way. This page gathers what the site already documents: the route, how time is counted, the results table and the 500 km Challenge Simulator.",
+        "h_trajet": "The route",
+        "trajet_1": "We leave early in the morning from LaSalle, then take Highway 20 to the bridgehead in Lévis before heading back to Montreal. It is a round trip in Quebec, in real-world conditions.",
+        "trajet_2": "The format published with the simulator, and in the article on where the challenge comes from, sets the pace: a round trip between LaSalle and Lévis at 110 km/h on the highway, with Quebec's chargers and our climate.",
+        "trajet_3": "The clock stops at the 500 km mark, and breaks are subtracted from the total time. Total time includes driving and charging. This consistent method lets us compare electric vehicles with one another on the same route.",
+        "col_repere": "Marker",
+        "col_valeur": "What is published",
+        "reperes": [
+            ("Route", "LaSalle–Lévis round trip, on Highway 20, in real-world conditions"),
+            ("Published format speed", "110 km/h on the highway"),
+            ("When the clock stops", "The 500 km mark"),
+            ("Total time", "Driving and charging; breaks are subtracted"),
+            ("Simulator check", "23 tests; average consumption deviation of +0.4%; mean absolute deviation of 5.2%"),
+        ],
+        "h_origine": "Where this format comes from",
+        "origine_1": "The 500 km Challenge is a Quebec adaptation of Norwegian Bjørn Nyland's 1000 km Challenge. In his test, a vehicle must cover 1,000 km as quickly as possible. The result is the sum of the time spent driving and the time spent at charging stations. A single number therefore combines real-world range, charging speed and efficiency on the road.",
+        "origine_2": "The full account of that lineage is in the article %s.",
+        "lien_origine": "Bjørn Nyland's 1000 km Challenge: where our 500 km Challenge comes from",
+        "h_tableau": "The results table",
+        "tableau_1": "Every vehicle tested is listed in the %s, with the readings Alex took on the road. The table updates from our results file. It is ranked by total time, fastest to slowest.",
+        "lien_resultats": "500 km Challenge results",
+        "liste_resultats": "500 km Challenge results",
+        "tableau_2": "The columns shown are the vehicle (make and model), tire season, total time, charging stops, charging time, consumption (kWh/100 km), temperature (°C), average speed (km/h), average speed including charging (km/h), battery (kWh), peak charging power (kW), route and a note.",
+        "tableau_3": "Temperature, season and route differ from one run to the next: compare with care. N/A means not applicable (no charging stop needed).",
+        "h_sim": "The 500 km Challenge Simulator",
+        "sim_1": "The %s reuses this formula to estimate the trip for the vehicle of your choice. The settings below are those described in the article %s. These are the simulator's settings. On the road, the run remains the route, the clock and the total time described above.",
+        "lien_sim_outil": "500 km Challenge Simulator",
+        "lien_sim": "500 km Challenge Simulator: from LaSalle to Lévis",
+        "sim_vehicule": "You first choose the vehicle: the year, the make, the model according to the NRCan trim, the NRCan range, the usable battery, the maximum DC charging power, whether it has a heat pump, an 800 V architecture and winter tires.",
+        "sim_trajet": "You then set up the trip: the departure date and time, the speed, the battery percentage at departure, the maximum charge, the reserves at chargers and at arrival, the minimum charger power, access to Tesla Superchargers, the priority given to the Circuit électrique, Sprint, Tesla and Couche-Tard, as well as battery preheating before charging.",
+        "sim_meteo": "The weather can follow the Open-Meteo forecasts, up to 16 days ahead or for a past date, or be entered by hand.",
+        "sim_prive": "The simulator asks for no personal information. To estimate the trip, it requests the weather from Open-Meteo using the coordinates of the LaSalle–Lévis route, not yours.",
+        "sim_sources": "The model's sources are the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026.",
+        "sim_valid": "The simulator was validated against Plus de Millage's 500 km Challenge table: 23 tests, an average consumption deviation of +0.4% and a mean absolute deviation of 5.2%.",
+        "h_suite": "Where to go next",
+        "lien_blog": "Blog",
+        "h_faq": "Frequently asked questions",
+        "faq": [
+            ("What is the 500 km Challenge?",
+             "The 500 km Challenge is a road test we always run the same way, so we can compare electric vehicles on the same route, in real-world conditions. It is a Quebec adaptation of Bjørn Nyland's 1000 km Challenge: a round trip between LaSalle and Lévis at 110 km/h on the highway, with Quebec's chargers and our climate."),
+            ("How is total time counted?",
+             "We leave early in the morning from LaSalle, then take Highway 20 to the bridgehead in Lévis before heading back to Montreal. The clock stops at the 500 km mark, and breaks are subtracted from the total time. Total time includes driving and charging."),
+            ("What can differ from one run to the next?",
+             "The method stays the same. Temperature, season and route differ from one run to the next: compare with care. N/A means not applicable (no charging stop needed)."),
+            ("How was the simulator checked?",
+             "The 500 km Challenge Simulator reuses the formula of the 500 km Challenge to estimate the trip for the vehicle you choose. It is online at https://simulateur.plusdemillage.com. It was validated against Plus de Millage's 500 km Challenge table: 23 tests, an average consumption deviation of +0.4% and a mean absolute deviation of 5.2%."),
+        ],
+    },
+}
+
+
+def lien_article(lang, articles_lang, slug, libelle):
+    if any(a["slug"] == slug for a in articles_lang):
+        base = "/en/blog/" if lang == "en" else "/blog/"
+        return '<a href="%s%s/">%s</a>' % (base, esc(slug), esc(libelle))
+    return esc(libelle)
+
+
+def tableau_reperes(t):
+    corps = "\n".join(
+        '<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in t["reperes"])
+    return ('<table>\n<thead><tr><th scope="col">%s</th><th scope="col">%s</th></tr></thead>\n'
+            '<tbody>\n%s\n</tbody>\n</table>' % (esc(t["col_repere"]), esc(t["col_valeur"]), corps))
+
+
+def html_faq(faq):
+    return "\n".join("<h3>%s</h3>\n<p>%s</p>" % (esc(q), esc(r)) for q, r in faq)
+
+
+def contenu_methodologie(lang, articles_lang):
+    t = TEXTES_METHODE[lang]
+    accueil = "/en/" if lang == "en" else "/"
+    resultats_href = "/en/results/" if lang == "en" else "/resultats/"
+    blog_href = "/en/blog/" if lang == "en" else "/blog/"
+    origine = lien_article(lang, articles_lang, SLUG_ORIGINE, t["lien_origine"])
+    article_sim = lien_article(lang, articles_lang, SLUG_SIMULATEUR, t["lien_sim"])
+    outil = '<a href="%s">%s</a>' % (esc(SIMULATEUR), esc(t["lien_sim_outil"]))
+    page_resultats = '<a href="%s">%s</a>' % (resultats_href, esc(t["lien_resultats"]))
+    faq = html_faq(t["faq"])
+    return """<main>
+  <article class="wrap article">
+    <p><a href="%s">%s</a> · %s</p>
+    <span class="eyebrow">%s · Plus de Millage</span>
+    <h1>%s</h1>
+    <p>%s</p>
+    <h2 id="trajet">%s</h2>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    %s
+    <h2 id="origine">%s</h2>
+    <p>%s</p>
+    <p>%s</p>
+    <h2 id="tableau">%s</h2>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <h2 id="simulateur">%s</h2>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <p>%s</p>
+    <h2 id="suite">%s</h2>
+    <ul>
+      <li><a href="%s">%s</a></li>
+      <li><a href="%s">%s</a></li>
+      <li><a href="%s">%s</a></li>
+    </ul>
+    <h2 id="faq">%s</h2>
+    %s
+  </article>
+</main>""" % (
+        accueil, esc(nom_accueil(lang)), esc(t["h1"]),
+        esc(date_lang(DATE_METHODE, lang)),
+        esc(t["h1"]),
+        esc(t["ouverture"]),
+        esc(t["h_trajet"]), esc(t["trajet_1"]), esc(t["trajet_2"]), esc(t["trajet_3"]),
+        tableau_reperes(t),
+        esc(t["h_origine"]), esc(t["origine_1"]), t["origine_2"] % origine,
+        esc(t["h_tableau"]), t["tableau_1"] % page_resultats, esc(t["tableau_2"]), esc(t["tableau_3"]),
+        esc(t["h_sim"]), t["sim_1"] % (outil, article_sim),
+        esc(t["sim_vehicule"]), esc(t["sim_trajet"]), esc(t["sim_meteo"]), esc(t["sim_prive"]),
+        esc(t["sim_sources"]), esc(t["sim_valid"]),
+        esc(t["h_suite"]), resultats_href, esc(t["liste_resultats"]), blog_href, esc(t["lien_blog"]),
+        esc(SIMULATEUR), esc(t["lien_sim_outil"]),
+        esc(t["h_faq"]), faq,
+    )
+
+
+def graph_methodologie(lang, url, t):
+    article = {
+        "@type": "Article",
+        "headline": t["h1"],
+        "description": t["desc"],
+        "datePublished": DATE_METHODE.isoformat(),
+        "dateModified": DATE_METHODE.isoformat(),
+        "inLanguage": "en" if lang == "en" else "fr-CA",
+        "mainEntityOfPage": url,
+        "url": url,
+        "author": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+        "image": IMAGE_EMBLEME[lang]["url"],
+    }
+    faq = {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
+            for q, r in t["faq"]
+        ],
+    }
+    return [
+        article,
+        fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["h1"], url)]),
+        faq,
+    ]
+
+
+def construire_methodologie(index_par_langue, articles):
+    for lang, sortie, jumelle in (
+        ("fr", "methodologie", "/en/methodology/"),
+        ("en", "en/methodology", "/methodologie/"),
+    ):
+        t = TEXTES_METHODE[lang]
+        moi = "/" + sortie + "/"
+        url = SITE + moi
+        profondeur = 1 + sortie.count("/") - (1 if lang == "en" else 0)
+        page = gabarit_page(
+            index_par_langue[lang], t["h1"] + " | Plus de Millage", t["desc"], lang, profondeur,
+            contenu_methodologie(lang, articles[lang]), jumelle,
+            alternates_paire("/methodologie/", "/en/methodology/"),
+            url, graph_methodologie(lang, url, t), "article", IMAGE_EMBLEME[lang])
+        dossier = ROOT / sortie
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "index.html").write_text(page, encoding="utf-8")
+
+
+def ecrire_flux(articles):
+    """Flux RSS 2.0 du blogue, un par langue."""
+    for lang, rel, blog in (("fr", "feed.xml", "/blog/"), ("en", "en/feed.xml", "/en/blog/")):
+        titre = "Plus de Millage — Blog" if lang == "en" else "Plus de Millage — Blogue"
+        url_flux = SITE + "/" + rel
+        items, dates = [], []
+        for a in articles[lang]:
+            url = SITE + blog + a["slug"] + "/"
+            desc = a["meta"].get("resume") or a["meta"]["titre"]
+            dates.append(a["date"])
+            items.append(
+                "    <item>\n"
+                "      <title>%s</title>\n"
+                "      <link>%s</link>\n"
+                '      <guid isPermaLink="true">%s</guid>\n'
+                "      <pubDate>%s</pubDate>\n"
+                "      <description>%s</description>\n"
+                "    </item>" % (esc(a["meta"]["titre"]), esc(url), esc(url), date_rfc822(a["date"]), esc(desc)))
+        dernier = max(dates) if dates else DATE_METHODE
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            "  <channel>\n"
+            "    <title>%s</title>\n"
+            "    <link>%s</link>\n"
+            "    <description>%s</description>\n"
+            "    <language>%s</language>\n"
+            "    <lastBuildDate>%s</lastBuildDate>\n"
+            '    <atom:link href="%s" rel="self" type="application/rss+xml"/>\n'
+            "%s\n"
+            "  </channel>\n"
+            "</rss>\n"
+        ) % (esc(titre), esc(SITE + blog), esc(UI[lang]["blog_desc"]),
+             "en-CA" if lang == "en" else "fr-CA", date_rfc822(dernier), esc(url_flux), "\n".join(items))
+        chemin = ROOT / rel
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(xml, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- pages du blogue
@@ -719,7 +1033,7 @@ def accueil_anglais(modele, videos, articles_en):
     texte = texte.replace('class="logo" href="/"', 'class="logo" href="/en/"')
     texte = remplacer_bloc(texte, "VIDEOS", video_cards(videos, "en"))
     texte = remplacer_bloc(texte, "POSTS", section_accueil(articles_en, "en"))
-    texte = remplacer_bloc(texte, "BLOGNAV", '<a href="blog/">%s</a>' % UI["en"]["blog"] if articles_en else "")
+    texte = remplacer_bloc(texte, "BLOGNAV", nav_blogue("en", articles_en))
     texte = poser_lien_langue(texte, "en", "/")
     entete, corps = texte.split("<body>", 1)
     texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
@@ -737,7 +1051,7 @@ def main():
     ecrire_favicon(modele)
     texte = remplacer_bloc(modele, "VIDEOS", video_cards(videos, "fr"))
     texte = remplacer_bloc(texte, "POSTS", section_accueil(articles["fr"], "fr"))
-    texte = remplacer_bloc(texte, "BLOGNAV", '<a href="blog/">Blogue</a>' if articles["fr"] else "")
+    texte = remplacer_bloc(texte, "BLOGNAV", nav_blogue("fr", articles["fr"]))
     texte = poser_lien_langue(texte, "fr", "/en/")
     entete, corps = texte.split("<body>", 1)
     texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
@@ -753,11 +1067,14 @@ def main():
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
     construire_resultats({"fr": texte, "en": accueil_en})
+    construire_methodologie({"fr": texte, "en": accueil_en}, articles)
+    ecrire_flux(articles)
     ecrire_robots()
     ecrire_sitemap(articles)
     ecrire_llms(articles)
     ecrire_redirections()
-    print("OK : %d article(s) en français, %d en anglais" % (len(articles["fr"]), len(articles["en"])))
+    print("OK : %d article(s) en français, %d en anglais, méthodologie et flux RSS"
+          % (len(articles["fr"]), len(articles["en"])))
 
 
 if __name__ == "__main__":

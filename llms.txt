@@ -13,6 +13,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Simulateur Défi 500 km](https://simulateur.plusdemillage.com)
 - [Résultats du Défi 500 km](https://plusdemillage.com/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](https://plusdemillage.com/en/results/)
+- [Méthodologie du Défi 500 km](https://plusdemillage.com/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %.
+- [500 km Challenge methodology](https://plusdemillage.com/en/methodology/)
 
 ## Pages
 
@@ -20,6 +22,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [English home](https://plusdemillage.com/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
 - [Blogue](https://plusdemillage.com/blog/) : articles sur les véhicules électriques au Québec.
 - [Blog](https://plusdemillage.com/en/blog/)
+- [Flux RSS du blogue](https://plusdemillage.com/feed.xml)
+- [Blog RSS feed](https://plusdemillage.com/en/feed.xml)
 - [Confidentialité](https://plusdemillage.com/confidentialite/)
 - [Privacy](https://plusdemillage.com/en/privacy/)
 - [Tableau de bord énergétique](https://prodpdm-senc.github.io/Hydro_quebec_dashboard/) : la production et la demande d’électricité au Canada, en direct.

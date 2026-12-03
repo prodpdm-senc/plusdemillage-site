@@ -46,6 +46,7 @@ TEXTES = {
                   "La température, la saison et le trajet varient d’un essai à l’autre : comparez avec prudence.",
                   "S/O : non applicable (aucune recharge nécessaire)."],
         "source": "Ouvrir le fichier source", "retour": "← Tous nos outils", "mis_a_jour": "Données en lecture seule.",
+        "methode": "Méthodologie du Défi 500 km", "methode_href": "/methodologie/",
         "so": "S/O", "defi": "Défi 500 km", "classement": "Classé par temps total, du plus rapide au plus lent.",
         "ete_val": "Été", "hiver_val": "Hiver",
     },
@@ -64,6 +65,7 @@ TEXTES = {
                   "Temperature, season and route differ from one run to the next: compare with care.",
                   "N/A: not applicable (no charging stop needed)."],
         "source": "Open the source file", "retour": "← All our tools", "mis_a_jour": "Read-only data.",
+        "methode": "500 km Challenge methodology", "methode_href": "/en/methodology/",
         "so": "N/A", "defi": "500 km Challenge", "classement": "Ranked by total time, fastest to slowest.",
         "ete_val": "Summer", "hiver_val": "Winter",
     },
@@ -313,6 +315,7 @@ def contenu_page(lang, lignes):
   <section class="res">
     <div class="wrap">
       <a class="back" href="%(accueil)s#outils">%(retour)s</a>
+      <a class="back" href="%(methode_href)s">%(methode)s</a>
       <span class="eyebrow">%(defi)s</span>
       <h1>%(titre)s</h1>
       <p class="lead">%(lead)s</p>
@@ -345,7 +348,8 @@ def contenu_page(lang, lignes):
 </main>
 <script type="application/json" id="res-cfg">%(cfg)s</script>
 %(js)s""" % {
-        "accueil": accueil, "retour": esc(t["retour"]), "defi": esc(t["defi"]), "titre": esc(t["titre"]), "lead": esc(t["lead"]),
+        "accueil": accueil, "retour": esc(t["retour"]), "methode": esc(t["methode"]), "methode_href": esc(t["methode_href"]),
+        "defi": esc(t["defi"]), "titre": esc(t["titre"]), "lead": esc(t["lead"]),
         "saison": esc(t["saison"]), "tous": esc(t["tous"]), "ete": esc(t["ete"]), "hiver": esc(t["hiver"]),
         "cherche": esc(t["cherche"]), "compte": esc(t["compte"] % len(lignes)), "classement": esc(t["classement"]),
         "entetes": entetes, "corps": corps, "aucun": esc(t["aucun"]), "notes_titre": esc(t["notes_titre"]),
