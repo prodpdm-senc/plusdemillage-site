@@ -7,6 +7,7 @@
   et i18n/videos_en.json (titres de vidéos), publiées dans en/
 - Fil « Derniers articles » de l'accueil et lien « Blogue » du menu
 - Page « Méthodologie du Défi 500 km » (/methodologie/ et /en/methodology/)
+- Fiche par essai du Défi 500 km (/resultats/<slug>/ et /en/results/<slug>/)
 - Flux RSS du blogue (/feed.xml et /en/feed.xml)
 - SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
 - Polices locales (Anton, Montserrat, JetBrains Mono) et feuille /assets/style.css
@@ -538,7 +539,7 @@ def ecrire_robots():
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
 
 
-def ecrire_sitemap(articles):
+def ecrire_sitemap(articles, essais=None):
     entrees = [
         (SITE + "/", None),
         (SITE + "/en/", None),
@@ -546,6 +547,11 @@ def ecrire_sitemap(articles):
         (SITE + "/en/blog/", None),
         (SITE + "/resultats/", None),
         (SITE + "/en/results/", None),
+    ]
+    for d in essais or []:
+        entrees.append((SITE + "/resultats/%s/" % d["slug"], None))
+        entrees.append((SITE + "/en/results/%s/" % d["slug"], None))
+    entrees += [
         (SITE + "/methodologie/", DATE_METHODE.isoformat()),
         (SITE + "/en/methodology/", DATE_METHODE.isoformat()),
         (SITE + "/confidentialite/", None),
@@ -573,12 +579,17 @@ def ecrire_sitemap(articles):
     (ROOT / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
 
-def ecrire_llms(articles):
+def ecrire_llms(articles, essais=None):
     def ligne(a, prefixe):
         return "- [%s](%s%s/) (%s) : %s" % (
             a["meta"]["titre"], SITE, prefixe + a["slug"], a["date"].isoformat(), a["meta"].get("resume", ""))
+    def ligne_fiche(d, lang, prefixe):
+        return "- [%s](%s%s%s/) : %s" % (
+            resultats.titre_fiche(d, lang), SITE, prefixe, d["slug"], resultats.description_fiche(d, lang))
     fr = "\n".join(ligne(a, "/blog/") for a in articles["fr"])
     en = "\n".join(ligne(a, "/en/blog/") for a in articles["en"])
+    fiches_fr = "\n".join(ligne_fiche(d, "fr", "/resultats/") for d in (essais or []))
+    fiches_en = "\n".join(ligne_fiche(d, "en", "/en/results/") for d in (essais or []))
     texte = """# Plus de Millage
 
 > Essais de véhicules électriques au Québec : consommation réelle, recharge et autonomie en hiver.
@@ -604,6 +615,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Simulateur Défi 500 km](%s)
 - [Résultats du Défi 500 km](%s/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](%s/en/results/)
+- Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.
 - [Méthodologie du Défi 500 km](%s/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 %% et un écart absolu moyen de 5,2 %%.
 - [500 km Challenge methodology](%s/en/methodology/)
 
@@ -630,9 +642,21 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 ## Articles (English)
 
 %s
+
+## Fiches d'essai (français)
+
+Une fiche par essai du tableau. Les chiffres sont ceux du fichier de résultats.
+
+%s
+
+## Run pages (English)
+
+One page per run in the results table. The figures are those of the results file.
+
+%s
 """ % (EMAIL, SAME_AS_ALEX[0], SAME_AS_ALEX[1], SAME_AS_ALEX[2],
        SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
-       SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en)
+       SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
     (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
 
 
@@ -1093,11 +1117,77 @@ def construire_pages_fixes(index_par_langue):
 
 
 # ---------------------------------------------------------------- résultats du Défi 500 km
-def construire_resultats(index_par_langue):
+def graph_resultats(lang, url, lignes):
+    t = resultats.TEXTES[lang]
+    base = SITE + resultats.base_fiches(lang)
+    return [
+        fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["titre"], url)]),
+        {
+            "@type": "ItemList",
+            "name": t["titre"],
+            "numberOfItems": len(lignes),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": resultats.nom_vehicule(d),
+                 "url": base + d["slug"] + "/"}
+                for i, d in enumerate(lignes)
+            ],
+        },
+    ]
+
+
+def graph_fiche(lang, url, essai):
+    t = resultats.TEXTES[lang]
+    nom = resultats.nom_vehicule(essai)
+    props = [{"@type": "PropertyValue", "name": libelle, "value": valeur}
+             for libelle, valeur in resultats.mesures_affichees(essai, lang, avec_identite=False)]
+    about = {
+        "@type": "Car",
+        "name": nom,
+        "brand": {"@type": "Brand", "name": essai.get("constructeur", "")},
+    }
+    if props:
+        about["additionalProperty"] = props
+    video = resultats.url_video(essai)
+    if video:
+        about["sameAs"] = video
+    index = SITE + resultats.base_fiches(lang)
+    article = {
+        "@type": "TechArticle",
+        "headline": resultats.titre_fiche(essai, lang),
+        "description": resultats.description_fiche(essai, lang),
+        "inLanguage": "en" if lang == "en" else "fr-CA",
+        "mainEntityOfPage": url,
+        "url": url,
+        "author": {"@id": ID_ORG},
+        "publisher": {"@id": ID_ORG},
+        "image": IMAGE_EMBLEME[lang]["url"],
+        "about": about,
+        "isPartOf": {"@type": "WebPage", "name": t["titre"], "url": index},
+    }
+    return [
+        article,
+        organisation(),
+        *personnes(lang),
+        fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["titre"], index), (nom, url)]),
+    ]
+
+
+def _nettoyer_fiches(dossier, slugs):
+    if not dossier.is_dir():
+        return
+    for enfant in dossier.iterdir():
+        if enfant.is_dir() and enfant.name not in slugs:
+            shutil.rmtree(enfant)
+
+
+def construire_resultats(index_par_langue, articles):
     lignes = resultats.charger_resultats()
     if not lignes:
         print("AVERTISSEMENT : aucune donnée de résultats ; page non générée")
-        return
+        return []
+    resultats.attribuer_slugs(lignes)
+    liens = {lang: resultats.articles_pour(lignes, articles[lang], lang) for lang in ("fr", "en")}
+    lies = {d["slug"]: resultats.essais_lies(d, lignes) for d in lignes}
     for lang, sortie, jumelle in (("fr", "resultats", "/en/results/"), ("en", "en/results", "/resultats/")):
         t = resultats.TEXTES[lang]
         moi = "/" + sortie + "/"
@@ -1105,10 +1195,36 @@ def construire_resultats(index_par_langue):
         url = SITE + moi
         page = gabarit_page(index_par_langue[lang], t["titre"] + " | Plus de Millage", t["desc"], lang, 1,
                             resultats.contenu_page(lang, lignes), jumelle, alt,
-                            url, graph_fil(lang, t["titre"], url))
+                            url, graph_resultats(lang, url, lignes))
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
+    slugs = {d["slug"] for d in lignes}
+    for lang, sortie in (("fr", "resultats"), ("en", "en/results")):
+        dossier = ROOT / sortie
+        _nettoyer_fiches(dossier, slugs)
+        for d in lignes:
+            slug = d["slug"]
+            chemin_fr = "/resultats/%s/" % slug
+            chemin_en = "/en/results/%s/" % slug
+            moi = chemin_en if lang == "en" else chemin_fr
+            url = SITE + moi
+            profondeur = 1 + (sortie + "/" + slug).count("/") - (1 if lang == "en" else 0)
+            page = gabarit_page(
+                index_par_langue[lang],
+                resultats.titre_fiche(d, lang) + " | Plus de Millage",
+                resultats.description_fiche(d, lang),
+                lang, profondeur,
+                resultats.contenu_fiche(lang, d, lies[slug], liens[lang][slug], SIMULATEUR),
+                chemin_fr if lang == "en" else chemin_en,
+                alternates_paire(chemin_fr, chemin_en),
+                url, graph_fiche(lang, url, d), "article", IMAGE_EMBLEME[lang])
+            cible = dossier / slug
+            cible.mkdir(parents=True, exist_ok=True)
+            (cible / "index.html").write_text(page, encoding="utf-8")
+    n_articles = sum(1 for d in lignes if liens["fr"].get(d["slug"]))
+    print("Fiches : %d essai(s), %d avec un article de blogue correspondant" % (len(lignes), n_articles))
+    return lignes
 
 
 # ---------------------------------------------------------------- accueil anglais
@@ -1274,15 +1390,15 @@ def main():
     (ROOT / "en" / "index.html").write_text(accueil_en, encoding="utf-8")
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
-    construire_resultats({"fr": texte, "en": accueil_en})
+    essais = construire_resultats({"fr": texte, "en": accueil_en}, articles)
     construire_methodologie({"fr": texte, "en": accueil_en}, articles)
     ecrire_flux(articles)
     ecrire_robots()
-    ecrire_sitemap(articles)
-    ecrire_llms(articles)
+    ecrire_sitemap(articles, essais)
+    ecrire_llms(articles, essais)
     ecrire_redirections()
-    print("OK : %d article(s) en français, %d en anglais, méthodologie et flux RSS"
-          % (len(articles["fr"]), len(articles["en"])))
+    print("OK : %d article(s) en français, %d en anglais, %d fiche(s) d'essai, méthodologie et flux RSS"
+          % (len(articles["fr"]), len(articles["en"]), len(essais)))
 
 
 if __name__ == "__main__":

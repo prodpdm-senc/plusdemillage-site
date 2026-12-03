@@ -1,4 +1,6 @@
-"""Page « Résultats du Défi 500 km » : tableau en lecture seule alimenté par le Google Sheet d'Alex.
+"""Page « Résultats du Défi 500 km » et fiches d'essai.
+
+Le tableau est en lecture seule, alimenté par le Google Sheet d'Alex.
 
 Au moment de la construction, on lit le fichier (public, lecture seule; les lignes masquées par Alex, résultats d'anciens trajets, sont ignorées) et on en fait un tableau HTML
 complet : la page fonctionne sans JavaScript. Dans le navigateur, un petit script ajoute le tri, les
@@ -9,6 +11,7 @@ import csv
 import io
 import json
 import re
+import unicodedata
 import urllib.request
 from html import escape as esc
 from pathlib import Path
@@ -49,6 +52,13 @@ TEXTES = {
         "methode": "Méthodologie du Défi 500 km", "methode_href": "/methodologie/",
         "so": "S/O", "defi": "Défi 500 km", "classement": "Classé par temps total, du plus rapide au plus lent.",
         "ete_val": "Été", "hiver_val": "Hiver",
+        "constructeur": "Constructeur", "modele": "Modèle",
+        "h1_suffixe": "Résultats du Défi 500 km",
+        "lead_fiche": "Mesures prises par Alex pour le %s au Défi 500 km.",
+        "h_mesures": "Mesures", "h_note": "Note", "h_liens": "Liens",
+        "h_autres": "Autres essais", "h_marque": "Même constructeur", "h_saison": "Même saison",
+        "voir_tous": "Voir tous les résultats", "lien_tous": "Tous les résultats",
+        "lien_sim": "Simulateur Défi 500 km", "lien_video": "Vidéo YouTube",
     },
     "en": {
         "titre": "500 km Challenge results",
@@ -68,6 +78,13 @@ TEXTES = {
         "methode": "500 km Challenge methodology", "methode_href": "/en/methodology/",
         "so": "N/A", "defi": "500 km Challenge", "classement": "Ranked by total time, fastest to slowest.",
         "ete_val": "Summer", "hiver_val": "Winter",
+        "constructeur": "Make", "modele": "Model",
+        "h1_suffixe": "500 km Challenge results",
+        "lead_fiche": "Readings Alex took on the road for the %s in the 500 km Challenge.",
+        "h_mesures": "Readings", "h_note": "Note", "h_liens": "Links",
+        "h_autres": "Other runs", "h_marque": "Same make", "h_saison": "Same season",
+        "voir_tous": "See all results", "lien_tous": "All results",
+        "lien_sim": "500 km Challenge Simulator", "lien_video": "YouTube video",
     },
 }
 
@@ -137,9 +154,12 @@ def _cellule_valeur(cle, d, t):
     return v
 
 
-def _ligne_html(rang, d, t):
+def _ligne_html(rang, d, t, base):
     saison = "hiver" if d["saison"].lower().startswith("h") else "ete"
     nom = '<span class="mk">%s</span><b>%s</b>' % (esc(d["constructeur"]), esc(d["modele"]))
+    slug = d.get("slug") or ""
+    if slug:
+        nom = '<a href="%s%s/">%s</a>' % (esc(base), esc(slug), nom)
     cellules = ['<td class="rk">%d</td>' % rang, '<th scope="row" class="veh">%s</th>' % nom,
                 '<td><span class="pill %s">%s</span></td>' % (saison, esc(_cellule_valeur("saison", d, t)))]
     for cle in ("temps_total", "recharges", "temps_recharge", "conso", "temp", "vmoy", "vmoy_recharge", "batterie", "pmax"):
@@ -179,6 +199,9 @@ CSS = """
 .res th.veh{text-align:left;position:sticky;left:0;background:var(--bg-2);min-width:230px}
 .res th.veh .mk{display:block;font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .res th.veh b{font-weight:700}
+.res th.veh a{color:inherit;text-decoration:none}
+.res th.veh a:hover b,.res th.veh a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.res th.veh a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .res td.num{font-family:var(--mono);font-size:14px}
 .res td.tt{font-weight:500;color:var(--accent-text);font-size:15px}
 .res td.txt{text-align:left;color:var(--muted);font-size:14px}
@@ -219,10 +242,19 @@ JS = r"""
     var f = parseFloat(String(v).replace(",","."));
     return isNaN(f) ? -Infinity : f;
   }
+  function cle(d){
+    return ["constructeur","modele","saison","temps_total","temp","conso","recharges","batterie","pmax","vmoy","note","trajet"].map(function(k){return d[k]||"";}).join("|");
+  }
+  var slugs = {};
+  CFG.rows.forEach(function(d){ if (d.slug) slugs[cle(d)] = d.slug; });
+  function veh(d){
+    var inner = '<span class="mk">'+esc(d.constructeur)+'</span><b>'+esc(d.modele)+'</b>';
+    return d.slug ? '<a href="'+esc(CFG.base+d.slug+'/')+'">'+inner+'</a>' : inner;
+  }
   function row(i,d){
     var s = isW(d) ? "hiver" : "ete";
     var h = '<tr data-s="'+s+'"><td class="rk">'+(i+1)+'</td>'
-      + '<th scope="row" class="veh"><span class="mk">'+esc(d.constructeur)+'</span><b>'+esc(d.modele)+'</b></th>'
+      + '<th scope="row" class="veh">'+veh(d)+'</th>'
       + '<td><span class="pill '+s+'">'+(s==="hiver"?T.hiver:T.ete)+'</span></td>';
     ["temps_total","recharges","temps_recharge","conso","temp","vmoy","vmoy_recharge","batterie","pmax"].forEach(function(k){
       h += '<td class="num'+(k==="temps_total"?" tt":"")+'">'+esc(val(k,d))+'</td>';});
@@ -287,7 +319,10 @@ JS = r"""
       d.temps_total = heure(d.temps_total); d.temps_recharge = heure(d.temps_recharge); d.minutes = mins(d.temps_total);
       out.push(d);
     });
-    if(out.length >= 5){ data = out; render(); }
+    if(out.length >= 5){
+      out.forEach(function(d){ var s = slugs[cle(d)]; if (s) d.slug = s; });
+      data = out; render();
+    }
   }).catch(function(){ /* on garde la copie intégrée à la page */ });
   render();
 })();
@@ -305,8 +340,9 @@ def contenu_page(lang, lignes):
                + "".join(th(c, t[c], "", "1" if c in ("temps_total", "recharges", "temps_recharge", "conso") else "-1")
                          for c in ("temps_total", "recharges", "temps_recharge", "conso", "temp", "vmoy", "vmoy_recharge", "batterie", "pmax"))
                + th("trajet", t["trajet"], "l") + th("note", t["note"], "l"))
-    corps = "\n".join(_ligne_html(i + 1, d, t) for i, d in enumerate(lignes))
-    cfg = {"url": URL_CSV, "t": {k: t[k] for k in ("tous", "ete", "hiver", "compte", "so")},
+    base = base_fiches(lang)
+    corps = "\n".join(_ligne_html(i + 1, d, t, base) for i, d in enumerate(lignes))
+    cfg = {"url": URL_CSV, "base": base, "t": {k: t[k] for k in ("tous", "ete", "hiver", "compte", "so")},
            "rows": lignes, "heads": ENTETES_SOURCE, "cols": len(COLONNES)}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
     accueil = "/en/" if lang == "en" else "/"
@@ -354,3 +390,302 @@ def contenu_page(lang, lignes):
         "cherche": esc(t["cherche"]), "compte": esc(t["compte"] % len(lignes)), "classement": esc(t["classement"]),
         "entetes": entetes, "corps": corps, "aucun": esc(t["aucun"]), "notes_titre": esc(t["notes_titre"]),
         "notes": notes, "url_vue": URL_VUE, "source": esc(t["source"]), "cfg": cfg_json, "js": JS}
+
+
+# ---------------------------------------------------------------- fiches d'essai
+# Un essai = une page. Le slug reprend le constructeur, le modèle et la saison.
+# Si deux lignes produisent le même slug, le temps total (puis un numéro) les distingue.
+STOP_MODELE = {
+    "awd", "rwd", "fwd", "xle", "sport", "land", "touring", "sv", "se", "max",
+    "pack", "dual", "motor", "platinium", "platinum", "4wt", "po", "rs", "ev",
+}
+CLES_MESURE = ["saison", "trajet", "temps_total", "recharges", "temps_recharge", "conso",
+               "temp", "vmoy", "vmoy_recharge", "batterie", "pmax", "note"]
+JETON_COURT = re.compile(r"^(?:ev\d+|i\d+|ex\d+|r1[a-z])$")
+
+
+def _sans_accent(texte):
+    return "".join(c for c in unicodedata.normalize("NFD", texte or "") if unicodedata.category(c) != "Mn")
+
+
+def _mots(texte):
+    return re.findall(r"[a-z0-9]+", _sans_accent(texte).lower())
+
+
+def slug_morceau(texte):
+    return "-".join(_mots(texte))
+
+
+def base_fiches(lang):
+    return "/en/results/" if lang == "en" else "/resultats/"
+
+
+def _saison_slug(saison):
+    return "hiver" if (saison or "").lower().startswith("h") else "ete"
+
+
+def slug_essai(d):
+    morceaux = [slug_morceau(d.get("constructeur", "")), slug_morceau(d.get("modele", "")),
+                _saison_slug(d.get("saison", ""))]
+    return "-".join(p for p in morceaux if p) or "essai"
+
+
+def attribuer_slugs(lignes):
+    """Ajoute une clé slug stable. N'écrit rien dans le fichier de données."""
+    vus = set()
+    for d in lignes:
+        base = slug_essai(d)
+        slug = base
+        i = 2
+        while slug in vus:
+            temps = slug_morceau(d.get("temps_total") or "")
+            candidat = "%s-%s" % (base, temps) if temps else ""
+            slug = candidat if candidat and candidat not in vus else "%s-%d" % (base, i)
+            i += 1
+        vus.add(slug)
+        d["slug"] = slug
+    return lignes
+
+
+def nom_vehicule(d):
+    return ("%s %s" % (d.get("constructeur", ""), d.get("modele", ""))).strip()
+
+
+def titre_fiche(d, lang):
+    return "%s — %s" % (nom_vehicule(d), TEXTES[lang]["h1_suffixe"])
+
+
+def _fragment_recharges(valeur, lang):
+    if not re.fullmatch(r"\d+", valeur or ""):
+        return ""
+    n = int(valeur)
+    if lang == "en":
+        return "%d charging stop%s" % (n, "" if n == 1 else "s")
+    return "%d recharge%s" % (n, "" if n == 1 else "s")
+
+
+def description_fiche(d, lang):
+    """Phrase factuelle, uniquement à partir des champs de l'essai."""
+    t = TEXTES[lang]
+    saison = _cellule_valeur("saison", d, t).lower()
+    details = []
+    if d.get("temps_total"):
+        details.append("%s %s" % ("total time" if lang == "en" else "temps total", d["temps_total"]))
+    recharges = _fragment_recharges(str(d.get("recharges", "")), lang)
+    if recharges:
+        details.append(recharges)
+    if d.get("conso"):
+        details.append("%s kWh/100 km" % d["conso"])
+    if str(d.get("temp", "")).strip() != "":
+        details.append("%s °C" % d["temp"])
+    detail = ", ".join(details)
+    if lang == "en":
+        phrase = "%s in the 500 km Challenge (%s)" % (nom_vehicule(d), saison)
+    else:
+        phrase = "%s au Défi 500 km (%s)" % (nom_vehicule(d), saison)
+    return ("%s : %s." % (phrase, detail)) if detail else (phrase + ".")
+
+
+def url_video(d):
+    """URL YouTube seulement si elle est déjà écrite dans les champs de l'essai."""
+    for valeur in d.values():
+        if not isinstance(valeur, str):
+            continue
+        m = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?[^\s]*v=|youtu\.be/)[\w-]+", valeur)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def mesures_affichees(d, lang, avec_identite=True):
+    """Paires (libellé, valeur) déjà affichées dans le tableau. Les champs vides sont omis."""
+    t = TEXTES[lang]
+    lignes = []
+    if avec_identite:
+        for cle in ("constructeur", "modele"):
+            if d.get(cle):
+                lignes.append((t[cle], d[cle]))
+    for cle in CLES_MESURE:
+        brut = d.get(cle, "")
+        if brut is None or str(brut).strip() == "":
+            continue
+        if cle in ("saison", "pmax", "temps_recharge"):
+            valeur = _cellule_valeur(cle, d, t)
+        else:
+            valeur = str(brut)
+        if str(valeur).strip() == "":
+            continue
+        lignes.append((t[cle], valeur))
+    return lignes
+
+
+def essais_lies(d, lignes):
+    """Autres essais réels : même constructeur, puis la même saison (les plus proches en temps)."""
+    marque = [x for x in lignes if x.get("slug") != d.get("slug") and x.get("constructeur") == d.get("constructeur")]
+    marque.sort(key=lambda x: (x.get("minutes") is None, x.get("minutes") or 0))
+    deja = {x["slug"] for x in marque}
+    saison = [x for x in lignes if x.get("slug") != d.get("slug") and x.get("saison") == d.get("saison")
+              and x.get("slug") not in deja]
+    saison.sort(key=lambda x: abs((x.get("minutes") or 0) - (d.get("minutes") or 0)))
+    return {"marque": marque, "saison": saison[:4]}
+
+
+def _jetons_modele(modele):
+    jetons = []
+    for mot in _mots(modele):
+        if re.fullmatch(r"20\d{2}|19\d{2}", mot) or mot in STOP_MODELE or re.fullmatch(r"\d+po", mot):
+            continue
+        if len(mot) >= 3 or JETON_COURT.fullmatch(mot) or (len(mot) == 2 and mot.isalpha()):
+            jetons.append(mot)
+    return jetons
+
+
+def _contient_jeton(jeton, mots, compact):
+    if JETON_COURT.fullmatch(jeton):
+        return jeton in compact
+    if len(jeton) <= 3:
+        return jeton in mots
+    return jeton in compact
+
+
+def article_correspond(essai, article):
+    """Vrai seulement si le titre de l'article nomme ce modèle et le Défi 500 km."""
+    titre = article.get("meta", {}).get("titre", "")
+    blob = "%s %s" % (titre, article.get("slug", ""))
+    mots = _mots(blob)
+    compact = "".join(mots)
+    if "500" not in compact or not any(k in compact for k in ("km", "defi", "challenge")):
+        return False
+    constructeur = _mots(essai.get("constructeur", ""))
+    if not constructeur or not all(_contient_jeton(m, mots, compact) for m in constructeur):
+        return False
+    jetons = _jetons_modele(essai.get("modele", ""))
+    if not jetons or not all(_contient_jeton(j, mots, compact) for j in jetons):
+        return False
+    annees_modele = set(re.findall(r"20\d{2}|19\d{2}", essai.get("modele", "")))
+    annees_titre = set(re.findall(r"20\d{2}|19\d{2}", titre))
+    if annees_modele and annees_titre and annees_modele.isdisjoint(annees_titre):
+        return False
+    hiver = (essai.get("saison") or "").lower().startswith("h")
+    mots_set = set(mots)
+    mention_hiver = "hiver" in mots_set or "winter" in mots_set
+    mention_ete = "ete" in mots_set or "summer" in mots_set
+    if hiver and mention_ete and not mention_hiver:
+        return False
+    if not hiver and mention_hiver and not mention_ete:
+        return False
+    ouverture = " ".join(_mots((article.get("corps") or "")[:900]))
+    if any(p in ouverture for p in ("pas le defi 500", "pas un defi 500", "not the 500 km", "not a 500 km")):
+        return False
+    return True
+
+
+def articles_pour(lignes, articles, lang):
+    """slug d'essai -> articles du dépôt dont le titre correspond vraiment."""
+    base = "/en/blog/" if lang == "en" else "/blog/"
+    trouvés = {d["slug"]: [] for d in lignes}
+    for d in lignes:
+        for a in articles:
+            if article_correspond(d, a):
+                trouvés[d["slug"]].append({
+                    "slug": a["slug"],
+                    "titre": a["meta"]["titre"],
+                    "href": "%s%s/" % (base, a["slug"]),
+                })
+    return trouvés
+
+
+def _li_essai(d, lang, base):
+    t = TEXTES[lang]
+    detail = []
+    if d.get("temps_total"):
+        detail.append(d["temps_total"])
+    saison = _cellule_valeur("saison", d, t)
+    if saison:
+        detail.append(saison)
+    texte = nom_vehicule(d)
+    if detail:
+        texte += " — " + " · ".join(detail)
+    return '<li><a href="%s%s/">%s</a></li>' % (esc(base), esc(d["slug"]), esc(texte))
+
+
+FICHE_CSS = """
+<style>
+.fiche .crumbs{color:var(--muted);font-weight:600;font-size:15px}
+.fiche .crumbs a{color:var(--muted);text-decoration:none}
+.fiche .crumbs a:hover,.fiche .crumbs a:focus-visible{color:var(--accent-text)}
+.fiche .lead{color:var(--muted);font-size:18px}
+.fiche h1{overflow-wrap:anywhere}
+.fiche table{display:table;width:100%;min-width:0}
+.fiche th,.fiche td{white-space:normal}
+.fiche th{font:700 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);width:46%}
+.fiche td{font-family:var(--mono)}
+.fiche .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fiche .links li{margin:0}
+@media (max-width:640px){
+  .fiche table,.fiche tbody,.fiche tr,.fiche th,.fiche td{display:block;width:100%}
+  .fiche th{border-bottom:0;padding-bottom:2px}
+  .fiche td{padding-top:2px}
+}
+</style>
+"""
+
+
+def contenu_fiche(lang, essai, lies, articles, simulateur):
+    t = TEXTES[lang]
+    base = base_fiches(lang)
+    accueil = "/en/" if lang == "en" else "/"
+    nom = nom_vehicule(essai)
+    index = base
+    lignes = []
+    for libelle, valeur in mesures_affichees(essai, lang):
+        lignes.append("<tr><th scope=\"row\">%s</th><td>%s</td></tr>" % (esc(libelle), esc(valeur)))
+    tableau = "<table>\n<tbody>\n%s\n</tbody>\n</table>" % "\n".join(lignes)
+    liens = [
+        (index, t["lien_tous"], False),
+        (t["methode_href"], t["methode"], False),
+        (simulateur, t["lien_sim"], True),
+    ]
+    video = url_video(essai)
+    if video:
+        liens.append((video, t["lien_video"], True))
+    for article in articles:
+        liens.append((article["href"], article["titre"], False))
+    liens_html = []
+    for href, libelle, externe in liens:
+        rel = ' rel="noopener"' if externe else ""
+        liens_html.append('<li><a class="btn btn-line" href="%s"%s>%s</a></li>' % (esc(href), rel, esc(libelle)))
+    blocs = []
+    if lies.get("marque"):
+        blocs.append("<h3>%s</h3>\n<ul>\n%s\n</ul>" % (
+            esc(t["h_marque"]), "\n".join(_li_essai(x, lang, base) for x in lies["marque"])))
+    if lies.get("saison"):
+        blocs.append("<h3>%s</h3>\n<ul>\n%s\n</ul>" % (
+            esc(t["h_saison"]), "\n".join(_li_essai(x, lang, base) for x in lies["saison"])))
+    return FICHE_CSS + """<main>
+  <article class="wrap article fiche">
+    <p class="crumbs"><a href="%s">%s</a> · <a href="%s">%s</a></p>
+    <span class="eyebrow">%s · %s</span>
+    <h1>%s</h1>
+    <p class="lead">%s</p>
+    <h2>%s</h2>
+    %s
+    <h2>%s</h2>
+    <ul class="links">
+      %s
+    </ul>
+    <h2>%s</h2>
+    %s
+    <p><a class="btn btn-line" href="%s">%s</a></p>
+  </article>
+</main>""" % (
+        esc(accueil), esc("Home" if lang == "en" else "Accueil"),
+        esc(index), esc(t["titre"]),
+        esc(t["defi"]), esc(_cellule_valeur("saison", essai, t)),
+        esc(titre_fiche(essai, lang)),
+        esc(t["lead_fiche"].replace("%s", nom)),
+        esc(t["h_mesures"]), tableau,
+        esc(t["h_liens"]), "\n      ".join(liens_html),
+        esc(t["h_autres"]), "\n    ".join(blocs),
+        esc(index), esc(t["voir_tous"]),
+    )
