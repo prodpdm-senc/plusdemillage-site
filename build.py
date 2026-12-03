@@ -11,6 +11,7 @@
 - Flux RSS du blogue (/feed.xml et /en/feed.xml)
 - SEO : canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, llms.txt, favicon.ico
 - Polices locales (Anton, Montserrat, JetBrains Mono) et feuille /assets/style.css
+- Mention discrète en bas du pied de page (français sur les pages FR, anglais sur /en/)
 - Redirections des anciennes adresses Wix encore vues dans Search Console
 
 Usage : python build.py   (nécessite : pip install markdown)
@@ -53,14 +54,21 @@ UI = {
            "blog_title": "Blogue | Plus de Millage",
            "blog_desc": "Articles de Plus de Millage sur les véhicules électriques au Québec.",
            "ia": "Cet article a été rédigé avec l’aide de l’IA, puis relu et approuvé par l’équipe de Plus de Millage.",
-           "trad": "", "video_title": "Vidéo YouTube", "prefix": ""},
+           "trad": "", "video_title": "Vidéo YouTube", "prefix": "",
+           "disclaimer": ("Ce site web a été développé à l'aide d'outils d'intelligence artificielle propres "
+                          "à l'équipe de Plus de Millage et entraînés avec les données de Plus de Millage. "
+                          "Le contenu est original et produit par les auteurs de ce site, Alexandre Gosselin "
+                          "et Gabriel Cyr.")},
     "en": {"blog": "Blog", "latest": "Latest articles", "all": "All articles", "none": "No articles yet.",
            "back": "← All articles", "video": "Video", "switch": "FR", "switch_label": "Version française",
            "blog_title": "Blog | Plus de Millage",
            "blog_desc": "Plus de Millage articles about electric vehicles in Quebec.",
            "ia": "This article was written with the help of AI, then reviewed and approved by the Plus de Millage team.",
            "trad": "This article was translated from French with the help of AI.",
-           "video_title": "YouTube video", "prefix": "en/"},
+           "video_title": "YouTube video", "prefix": "en/",
+           "disclaimer": ("This website was developed using artificial intelligence tools unique to the "
+                          "Plus de Millage team and trained with Plus de Millage data. The content is original "
+                          "and produced by the authors of this site, Alexandre Gosselin and Gabriel Cyr.")},
 }
 # Fonds de secours des cartes vidéo (affichés si l'image ne charge pas)
 GRADIENTS = [("#2b2b26", "#121210"), ("#17353a", "#0b1415"),
@@ -125,7 +133,9 @@ def video_cards(videos, lang="fr"):
         style = ""
         vid = youtube_id(url)
         if image:
-            style += "--img:url('%s%s');" % (racine, esc(image))
+            # chemin absolu : le CSS est dans /assets/style.css, un chemin relatif y serait lu depuis /assets/
+            chemin = image if image.startswith(("http://", "https://", "/")) else "/" + image
+            style += "--img:url('%s');" % esc(chemin)
         if vid:
             # Miniatures YouTube : HD si elle existe, sinon format moyen
             if not image:
@@ -194,7 +204,9 @@ def vignette_article(a, racine):
     image = a["meta"].get("image")
     vid = youtube_id(a["corps"])
     if image:
-        style += "--img:url('%s%s');" % (racine, esc(image))
+        # chemin absolu : le CSS est dans /assets/style.css, un chemin relatif y serait lu depuis /assets/
+        chemin = image if image.startswith(("http://", "https://", "/")) else "/" + image
+        style += "--img:url('%s');" % esc(chemin)
     elif vid:
         style += "--img:url('https://i.ytimg.com/vi/%s/maxresdefault.jpg');" % vid
     if vid:
@@ -283,11 +295,40 @@ SEO_FIN = "<!-- SEO:END -->"
 IMAGE_EQUIPE = "/img/equipe.webp"
 IMAGE_EQUIPE_W = 698
 IMAGE_EQUIPE_H = 524
+# Identifiants stables : les pages se relient par @id, sans répéter toute la fiche.
+ID_ORG = SITE + "/#organization"
+ID_ALEX = SITE + "/#alexandre-gosselin"
+ID_GABRIEL = SITE + "/#gabriel-cyr"
+# Chaîne YouTube (forme vérifiée) et les autres profils déjà liés dans le site.
 SAME_AS = [
-    "https://www.youtube.com/@PlusdeMillage",
+    "https://www.youtube.com/@plusdemillage",
     "https://www.instagram.com/plusdemillage/",
     "https://x.com/charlesalexg",
 ]
+# Profils vérifiés d'Alexandre Gosselin. Aucun profil équivalent n'est publié pour Gabriel Cyr.
+SAME_AS_ALEX = [
+    "https://www.wikidata.org/wiki/Q141630776",
+    "https://ecoloauto.com/author/alexandre-gosselin/",
+    "https://motorillustrated.com/author/alexandre-gosselin/",
+]
+PERSONNES = {
+    "fr": {
+        "alex_job": "Cofondateur et journaliste automobile",
+        "alex_desc": (
+            "Cofondateur de Plus de Millage, essayeur de véhicules électriques au Québec "
+            "et membre de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ)."
+        ),
+        "gabriel_job": "Cofondateur, ingénieur (ing.)",
+    },
+    "en": {
+        "alex_job": "Co-founder and Automotive Journalist",
+        "alex_desc": (
+            "Co-founder of Plus de Millage, electric-vehicle tester in Quebec and member of "
+            "the L'Annuel de l'automobile 2027 editorial team (EV specification sheets)."
+        ),
+        "gabriel_job": "Co-founder, Engineer (P.Eng.)",
+    },
+}
 EMAIL = "info@plusdemillage.com"
 SIMULATEUR = "https://simulateur.plusdemillage.com"
 TABLEAU_BORD = "https://prodpdm-senc.github.io/Hydro_quebec_dashboard/"
@@ -319,13 +360,53 @@ def json_ld(graph):
 def organisation():
     return {
         "@type": "Organization",
-        "@id": SITE + "/#organization",
+        "@id": ID_ORG,
         "name": "Plus de Millage",
         "url": SITE + "/",
         "email": EMAIL,
         "logo": SITE + "/favicon.ico",
         "sameAs": SAME_AS,
+        "founder": [{"@id": ID_ALEX}, {"@id": ID_GABRIEL}],
     }
+
+
+def personne_alex(lang):
+    fiche = PERSONNES[lang]
+    return {
+        "@type": "Person",
+        "@id": ID_ALEX,
+        "name": "Alexandre Gosselin",
+        "jobTitle": fiche["alex_job"],
+        "description": fiche["alex_desc"],
+        "worksFor": {"@id": ID_ORG},
+        "sameAs": SAME_AS_ALEX,
+    }
+
+
+def personne_gabriel(lang):
+    return {
+        "@type": "Person",
+        "@id": ID_GABRIEL,
+        "name": "Gabriel Cyr",
+        "jobTitle": PERSONNES[lang]["gabriel_job"],
+        "worksFor": {"@id": ID_ORG},
+    }
+
+
+def personnes(lang):
+    return [personne_alex(lang), personne_gabriel(lang)]
+
+
+def reference_auteur(nom):
+    """Relie l'auteur du front matter à une entité connue. Le nom exact fait foi."""
+    nom = (nom or "").strip() or "Plus de Millage"
+    if nom == "Alexandre Gosselin":
+        return {"@id": ID_ALEX}
+    if nom == "Gabriel Cyr":
+        return {"@id": ID_GABRIEL}
+    if nom == "Plus de Millage":
+        return {"@id": ID_ORG}
+    return {"@type": "Organization", "name": nom, "url": SITE + "/"}
 
 
 def fil_ariane(crumbs):
@@ -408,8 +489,9 @@ def graph_accueil(lang, description):
             "url": url,
             "inLanguage": "en" if lang == "en" else "fr-CA",
             "description": description,
-            "publisher": {"@id": SITE + "/#organization"},
+            "publisher": {"@id": ID_ORG},
         },
+        *personnes(lang),
     ]
 
 
@@ -436,8 +518,8 @@ def graph_article(a, lang, url):
         "inLanguage": "en" if lang == "en" else "fr-CA",
         "mainEntityOfPage": url,
         "url": url,
-        "author": {"@type": "Organization", "name": auteur, "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+        "author": reference_auteur(auteur),
+        "publisher": {"@id": ID_ORG},
     }
     image = image_article(a)
     if image:
@@ -516,6 +598,16 @@ Alex et Gabriel, ingénieurs de métier, animent Plus de Millage depuis 2020. La
 
 Contact : %s
 
+## Cofondateurs
+
+Alexandre Gosselin est cofondateur de Plus de Millage et journaliste automobile. Il essaie des véhicules électriques au Québec et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
+
+- [Wikidata](%s)
+- [Ecoloauto](%s)
+- [Motor Illustrated](%s)
+
+Gabriel Cyr est cofondateur et ingénieur (ing.).
+
 ## Défi 500 km
 
 Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 km Challenge de Bjørn Nyland. Une seule question : votre véhicule y arrive-t-il?
@@ -562,7 +654,8 @@ Une fiche par essai du tableau. Les chiffres sont ceux du fichier de résultats.
 One page per run in the results table. The figures are those of the results file.
 
 %s
-""" % (EMAIL, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
+""" % (EMAIL, SAME_AS_ALEX[0], SAME_AS_ALEX[1], SAME_AS_ALEX[2],
+       SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
        SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
     (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
 
@@ -815,8 +908,8 @@ def graph_methodologie(lang, url, t):
         "inLanguage": "en" if lang == "en" else "fr-CA",
         "mainEntityOfPage": url,
         "url": url,
-        "author": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+        "author": {"@id": ID_ORG},
+        "publisher": {"@id": ID_ORG},
         "image": IMAGE_EMBLEME[lang]["url"],
     }
     faq = {
@@ -828,6 +921,8 @@ def graph_methodologie(lang, url, t):
     }
     return [
         article,
+        organisation(),
+        *personnes(lang),
         fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["h1"], url)]),
         faq,
     ]
@@ -1063,14 +1158,16 @@ def graph_fiche(lang, url, essai):
         "inLanguage": "en" if lang == "en" else "fr-CA",
         "mainEntityOfPage": url,
         "url": url,
-        "author": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "Plus de Millage", "url": SITE + "/"},
+        "author": {"@id": ID_ORG},
+        "publisher": {"@id": ID_ORG},
         "image": IMAGE_EMBLEME[lang]["url"],
         "about": about,
         "isPartOf": {"@type": "WebPage", "name": t["titre"], "url": index},
     }
     return [
         article,
+        organisation(),
+        *personnes(lang),
         fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["titre"], index), (nom, url)]),
     ]
 
@@ -1233,6 +1330,19 @@ def mettre_a_jour_404(liens):
     chemin.write_text(page, encoding="utf-8")
 
 
+def poser_mention(html_page, lang):
+    """Ajoute la mention en bas du <footer>, dans la langue de la page.
+
+    Idempotent : un second passage retire la mention déjà écrite et la remet
+    à l'identique, sous la rangée existante (droits et liens), sans y toucher.
+    """
+    html_page = re.sub(r'\n *<p class="foot-note wrap">.*?</p>', "", html_page, count=1, flags=re.S)
+    if "</footer>" not in html_page:
+        sys.exit("Pied de page introuvable : mention non ajoutée")
+    mention = '  <p class="foot-note wrap">%s</p>\n' % esc(UI[lang]["disclaimer"])
+    return html_page.replace("</footer>", mention + "</footer>", 1)
+
+
 def preparer_styles(html_index):
     """Sort le CSS commun vers /assets/style.css et branche les polices locales.
 
@@ -1269,13 +1379,14 @@ def main():
     entete, corps = texte.split("<body>", 1)
     texte = poser_alternates(entete, alternates_paire("/", "/en/")) + "<body>" + corps
     texte = poser_seo(texte, "fr", SITE + "/", "website", graph_accueil("fr", description_page(texte)))
+    texte = poser_mention(texte, "fr")
     INDEX.write_text(texte, encoding="utf-8")
     slugs = {l: {a["slug"] for a in articles[l]} for l in articles}
     construire_blogue("fr", articles["fr"], slugs["en"], texte)
 
     # --- anglais
     (ROOT / "en").mkdir(exist_ok=True)
-    accueil_en = accueil_anglais(modele, videos, articles["en"])
+    accueil_en = poser_mention(accueil_anglais(modele, videos, articles["en"]), "en")
     (ROOT / "en" / "index.html").write_text(accueil_en, encoding="utf-8")
     construire_blogue("en", articles["en"], slugs["fr"], accueil_en)
     construire_pages_fixes({"fr": texte, "en": accueil_en})
