@@ -13,6 +13,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Simulateur Défi 500 km](https://simulateur.plusdemillage.com)
 - [Résultats du Défi 500 km](https://plusdemillage.com/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](https://plusdemillage.com/en/results/)
+- Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.
 - [Méthodologie du Défi 500 km](https://plusdemillage.com/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %.
 - [500 km Challenge methodology](https://plusdemillage.com/en/methodology/)
 
@@ -69,3 +70,57 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [2026 Nissan LEAF: 500 km in the dead of winter](https://plusdemillage.com/en/blog/nissan-leaf-2026-500-km-en-plein-hiver/) (2026-09-28) : The third-generation Nissan LEAF took on our 500 km Challenge in the dead of winter, in temperatures of -15 to -20 °C.
 - [2026 Toyota RAV4: everything you need to know](https://plusdemillage.com/en/blog/toyota-rav4-2026-tout-ce-que-vous-devez-savoir/) (2026-09-28) : The Toyota RAV4 is one of Canada's best-selling vehicles, and it is often the benchmark when you shop for a compact SUV.
 - [When you can get a Corvette engine...](https://plusdemillage.com/en/blog/quand-tu-peux-avoir-un-moteur-de-corvette/) (2021-09-18) : Last week, we had the chance to test drive the 2021 GMC Sierra Denali.
+
+## Fiches d'essai (français)
+
+Une fiche par essai du tableau. Les chiffres sont ceux du fichier de résultats.
+
+- [Chevrolet Silverado EV 4WT — Résultats du Défi 500 km](https://plusdemillage.com/resultats/chevrolet-silverado-ev-4wt-ete/) : Chevrolet Silverado EV 4WT au Défi 500 km (été) : temps total 4h47, 0 recharges, 34.5 kWh/100 km, 8 °C.
+- [Rivian R1T 2025 Max pack — Résultats du Défi 500 km](https://plusdemillage.com/resultats/rivian-r1t-2025-max-pack-ete/) : Rivian R1T 2025 Max pack au Défi 500 km (été) : temps total 4h48, 0 recharges, 25.6 kWh/100 km, 5 °C.
+- [Hyundai IONIQ5 AWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/hyundai-ioniq5-awd-2025-ete/) : Hyundai IONIQ5 AWD 2025 au Défi 500 km (été) : temps total 4h49, 1 recharge, 19.5 kWh/100 km, 22 °C.
+- [Porsche Macan EV RWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/porsche-macan-ev-rwd-2025-ete/) : Porsche Macan EV RWD 2025 au Défi 500 km (été) : temps total 4h52, 0 recharges, 18.6 kWh/100 km, 22 °C.
+- [Polestar 3 Dual Motor 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/polestar-3-dual-motor-2025-ete/) : Polestar 3 Dual Motor 2025 au Défi 500 km (été) : temps total 4h52, 1 recharge, 22.1 kWh/100 km, 13 °C.
+- [Cadillac Lyriq Sport 3 AWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/cadillac-lyriq-sport-3-awd-2025-ete/) : Cadillac Lyriq Sport 3 AWD 2025 au Défi 500 km (été) : temps total 4h56, 1 recharge, 24.4 kWh/100 km, 25 °C.
+- [Hyundai IONIQ9 AWD 21po 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/hyundai-ioniq9-awd-21po-2026-ete/) : Hyundai IONIQ9 AWD 21po 2026 au Défi 500 km (été) : temps total 4h56, 1 recharge, 23.5 kWh/100 km, 25 °C.
+- [Kia EV4 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/kia-ev4-2026-ete/) : Kia EV4 2026 au Défi 500 km (été) : temps total 4h58, 1 recharge, 10 °C.
+- [Kia EV6 Land AWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/kia-ev6-land-awd-2025-ete/) : Kia EV6 Land AWD 2025 au Défi 500 km (été) : temps total 4h59, 1 recharge, 20.2 kWh/100 km, 15 °C.
+- [Cadillac Optiq Sport 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/cadillac-optiq-sport-2025-ete/) : Cadillac Optiq Sport 2025 au Défi 500 km (été) : temps total 5h00, 1 recharge, 24.4 kWh/100 km, 8 °C.
+- [Cadillac Vistiq Sport 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/cadillac-vistiq-sport-2026-hiver/) : Cadillac Vistiq Sport 2026 au Défi 500 km (hiver) : temps total 5h06, 1 recharge, 29.4 kWh/100 km, 2 °C.
+- [Honda Prologue Touring 2024 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/honda-prologue-touring-2024-hiver/) : Honda Prologue Touring 2024 au Défi 500 km (hiver) : temps total 5h08, 1 recharge, 25.6 kWh/100 km, 3 °C.
+- [Chevrolet Bolt EV 2027 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/chevrolet-bolt-ev-2027-ete/) : Chevrolet Bolt EV 2027 au Défi 500 km (été) : temps total 5h11, 2 recharges, 20.4 kWh/100 km, 6 °C.
+- [Mini Countryman SE — Résultats du Défi 500 km](https://plusdemillage.com/resultats/mini-countryman-se-ete/) : Mini Countryman SE au Défi 500 km (été) : temps total 5h16, 2 recharges, 18.5 kWh/100 km, 18 °C.
+- [BMW i4 eDrive40 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/bmw-i4-edrive40-2025-hiver/) : BMW i4 eDrive40 2025 au Défi 500 km (hiver) : temps total 5h18, 2 recharges, 25 kWh/100 km, -20 °C.
+- [Volvo EX30 RWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/volvo-ex30-rwd-2025-hiver/) : Volvo EX30 RWD 2025 au Défi 500 km (hiver) : temps total 5h20, 2 recharges, 23.7 kWh/100 km, 2 °C.
+- [Nissan LEAF SV+ 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/nissan-leaf-sv-2026-hiver/) : Nissan LEAF SV+ 2026 au Défi 500 km (hiver) : temps total 5h20, 2 recharges, 22.1 kWh/100 km, -15 °C.
+- [Kia EV9 Land AWD 2024 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/kia-ev9-land-awd-2024-hiver/) : Kia EV9 Land AWD 2024 au Défi 500 km (hiver) : temps total 5h21, 2 recharges, 33.7 kWh/100 km, -17 °C.
+- [Chevrolet Blazer EV RS 2024 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/chevrolet-blazer-ev-rs-2024-hiver/) : Chevrolet Blazer EV RS 2024 au Défi 500 km (hiver) : temps total 5h24, 2 recharges, 27.7 kWh/100 km, 0 °C.
+- [Ford F150 Lightning Platinium 2024 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/ford-f150-lightning-platinium-2024-hiver/) : Ford F150 Lightning Platinium 2024 au Défi 500 km (hiver) : temps total 5h26, 2 recharges, 41.2 kWh/100 km, 0 °C.
+- [Toyota bZ XLE AWD 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/toyota-bz-xle-awd-2026-hiver/) : Toyota bZ XLE AWD 2026 au Défi 500 km (hiver) : temps total 5h45, 2 recharges, -12 °C.
+- [Hyundai Kona EV 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/hyundai-kona-ev-2025-hiver/) : Hyundai Kona EV 2025 au Défi 500 km (hiver) : temps total 5h57, 2 recharges, 21.6 kWh/100 km, -5 °C.
+
+## Run pages (English)
+
+One page per run in the results table. The figures are those of the results file.
+
+- [Chevrolet Silverado EV 4WT — 500 km Challenge results](https://plusdemillage.com/en/results/chevrolet-silverado-ev-4wt-ete/) : Chevrolet Silverado EV 4WT in the 500 km Challenge (summer) : total time 4h47, 0 charging stops, 34.5 kWh/100 km, 8 °C.
+- [Rivian R1T 2025 Max pack — 500 km Challenge results](https://plusdemillage.com/en/results/rivian-r1t-2025-max-pack-ete/) : Rivian R1T 2025 Max pack in the 500 km Challenge (summer) : total time 4h48, 0 charging stops, 25.6 kWh/100 km, 5 °C.
+- [Hyundai IONIQ5 AWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/hyundai-ioniq5-awd-2025-ete/) : Hyundai IONIQ5 AWD 2025 in the 500 km Challenge (summer) : total time 4h49, 1 charging stop, 19.5 kWh/100 km, 22 °C.
+- [Porsche Macan EV RWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/porsche-macan-ev-rwd-2025-ete/) : Porsche Macan EV RWD 2025 in the 500 km Challenge (summer) : total time 4h52, 0 charging stops, 18.6 kWh/100 km, 22 °C.
+- [Polestar 3 Dual Motor 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/polestar-3-dual-motor-2025-ete/) : Polestar 3 Dual Motor 2025 in the 500 km Challenge (summer) : total time 4h52, 1 charging stop, 22.1 kWh/100 km, 13 °C.
+- [Cadillac Lyriq Sport 3 AWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/cadillac-lyriq-sport-3-awd-2025-ete/) : Cadillac Lyriq Sport 3 AWD 2025 in the 500 km Challenge (summer) : total time 4h56, 1 charging stop, 24.4 kWh/100 km, 25 °C.
+- [Hyundai IONIQ9 AWD 21po 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/hyundai-ioniq9-awd-21po-2026-ete/) : Hyundai IONIQ9 AWD 21po 2026 in the 500 km Challenge (summer) : total time 4h56, 1 charging stop, 23.5 kWh/100 km, 25 °C.
+- [Kia EV4 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/kia-ev4-2026-ete/) : Kia EV4 2026 in the 500 km Challenge (summer) : total time 4h58, 1 charging stop, 10 °C.
+- [Kia EV6 Land AWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/kia-ev6-land-awd-2025-ete/) : Kia EV6 Land AWD 2025 in the 500 km Challenge (summer) : total time 4h59, 1 charging stop, 20.2 kWh/100 km, 15 °C.
+- [Cadillac Optiq Sport 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/cadillac-optiq-sport-2025-ete/) : Cadillac Optiq Sport 2025 in the 500 km Challenge (summer) : total time 5h00, 1 charging stop, 24.4 kWh/100 km, 8 °C.
+- [Cadillac Vistiq Sport 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/cadillac-vistiq-sport-2026-hiver/) : Cadillac Vistiq Sport 2026 in the 500 km Challenge (winter) : total time 5h06, 1 charging stop, 29.4 kWh/100 km, 2 °C.
+- [Honda Prologue Touring 2024 — 500 km Challenge results](https://plusdemillage.com/en/results/honda-prologue-touring-2024-hiver/) : Honda Prologue Touring 2024 in the 500 km Challenge (winter) : total time 5h08, 1 charging stop, 25.6 kWh/100 km, 3 °C.
+- [Chevrolet Bolt EV 2027 — 500 km Challenge results](https://plusdemillage.com/en/results/chevrolet-bolt-ev-2027-ete/) : Chevrolet Bolt EV 2027 in the 500 km Challenge (summer) : total time 5h11, 2 charging stops, 20.4 kWh/100 km, 6 °C.
+- [Mini Countryman SE — 500 km Challenge results](https://plusdemillage.com/en/results/mini-countryman-se-ete/) : Mini Countryman SE in the 500 km Challenge (summer) : total time 5h16, 2 charging stops, 18.5 kWh/100 km, 18 °C.
+- [BMW i4 eDrive40 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/bmw-i4-edrive40-2025-hiver/) : BMW i4 eDrive40 2025 in the 500 km Challenge (winter) : total time 5h18, 2 charging stops, 25 kWh/100 km, -20 °C.
+- [Volvo EX30 RWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/volvo-ex30-rwd-2025-hiver/) : Volvo EX30 RWD 2025 in the 500 km Challenge (winter) : total time 5h20, 2 charging stops, 23.7 kWh/100 km, 2 °C.
+- [Nissan LEAF SV+ 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/nissan-leaf-sv-2026-hiver/) : Nissan LEAF SV+ 2026 in the 500 km Challenge (winter) : total time 5h20, 2 charging stops, 22.1 kWh/100 km, -15 °C.
+- [Kia EV9 Land AWD 2024 — 500 km Challenge results](https://plusdemillage.com/en/results/kia-ev9-land-awd-2024-hiver/) : Kia EV9 Land AWD 2024 in the 500 km Challenge (winter) : total time 5h21, 2 charging stops, 33.7 kWh/100 km, -17 °C.
+- [Chevrolet Blazer EV RS 2024 — 500 km Challenge results](https://plusdemillage.com/en/results/chevrolet-blazer-ev-rs-2024-hiver/) : Chevrolet Blazer EV RS 2024 in the 500 km Challenge (winter) : total time 5h24, 2 charging stops, 27.7 kWh/100 km, 0 °C.
+- [Ford F150 Lightning Platinium 2024 — 500 km Challenge results](https://plusdemillage.com/en/results/ford-f150-lightning-platinium-2024-hiver/) : Ford F150 Lightning Platinium 2024 in the 500 km Challenge (winter) : total time 5h26, 2 charging stops, 41.2 kWh/100 km, 0 °C.
+- [Toyota bZ XLE AWD 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/toyota-bz-xle-awd-2026-hiver/) : Toyota bZ XLE AWD 2026 in the 500 km Challenge (winter) : total time 5h45, 2 charging stops, -12 °C.
+- [Hyundai Kona EV 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/hyundai-kona-ev-2025-hiver/) : Hyundai Kona EV 2025 in the 500 km Challenge (winter) : total time 5h57, 2 charging stops, 21.6 kWh/100 km, -5 °C.
