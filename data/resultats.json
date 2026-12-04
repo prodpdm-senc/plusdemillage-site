@@ -170,6 +170,23 @@
   "minutes": 300
  },
  {
+  "constructeur": "BMW",
+  "modele": "iX3 50 Drive 21'' 2027",
+  "saison": "Été",
+  "batterie": "112",
+  "pmax": "",
+  "recharges": "0",
+  "temps_recharge": "0h00",
+  "vmoy": "100",
+  "vmoy_recharge": "100",
+  "conso": "21.4",
+  "temps_total": "5h01",
+  "temp": "-6",
+  "trajet": "A20 QC MTL",
+  "note": "Premier 500 km sans arrêt sans recharge",
+  "minutes": 301
+ },
+ {
   "constructeur": "Cadillac",
   "modele": "Vistiq Sport 2026",
   "saison": "Hiver",
