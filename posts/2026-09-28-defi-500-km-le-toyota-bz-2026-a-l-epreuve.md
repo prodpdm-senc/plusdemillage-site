@@ -5,10 +5,8 @@ auteur: Plus de Millage
 resume: Le Toyota bZ 2026 est passé à notre Défi 500 km, un essai routier que nous réalisons toujours de la même façon.
 ---
 
-Le Toyota bZ 2026 est passé à notre Défi 500 km, un essai routier que nous réalisons toujours de la même façon. Le départ se fait tôt le matin à LaSalle, puis nous empruntons l'autoroute 20 jusqu'à la tête des ponts, à Lévis, avant de revenir vers Montréal. Le chronomètre s'arrête au jalon des 500 km, et les pauses sont retranchées du temps total.
+Le Toyota bZ 2026 a passé notre Défi 500 km, un essai que nous faisons toujours de la même façon. Départ tôt le matin à LaSalle, autoroute 20 jusqu'à la tête des ponts, à Lévis, puis retour vers Montréal. Le chronomètre s'arrête au 500e kilomètre, et les pauses sont retranchées du temps total.
 
 [Video](https://www.youtube.com/watch?v=g3vyZZ9qW8I)
 
-Cette méthode constante permet de comparer les véhicules électriques entre eux sur un même trajet, dans des conditions réelles. Dans cette vidéo publiée en mars 2026, nous vous racontons le déroulement complet du défi avec le bZ, de la consommation observée jusqu'aux arrêts de recharge. Le résultat vient s'ajouter à notre tableau des Défis 500 km, accessible depuis la description de la vidéo, où vous pouvez le comparer aux autres modèles testés.
-
-Pour voir ce qui s'est passé, vous pouvez regarder la vidéo complète sur YouTube : [https://www.youtube.com/watch?v=g3vyZZ9qW8I](https://www.youtube.com/watch?v=g3vyZZ9qW8I)
+Comme le trajet ne change jamais, on peut comparer les véhicules électriques entre eux, dans des conditions réelles. Dans la vidéo, publiée en mars 2026, nous racontons le défi du bZ de bout en bout, de la consommation observée aux arrêts de recharge. Son résultat s'ajoute à notre [tableau des résultats](https://plusdemillage.com/resultats/), où vous pouvez le comparer aux autres modèles testés.

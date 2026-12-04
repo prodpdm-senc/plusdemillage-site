@@ -5,10 +5,10 @@ auteur: Plus de Millage
 resume: The third-generation Nissan LEAF took on our 500 km Challenge in the dead of winter, in temperatures of -15 to -20 °C.
 ---
 
-The third-generation Nissan LEAF took on our 500 km Challenge in the dead of winter, in temperatures of -15 to -20 °C. This new front-wheel-drive LEAF gets a 75 kWh battery, a heat pump and fast charging of up to 150 kW. We compared its real-world consumption with NRCan ratings in these demanding conditions.
+How does a third-generation Nissan LEAF hold up when it is -15 °C, or even -20 °C? We put it through the 500 km Challenge in the dead of winter, and it won us over.
 
 [Video](https://www.youtube.com/watch?v=AZZpcpJknB4)
 
-The video also covers the exterior, the rear seats, the trunk, the cabin and the ergonomics, in addition to our driving impressions. We show two fast charges, one on the Sprint network and the other at a Supercharger, where power reached about 150 kW. Prices, trims and leasing options in Quebec are also covered. In the end, the LEAF's winter performance truly convinced us.
+This front-wheel-drive LEAF gets a 75 kWh battery, a heat pump and fast charging of up to 150 kW. We compared its real-world consumption with NRCan ratings. Both fast charges are on camera: one on the Sprint network, the other at a Supercharger, where power reached about 150 kW.
 
-To see all the results, you can watch the full video on YouTube: [https://www.youtube.com/watch?v=AZZpcpJknB4](https://www.youtube.com/watch?v=AZZpcpJknB4)
+The video also covers the exterior, the rear seats, the trunk, the cabin and the ergonomics, and we share our impressions behind the wheel. It ends with prices, trims and leasing options in Quebec.
