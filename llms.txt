@@ -45,7 +45,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 
 ## Articles (français)
 
-- [Autonomie réelle d'une voiture électrique l'hiver au Québec : ce que dit le Défi 500 km](https://plusdemillage.com/blog/autonomie-reelle-ve-hiver-quebec/) (2026-12-03) : On ne promet pas un chiffre unique. Nos 10 essais en pneus d'hiver sur le Défi 500 km vont de 5 h 06 à 5 h 57, entre 3 °C et -20 °C.
+- [Autonomie réelle d'une voiture électrique l'hiver au Québec : ce que dit le Défi 500 km](https://plusdemillage.com/blog/autonomie-reelle-ve-hiver-quebec/) (2026-12-03) : Nos 10 essais d'hiver sur le Défi 500 km vont de 5 h 06 à 5 h 57, entre 3 °C et -20 °C. Pas de chiffre unique, mais des repères.
 - [Le 1000 km Challenge de Bjørn Nyland : d'où vient notre Défi 500 km](https://plusdemillage.com/blog/1000-km-challenge-bjorn-nyland/) (2026-12-02) : Notre Défi 500 km s'inspire du 1000 km Challenge du Norvégien Bjørn Nyland. Voici qui il est et comment fonctionne son test.
 - [Hyundai Kona électrique 2026 : le test d'autonomie de Gabriel](https://plusdemillage.com/blog/hyundai-kona-2026-test-autonomie/) (2026-12-01) : Gabriel a soumis le Hyundai Kona électrique 2026 à un test d'autonomie express, sur un aller-retour d'environ 385 à 390 km vers Saint-Liboire.
 - [Simulateur Défi 500 km : de LaSalle à Lévis](https://plusdemillage.com/blog/simulateur-defi-500-km/) (2026-11-18) : Nous mettons en ligne le Simulateur Défi 500 km.
@@ -61,7 +61,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Montréal-Toronto en Toyota Corolla Cross Hybride 2026](https://plusdemillage.com/blog/montreal-toronto-en-toyota-corolla-cross-hybride-2026/) (2026-09-28) : Le Toyota Corolla Cross Hybride 2026 a fait l'objet d'un long trajet entre Montréal et Toronto.
 - [Nissan LEAF 2026 : 500 km en plein hiver](https://plusdemillage.com/blog/nissan-leaf-2026-500-km-en-plein-hiver/) (2026-09-28) : La Nissan LEAF de troisième génération a relevé notre Défi 500 km en plein hiver, par des températures de -15 à -20 °C.
 - [Toyota RAV4 2026 : tout ce que vous devez savoir](https://plusdemillage.com/blog/toyota-rav4-2026-tout-ce-que-vous-devez-savoir/) (2026-09-28) : Le Toyota RAV4 est l'un des véhicules les plus vendus au Canada, et c'est souvent le point de référence quand on magasine un VUS compact.
-- [Quand tu peux avoir un moteur de corvette...](https://plusdemillage.com/blog/quand-tu-peux-avoir-un-moteur-de-corvette/) (2021-09-18) : La semaine dernière, nous avons eu l'opportunité d'essayer le GMC Sierra Denali 2021.
+- [Quand tu peux avoir un moteur de corvette...](https://plusdemillage.com/blog/quand-tu-peux-avoir-un-moteur-de-corvette/) (2021-09-18) : La semaine dernière, nous avons essayé le GMC Sierra Denali 2021.
 
 ## Articles (English)
 
@@ -80,7 +80,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Montreal to Toronto in a 2026 Toyota Corolla Cross Hybrid](https://plusdemillage.com/en/blog/montreal-toronto-en-toyota-corolla-cross-hybride-2026/) (2026-09-28) : The 2026 Toyota Corolla Cross Hybrid went on a long drive between Montreal and Toronto.
 - [2026 Nissan LEAF: 500 km in the dead of winter](https://plusdemillage.com/en/blog/nissan-leaf-2026-500-km-en-plein-hiver/) (2026-09-28) : The third-generation Nissan LEAF took on our 500 km Challenge in the dead of winter, in temperatures of -15 to -20 °C.
 - [2026 Toyota RAV4: everything you need to know](https://plusdemillage.com/en/blog/toyota-rav4-2026-tout-ce-que-vous-devez-savoir/) (2026-09-28) : The Toyota RAV4 is one of Canada's best-selling vehicles, and it is often the benchmark when you shop for a compact SUV.
-- [When you can get a Corvette engine...](https://plusdemillage.com/en/blog/quand-tu-peux-avoir-un-moteur-de-corvette/) (2021-09-18) : Last week, we had the chance to test drive the 2021 GMC Sierra Denali.
+- [When you can get a Corvette engine...](https://plusdemillage.com/en/blog/quand-tu-peux-avoir-un-moteur-de-corvette/) (2021-09-18) : Last week, we test drove the 2021 GMC Sierra Denali.
 
 ## Fiches d'essai (français)
 
@@ -96,6 +96,7 @@ Une fiche par essai du tableau. Les chiffres sont ceux du fichier de résultats.
 - [Kia EV4 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/kia-ev4-2026-ete/) : Kia EV4 2026 au Défi 500 km (été) : temps total 4h58, 1 recharge, 10 °C.
 - [Kia EV6 Land AWD 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/kia-ev6-land-awd-2025-ete/) : Kia EV6 Land AWD 2025 au Défi 500 km (été) : temps total 4h59, 1 recharge, 20.2 kWh/100 km, 15 °C.
 - [Cadillac Optiq Sport 2025 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/cadillac-optiq-sport-2025-ete/) : Cadillac Optiq Sport 2025 au Défi 500 km (été) : temps total 5h00, 1 recharge, 24.4 kWh/100 km, 8 °C.
+- [BMW iX3 50 Drive 21'' 2027 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/bmw-ix3-50-drive-21-2027-ete/) : BMW iX3 50 Drive 21'' 2027 au Défi 500 km (été) : temps total 5h01, 0 recharges, 21.4 kWh/100 km, -6 °C.
 - [Cadillac Vistiq Sport 2026 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/cadillac-vistiq-sport-2026-hiver/) : Cadillac Vistiq Sport 2026 au Défi 500 km (hiver) : temps total 5h06, 1 recharge, 29.4 kWh/100 km, 2 °C.
 - [Honda Prologue Touring 2024 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/honda-prologue-touring-2024-hiver/) : Honda Prologue Touring 2024 au Défi 500 km (hiver) : temps total 5h08, 1 recharge, 25.6 kWh/100 km, 3 °C.
 - [Chevrolet Bolt EV 2027 — Résultats du Défi 500 km](https://plusdemillage.com/resultats/chevrolet-bolt-ev-2027-ete/) : Chevrolet Bolt EV 2027 au Défi 500 km (été) : temps total 5h11, 2 recharges, 20.4 kWh/100 km, 6 °C.
@@ -123,6 +124,7 @@ One page per run in the results table. The figures are those of the results file
 - [Kia EV4 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/kia-ev4-2026-ete/) : Kia EV4 2026 in the 500 km Challenge (summer) : total time 4h58, 1 charging stop, 10 °C.
 - [Kia EV6 Land AWD 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/kia-ev6-land-awd-2025-ete/) : Kia EV6 Land AWD 2025 in the 500 km Challenge (summer) : total time 4h59, 1 charging stop, 20.2 kWh/100 km, 15 °C.
 - [Cadillac Optiq Sport 2025 — 500 km Challenge results](https://plusdemillage.com/en/results/cadillac-optiq-sport-2025-ete/) : Cadillac Optiq Sport 2025 in the 500 km Challenge (summer) : total time 5h00, 1 charging stop, 24.4 kWh/100 km, 8 °C.
+- [BMW iX3 50 Drive 21'' 2027 — 500 km Challenge results](https://plusdemillage.com/en/results/bmw-ix3-50-drive-21-2027-ete/) : BMW iX3 50 Drive 21'' 2027 in the 500 km Challenge (summer) : total time 5h01, 0 charging stops, 21.4 kWh/100 km, -6 °C.
 - [Cadillac Vistiq Sport 2026 — 500 km Challenge results](https://plusdemillage.com/en/results/cadillac-vistiq-sport-2026-hiver/) : Cadillac Vistiq Sport 2026 in the 500 km Challenge (winter) : total time 5h06, 1 charging stop, 29.4 kWh/100 km, 2 °C.
 - [Honda Prologue Touring 2024 — 500 km Challenge results](https://plusdemillage.com/en/results/honda-prologue-touring-2024-hiver/) : Honda Prologue Touring 2024 in the 500 km Challenge (winter) : total time 5h08, 1 charging stop, 25.6 kWh/100 km, 3 °C.
 - [Chevrolet Bolt EV 2027 — 500 km Challenge results](https://plusdemillage.com/en/results/chevrolet-bolt-ev-2027-ete/) : Chevrolet Bolt EV 2027 in the 500 km Challenge (summer) : total time 5h11, 2 charging stops, 20.4 kWh/100 km, 6 °C.
