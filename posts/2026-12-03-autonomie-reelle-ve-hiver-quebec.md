@@ -2,7 +2,7 @@
 titre: "Autonomie réelle d'une voiture électrique l'hiver au Québec : ce que dit le Défi 500 km"
 date: 2026-12-03
 auteur: Plus de Millage
-image: img/blog/defi-500-km-hiver-visuel.jpg
+image: img/blog/defi-500-km-hiver-bleu.jpg
 resume: Nos 10 essais d'hiver sur le Défi 500 km vont de 5 h 06 à 5 h 57, entre 3 °C et -20 °C. Pas de chiffre unique, mais des repères.
 ia: true
 ---
