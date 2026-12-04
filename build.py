@@ -1362,6 +1362,16 @@ def preparer_styles(html_index):
     return html_index
 
 
+def lier_simulateur_anglais():
+    """Sur les pages anglaises, les liens vers le simulateur ouvrent sa version anglaise (/en/)."""
+    motif = re.compile(r'href="https://simulateur\.plusdemillage\.com/?"')
+    for f in (ROOT / "en").rglob("*.html"):
+        t = f.read_text(encoding="utf-8")
+        n = motif.sub('href="https://simulateur.plusdemillage.com/en/"', t)
+        if n != t:
+            f.write_text(n, encoding="utf-8")
+
+
 def main():
     articles = {"fr": charger_articles("fr"), "en": charger_articles("en")}
     videos = videos_youtube()
@@ -1397,6 +1407,7 @@ def main():
     ecrire_sitemap(articles, essais)
     ecrire_llms(articles, essais)
     ecrire_redirections()
+    lier_simulateur_anglais()
     print("OK : %d article(s) en français, %d en anglais, %d fiche(s) d'essai, méthodologie et flux RSS"
           % (len(articles["fr"]), len(articles["en"]), len(essais)))
 
