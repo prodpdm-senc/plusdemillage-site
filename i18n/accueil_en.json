@@ -84,6 +84,10 @@
   "Open the simulator →"
  ],
  [
+  "<div class=\"why\"><span class=\"eyebrow\">Ce qu’on vous offre</span><h2>Pourquoi Plus de Millage?</h2></div>",
+  "<div class=\"why\"><span class=\"eyebrow\">What we offer</span><h2>Why Plus de Millage?</h2></div>"
+ ],
+ [
   "<h3>Consommation réelle</h3><p>Mesurée sur route, pas calculée en laboratoire.</p>",
   "<h3>Real-world consumption</h3><p>Measured on the road, not calculated in a lab.</p>"
  ],
@@ -92,8 +96,8 @@
   "<h3>Charging</h3><p>Power, duration and curves at real chargers.</p>"
  ],
  [
-  "<h3>Autonomie en hiver</h3><p>Ce qu’il reste quand il fait −20 °C.</p>",
-  "<h3>Winter range</h3><p>What’s left when it’s −20 °C.</p>"
+  "<h3>Autonomie en hiver</h3><p>Ce qu’il reste quand il fait −20 °C.</p>",
+  "<h3>Winter range</h3><p>What’s left when it’s −20 °C.</p>"
  ],
  [
   "<h3>Expliqué simplement</h3><p>Sur les véhicules électrifiés, sans jargon inutile.</p>",
