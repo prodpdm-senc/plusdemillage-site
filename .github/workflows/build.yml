@@ -11,7 +11,7 @@ on:
       - "build.py"
       - "assets/**"
   schedule:
-    - cron: "17 9 * * *"   # chaque jour : va chercher les nouvelles vidéos YouTube
+    - cron: "30 12 * * *"   # 7 h 30 à Montréal en hiver (8 h 30 en été) : va chercher les nouvelles vidéos YouTube
   workflow_dispatch:
 
 permissions:
