@@ -13,6 +13,7 @@
 - Polices locales (Anton, Montserrat, JetBrains Mono) et feuille /assets/style.css
 - Mention discrète en bas du pied de page (français sur les pages FR, anglais sur /en/)
 - Redirections des anciennes adresses Wix encore vues dans Search Console
+- Mesure d'audience : script de consentement (Loi 25) juste après <head> ; la balise Google ne charge qu'après accord
 
 Usage : python build.py   (nécessite : pip install markdown)
 Le script est sans danger à relancer : le résultat est toujours le même.
@@ -1322,6 +1323,33 @@ def brancher_feuille(html_page, liens):
     return html_page, css
 
 
+SCRIPT_CONSENTEMENT = '<script src="/assets/consent.js"></script>'
+
+
+def poser_consentement(html_page):
+    """Ajoute une seule fois le script de consentement, tout de suite après <head>.
+
+    La balise Google n'est pas dans le HTML : assets/consent.js ne la charge
+    qu'après un accord (Consent Mode v2, analytics_storage refusé par défaut).
+    """
+    if "/assets/consent.js" in html_page:
+        return html_page
+    if re.search(r"<head>\n", html_page, re.I):
+        return re.sub(r"<head>\n", "<head>\n" + SCRIPT_CONSENTEMENT + "\n", html_page, count=1, flags=re.I)
+    if re.search(r"<head>", html_page, re.I):
+        return re.sub(r"<head>", "<head>\n" + SCRIPT_CONSENTEMENT, html_page, count=1, flags=re.I)
+    return html_page
+
+
+def assurer_consentement():
+    """Pages hors gabarit (404, redirections) : le même script, une seule fois."""
+    for chemin in ROOT.rglob("*.html"):
+        texte = chemin.read_text(encoding="utf-8")
+        nouveau = poser_consentement(texte)
+        if nouveau != texte:
+            chemin.write_text(nouveau, encoding="utf-8")
+
+
 def mettre_a_jour_404(liens):
     chemin = ROOT / "404.html"
     if not chemin.is_file():
@@ -1381,6 +1409,7 @@ def main():
     # --- français
     modele = retirer_bloc_seo(INDEX.read_text(encoding="utf-8"))
     modele = preparer_styles(modele)
+    modele = poser_consentement(modele)
     ecrire_favicon(modele)
     texte = remplacer_bloc(modele, "VIDEOS", video_cards(videos, "fr"))
     texte = remplacer_bloc(texte, "POSTS", section_accueil(articles["fr"], "fr"))
@@ -1408,6 +1437,7 @@ def main():
     ecrire_llms(articles, essais)
     ecrire_redirections()
     lier_simulateur_anglais()
+    assurer_consentement()
     print("OK : %d article(s) en français, %d en anglais, %d fiche(s) d'essai, méthodologie et flux RSS"
           % (len(articles["fr"]), len(articles["en"]), len(essais)))
 

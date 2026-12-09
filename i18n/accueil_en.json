@@ -184,6 +184,10 @@
   "<a href=\"/en/privacy/\">Privacy</a>"
  ],
  [
+  "<button type=\"button\" class=\"pdm-revoir\">Témoins</button>",
+  "<button type=\"button\" class=\"pdm-revoir\">Cookies</button>"
+ ],
+ [
   "<a class=\"tool\" href=\"/resultats/\">",
   "<a class=\"tool\" href=\"/en/results/\">"
  ],
