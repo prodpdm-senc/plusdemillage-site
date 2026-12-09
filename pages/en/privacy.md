@@ -7,7 +7,15 @@ resume: What the plusdemillage.com website does, and does not do, with your info
 
 ## In short
 
-This site asks for no account, shows no ads and uses **no analytics or tracking tools**. It does not set any cookies itself. We do not collect any personal information without your knowledge.
+This site asks for no account and shows no ads. It measures traffic only if you accept. Without that consent, no Google tag is loaded and no analytics cookie is set.
+
+## Audience measurement
+
+A banner at the bottom of the page offers two choices of equal importance: accept or refuse. The answer is kept in your browser only (local storage). It is not sent to our servers. The “Cookies” button in the footer opens the banner again.
+
+If you accept, the site loads the Google tag (GTM-TZBXMPRD) for Google Analytics. Google may then set analytics cookies and receive technical information about the visit, such as the IP address. Its policy applies: [Google Privacy Policy](https://policies.google.com/privacy).
+
+If you refuse, the tag is not loaded. This banner does not turn on advertising cookies.
 
 ## Hosting
 
@@ -23,7 +31,7 @@ Some pages load content from elsewhere. These services then receive your IP addr
 
 ## What your browser keeps
 
-If you choose the light or dark theme with the button in the header, your choice is saved **in your browser only** (local storage). It is never sent to our servers.
+If you choose the light or dark theme with the button in the header, or if you accept or refuse audience measurement, your choice is saved **in your browser only** (local storage). It is never sent to our servers.
 
 ## The simulator
 

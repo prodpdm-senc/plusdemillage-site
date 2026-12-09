@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/assets/consent.js"></script>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("pdm-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://plusdemillage.com/confidentialite/">
 <link rel="preload" href="/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=73e8cf21ca">
+<link rel="stylesheet" href="/assets/style.css?v=64e4449d15">
 <!-- SEO:START -->
 <link rel="alternate" type="application/rss+xml" title="Plus de Millage — Blog" href="https://plusdemillage.com/en/feed.xml">
 <link rel="canonical" href="https://plusdemillage.com/en/privacy/">
@@ -63,7 +64,11 @@
     
     <p><em>Updated: December 2026.</em></p>
 <h2>In short</h2>
-<p>This site asks for no account, shows no ads and uses <strong>no analytics or tracking tools</strong>. It does not set any cookies itself. We do not collect any personal information without your knowledge.</p>
+<p>This site asks for no account and shows no ads. It measures traffic only if you accept. Without that consent, no Google tag is loaded and no analytics cookie is set.</p>
+<h2>Audience measurement</h2>
+<p>A banner at the bottom of the page offers two choices of equal importance: accept or refuse. The answer is kept in your browser only (local storage). It is not sent to our servers. The “Cookies” button in the footer opens the banner again.</p>
+<p>If you accept, the site loads the Google tag (GTM-TZBXMPRD) for Google Analytics. Google may then set analytics cookies and receive technical information about the visit, such as the IP address. Its policy applies: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>If you refuse, the tag is not loaded. This banner does not turn on advertising cookies.</p>
 <h2>Hosting</h2>
 <p>The site is hosted by GitHub Pages (GitHub, Inc.). As with any host, GitHub may log technical connection data, such as the IP address, to keep the service running and secure. We do not have access to it.</p>
 <h2>Third-party content</h2>
@@ -74,7 +79,7 @@
 <li><strong>Spotify</strong>: the podcast player embedded in some articles.</li>
 </ul>
 <h2>What your browser keeps</h2>
-<p>If you choose the light or dark theme with the button in the header, your choice is saved <strong>in your browser only</strong> (local storage). It is never sent to our servers.</p>
+<p>If you choose the light or dark theme with the button in the header, or if you accept or refuse audience measurement, your choice is saved <strong>in your browser only</strong> (local storage). It is never sent to our servers.</p>
 <h2>The simulator</h2>
 <p>The 500 km Challenge Simulator (simulateur.plusdemillage.com) asks for no personal information. To estimate the trip, it requests the weather from Open-Meteo using the coordinates of the LaSalle–Lévis route, not yours.</p>
 <h2>Contacting us</h2>
@@ -94,6 +99,7 @@
       <a href="https://www.instagram.com/plusdemillage/" rel="noopener">Instagram</a>
       <a href="https://x.com/charlesalexg" rel="noopener">X</a>
       <a href="/en/privacy/">Privacy</a>
+      <button type="button" class="pdm-revoir">Cookies</button>
     </nav>
   </div>
   <p class="foot-note wrap">This website was developed using artificial intelligence tools unique to the Plus de Millage team and trained with Plus de Millage data. The content is original and produced by the authors of this site, Alexandre Gosselin and Gabriel Cyr.</p>

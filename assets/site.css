@@ -195,3 +195,27 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   .route .live{animation:none;stroke-dashoffset:0}
   .btn,.tool{transition:none}
 }
+
+/* Bannière de témoins : les deux choix ont le même poids (Loi 25). */
+.pdm-consent{
+  position:fixed;z-index:30;left:50%;bottom:16px;transform:translateX(-50%);
+  width:min(720px,calc(100% - 2 * var(--gutter)));
+  display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;
+  background:var(--bg-2);color:var(--text);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;
+  box-shadow:0 10px 32px rgba(0,0,0,.28)}
+.pdm-consent p{margin:0;flex:1 1 240px;font-size:14px;line-height:1.5;color:var(--muted)}
+.pdm-consent a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.pdm-actions{display:flex;gap:10px;flex:none}
+.pdm-choix{
+  appearance:none;cursor:pointer;background:transparent;color:var(--text);
+  border:1.5px solid var(--line);border-radius:999px;
+  min-width:8.5rem;padding:11px 18px;font:700 14px/1 var(--body);text-align:center}
+.pdm-choix:hover{border-color:var(--teal)}
+footer .pdm-revoir{
+  background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+footer .pdm-revoir:hover{color:var(--text)}
+@media (max-width:520px){
+  .pdm-actions{width:100%}
+  .pdm-choix{flex:1 1 0}
+}

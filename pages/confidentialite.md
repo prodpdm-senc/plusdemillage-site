@@ -7,7 +7,15 @@ resume: Ce que le site plusdemillage.com fait, et ne fait pas, avec vos renseign
 
 ## En bref
 
-Ce site ne demande aucun compte, n'affiche aucune publicité et n'utilise **aucun outil d'analyse ni de suivi**. Il ne dépose lui-même aucun témoin (cookie). Nous ne recueillons aucun renseignement personnel à votre insu.
+Ce site ne demande aucun compte et n'affiche aucune publicité. Il ne mesure l'achalandage que si vous l'acceptez. Sans cet accord, aucune balise Google n'est chargée et aucun témoin d'analyse n'est déposé.
+
+## Mesure d'audience
+
+Une bannière, en bas de page, offre deux choix de même importance : accepter ou refuser. La réponse est retenue dans votre navigateur seulement (stockage local). Elle n'est pas envoyée à nos serveurs. Le bouton « Témoins » du pied de page rouvre la bannière.
+
+Si vous acceptez, le site charge la balise Google (GTM-TZBXMPRD) pour Google Analytics. Google peut alors déposer des témoins d'analyse et recevoir des renseignements techniques sur la visite, comme l'adresse IP. Sa politique s'applique : [Règles de confidentialité de Google](https://policies.google.com/privacy).
+
+Si vous refusez, la balise n'est pas chargée. Les témoins publicitaires ne sont pas activés par cette bannière.
 
 ## Hébergement
 
@@ -23,7 +31,7 @@ Certaines pages chargent du contenu qui vient d'ailleurs. Ces services reçoiven
 
 ## Ce que votre navigateur garde
 
-Si vous choisissez le thème clair ou sombre avec le bouton de l'en-tête, votre choix est enregistré **dans votre navigateur seulement** (stockage local). Il n'est jamais envoyé à nos serveurs.
+Si vous choisissez le thème clair ou sombre avec le bouton de l'en-tête, ou si vous acceptez ou refusez la mesure d'audience, votre choix est enregistré **dans votre navigateur seulement** (stockage local). Il n'est jamais envoyé à nos serveurs.
 
 ## Le simulateur
 
