@@ -428,6 +428,12 @@ def charger_nrcan():
     return index
 
 
+# Autonomie retenue quand le guide donne plusieurs valeurs pour un même essai.
+AUTONOMIE_RETENUE = {
+    ("Cadillac", "Vistiq Sport 2026"): 491,  # chargeur de 11,5 kW (483 km avec celui de 19,2 kW)
+}
+
+
 def _associer(ligne, guide):
     cle = (ligne["constructeur"], ligne["modele"])
     voulu = APPARIEMENTS.get(cle)
@@ -444,6 +450,8 @@ def _associer(ligne, guide):
         return None
     autonomies = {r["autonomie"] for r in trouves}
     autonomie = next(iter(autonomies)) if len(autonomies) == 1 else None
+    if cle in AUTONOMIE_RETENUE:
+        autonomie = Decimal(AUTONOMIE_RETENUE[cle])
     return {
         "route": next(iter(routes)),
         "autonomie": autonomie,
@@ -613,17 +621,17 @@ def verifier(lignes):
         ("Ford", "F150 Lightning Plat. 2024"): ("17.7", "", "483", "0", "41.2"),
         ("Kia", "EV9 Land AWD 2025"): ("20.4", "", "451", "-17", "33.7"),
         ("Cadillac", "Optiq Sport 2025"): ("9.4", "", "486", "8", "24.4"),
-        ("Cadillac", "Vistiq Sport 2026"): ("9.3", "", "", "2", "29.4"),
+        ("Cadillac", "Vistiq Sport 2026"): ("9.3", "", "491", "2", "29.4"),
         ("Chevrolet", "Silverado EV 4WT 2024"): ("-3.4", "", "724", "8", "34.5"),
         ("Kia", "EV4 GT-Line 2026"): ("-15.1", "", "488", "10", "17.4"),
         ("Polestar", "4 Dual Motor LR 2026"): ("-4.6", "", "451", "3", "24.9"),
         ("Ford", "Mach-e LR AWD 2024"): ("7.6", "", "483", "9", "24"),
         ("Hyundai", "Ioniq5 RWD 2024"): ("19.8", "", "488", "3", "26"),
-        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "", "15", "20.8"),
+        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "457", "15", "20.8"),
         ("Kia", "EV6 Land AWD 2025"): ("-8.2", "", "475", "15", "20.2"),
         ("BMW", "i4 eDrive40 2025"): ("32.3", "", "512", "-20", "25"),
         ("Chevrolet", "Bolt RS 2027"): ("3.0", "", "422", "6", "20.4"),
-        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "", "-6", "21.4"),
+        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "641", "-6", "21.4"),
         ("Porsche", "Macan Électrique RWD 2025"): ("-20.3", "", "507", "22", "18.5"),
         ("Toyota", "bZ XLE AWD 2026"): ("37.7", "", "468", "-12", "26.3"),
         ("Chevrolet", "Equinox EV 2RS FWD"): ("9.9", "", "513", "24", "23.3"),
@@ -639,8 +647,11 @@ def verifier(lignes):
             raise SystemExit("Autonomie validée PDM %s : %s au lieu de %s" % (cle, par[cle]["autonomie_pdm"], attendu))
     if par[("Nissan", "LEAF SV+ 2026")]["autonomie_conservee"] != "72":
         raise SystemExit("Autonomie conservée LEAF : %s" % par[("Nissan", "LEAF SV+ 2026")]["autonomie_conservee"])
-    if par[("Fiat", "500e 2025")]["autonomie_conservee"] or par[("Cadillac", "Vistiq Sport 2026")]["autonomie_conservee"]:
-        raise SystemExit("Autonomie conservée inattendue (Fiat ou Vistiq)")
+    if par[("Fiat", "500e 2025")]["autonomie_conservee"]:
+        raise SystemExit("Autonomie conservée inattendue (Fiat)")
+    for cle, attendu in ((("Cadillac", "Vistiq Sport 2026"), "491"), (("BMW", "iX3 50 Drive 21po 2027"), "641"), (("Kia", "EV5 GT-Line 2RM 2027"), "457")):
+        if par[cle]["autonomie_rncan"] != attendu:
+            raise SystemExit("Autonomie RNCan inattendue : %s %s" % (cle, par[cle]["autonomie_rncan"]))
     if par[("Fiat", "500e 2025")]["autonomie_pdm"]:
         raise SystemExit("La Fiat hors série ne doit pas avoir d'autonomie PDM")
     if par[("Cadillac", "Vistiq Sport 2026")]["autonomies_distinctes"] != ["483", "491"]:
@@ -743,11 +754,11 @@ def texte_conservee(lignes, lang):
     if lang == "fr":
         return (" Autonomie conservée = autonomie validée PDM ÷ autonomie RNCan. "
                 "À 0 °C ou moins, elle est en moyenne de %s (%d essais) ; de 1 à 10 °C, de %s (%d essais) ; au-dessus de 10 °C, de %s (%d essais). "
-                "Les modèles dont le guide ne donne pas une autonomie unique (Cadillac Vistiq) ou qui n'y figurent pas encore (BMW iX3, Kia EV5) n'ont pas de pourcentage. "
+                "Pour le Cadillac Vistiq, le guide donne 491 km (chargeur de 11,5 kW) et 483 km (19,2 kW) : on retient 491 km. "
                 "L'autonomie RNCan combine ville et route, alors que le Défi se roule à vitesse d'autoroute.") % (p1, n1, p2, n2, p3, n3)
     return (" Range retained = PDM validated range ÷ NRCan range. "
             "At 0 °C or below it averages %s (%d runs); from 1 to 10 °C, %s (%d runs); above 10 °C, %s (%d runs). "
-            "Models for which the guide gives no single range (Cadillac Vistiq) or does not list yet (BMW iX3, Kia EV5) have no percentage. "
+            "For the Cadillac Vistiq the guide gives 491 km (11.5 kW charger) and 483 km (19.2 kW); we use 491 km. "
             "NRCan's range blends city and highway driving, whereas the Challenge is driven at highway speed.") % (p1, n1, p2, n2, p3, n3)
 
 
