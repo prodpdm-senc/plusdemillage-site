@@ -12,9 +12,9 @@ On n'associe un essai que si l'année et la version correspondent à une ou
 plusieurs lignes du guide qui partagent la même cote Route. Si les autonomies
 de ces lignes diffèrent, l'autonomie RNCan reste vide.
 
-Capacité utile : seulement si une source la nomme utile ou nette. Sinon
-l'autonomie PdM reste vide. La colonne de kilowattheures du fichier n'est pas
-traitée comme une capacité utile.
+Autonomie validée PDM : capacité de batterie utilisable du tableau officiel
+divisée par la consommation mesurée, fois 100, moins 2 % de marge. Pas de
+calcul pour la ligne hors série (consommation approximative).
 """
 import csv
 import io
@@ -45,6 +45,7 @@ NISSAN_LEAF_URL = "https://www.nissanusa.com/vehicles/electric-cars/leaf/specs-t
 SEUIL_FROID = Decimal("0")
 SEUIL_DOUX = Decimal("15")
 UN = Decimal("0.1")
+MARGE = Decimal("0.98")  # marge de 2 % sur l'autonomie validée PDM
 
 # (constructeur, modèle) du fichier -> lignes du guide RNCan (année, marque, modèle).
 # Plusieurs lignes sont acceptées seulement si leur cote Route est la même.
@@ -209,9 +210,9 @@ COLONNES_CSV = [
     ("ecart_route", "Écart avec la cote Route (%)", "Gap versus highway rating (%)"),
     ("autonomie_rncan", "Autonomie RNCan (km)", "NRCan range (km)"),
     ("capacite_fichier", "Capacité inscrite au fichier (kWh)", "Capacity recorded in the file (kWh)"),
-    ("capacite_utile", "Capacité utile citée (kWh)", "Cited usable capacity (kWh)"),
-    ("source_utile", "Source de la capacité utile", "Usable capacity source"),
-    ("autonomie_pdm", "Autonomie PdM (km)", "PdM range (km)"),
+    ("capacite_utile", "Capacité utilisable (kWh)", "Usable capacity (kWh)"),
+    ("source_utile", "Source de la capacité utilisable", "Usable capacity source"),
+    ("autonomie_pdm", "Autonomie validée PDM (km)", "PDM validated range (km)"),
     ("recharges", "Recharges", "Charging stops"),
     ("pmax", "Puissance maximale de recharge (kW)", "Peak charging power (kW)"),
     ("note", "Note", "Note"),
@@ -475,6 +476,7 @@ def enrichir(brut, guide, articles):
         temp = _num(d["temp"])
         assoc = _associer(d, guide)
         utile = CAPACITE_UTILE.get((d["constructeur"], d["modele"]))
+        capacite = _num(d["batterie"])
         # Pas d'écart à partir d'une consommation approximative, même si le guide a une ligne.
         if d.get("hors_serie"):
             assoc_calcul = None
@@ -482,8 +484,8 @@ def enrichir(brut, guide, articles):
             assoc_calcul = assoc
         ecart_route = _q((conso - assoc_calcul["route"]) / assoc_calcul["route"] * 100) if assoc_calcul and conso is not None else None
         autonomie_pdm = None
-        if utile and conso is not None and conso != 0 and not d.get("hors_serie"):
-            autonomie_pdm = _q(utile["kwh"] / conso * 100)
+        if capacite is not None and conso is not None and conso != 0 and not d.get("hors_serie"):
+            autonomie_pdm = (capacite / conso * 100 * MARGE).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
         slug = d.get("slug") or ""
         articles_fr = liens["fr"].get(slug, []) if slug else []
         ligne = {
@@ -512,8 +514,8 @@ def enrichir(brut, guide, articles):
             "autonomie_rncan": _fmt(assoc["autonomie"]) if assoc and not d.get("hors_serie") and assoc["autonomie"] is not None else "",
             "autonomies_distinctes": [_fmt(v) for v in assoc["autonomies_distinctes"]] if assoc and not d.get("hors_serie") else [],
             "capacite_fichier": _fmt(_num(d["batterie"])) if _num(d["batterie"]) is not None else "",
-            "capacite_utile": _fmt(utile["kwh"]) if utile and not d.get("hors_serie") else "",
-            "source_utile": utile["source"] if utile and not d.get("hors_serie") else "",
+            "capacite_utile": _fmt(capacite) if capacite is not None and not d.get("hors_serie") else "",
+            "source_utile": (utile["source"] if utile else "Tableau officiel du Défi 500 km, capacité de batterie") if capacite is not None and not d.get("hors_serie") else "",
             "url_utile": utile["url"] if utile and not d.get("hors_serie") else "",
             "autonomie_pdm": _fmt(autonomie_pdm) if autonomie_pdm is not None else "",
             "autonomie_pdm_d": autonomie_pdm,
@@ -600,7 +602,7 @@ def verifier(lignes):
             raise SystemExit("Ligne exclue encore présente : %s" % interdit)
     par = {(r["constructeur"], r["modele"]): r for r in lignes}
     attendus = {
-        ("Nissan", "LEAF SV+ 2026"): ("11.1", "339.4", "463", "-15", "22.1"),
+        ("Nissan", "LEAF SV+ 2026"): ("11.1", "", "463", "-15", "22.1"),
         ("Ford", "F150 Lightning Plat. 2024"): ("17.7", "", "483", "0", "41.2"),
         ("Kia", "EV9 Land AWD 2025"): ("20.4", "", "451", "-17", "33.7"),
         ("Cadillac", "Optiq Sport 2025"): ("9.4", "", "486", "8", "24.4"),
@@ -621,9 +623,15 @@ def verifier(lignes):
     }
     for cle, (ecart, pdm, auton, temp, conso) in attendus.items():
         r = par[cle]
-        obtenu = (r["ecart_route"], r["autonomie_pdm"], r["autonomie_rncan"], r["temp"], r["conso"])
-        if obtenu != (ecart, pdm, auton, temp, conso):
+        obtenu = (r["ecart_route"], r["autonomie_rncan"], r["temp"], r["conso"])
+        if obtenu != (ecart, auton, temp, conso):
             raise SystemExit("Contrôle %s : %s" % (cle, obtenu))
+    for cle, attendu in ((("Nissan", "LEAF SV+ 2026"), "333"), (("Tesla", "Model Y LR 2020"), "327"),
+                         (("Chevrolet", "Silverado EV 4WT 2024"), "608")):
+        if par[cle]["autonomie_pdm"] != attendu:
+            raise SystemExit("Autonomie validée PDM %s : %s au lieu de %s" % (cle, par[cle]["autonomie_pdm"], attendu))
+    if par[("Fiat", "500e 2025")]["autonomie_pdm"]:
+        raise SystemExit("La Fiat hors série ne doit pas avoir d'autonomie PDM")
     if par[("Cadillac", "Vistiq Sport 2026")]["autonomies_distinctes"] != ["483", "491"]:
         raise SystemExit("Autonomies Vistiq inattendues")
     if par[("BMW", "i4 eDrive40 2025")]["temp"] != "-20" or par[("BMW", "i4 eDrive40 2025")]["temp_min"]:
@@ -743,11 +751,11 @@ def graphique(lignes, lang):
 
 def tableau(lignes, lang):
     if lang == "fr":
-        titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart"]
-        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
+        titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart", "Autonomie validée PDM"]
+        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km, autonomie en km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
     else:
-        titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap"]
-        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km. A dash means no matching highway rating in the NRCan guide."
+        titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap", "PDM validated range"]
+        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km, range in km. A dash means no matching highway rating in the NRCan guide."
     entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
     tous = sorted(lignes, key=lambda r: (r["temp_d"] is None, r["temp_d"] if r["temp_d"] is not None else 0, r["conso_d"] or 0))
@@ -763,9 +771,10 @@ def tableau(lignes, lang):
         else:
             ecart, classe, cote = "\u2014", "vide", "\u2014"
         conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
+        pdm = _fmt_lang(r["autonomie_pdm_d"], lang) if r["autonomie_pdm_d"] is not None else "\u2014"
         temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
-        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num %s">%s</td></tr>' % (
-            nom, esc(temp), esc(conso), classe, esc(cote), classe, esc(ecart)))
+        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num %s">%s</td><td class="num">%s</td></tr>' % (
+            nom, esc(temp), esc(conso), classe, esc(cote), classe, esc(ecart), esc(pdm)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -841,7 +850,8 @@ def contenu(lignes, lang):
                 "Les chiffres et le nuage de points ne comptent que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
                 "%d essais sur %d. Quand le guide propose plusieurs versions, on a pris la plus petite jante ou la version de base. "
                 "La Nissan Ariya 2023 est comparée à l'Ariya 2024 du guide, et la Mercedes EQE 500 VUS à la version 2025. "
-                "La Fiat 500e 2025 est hors série : sa consommation est approximative, et elle n'a pas d'écart.") % (n, len(lignes))
+                "La Fiat 500e 2025 est hors série : sa consommation est approximative, et elle n'a ni écart ni autonomie. "
+                "Autonomie validée PDM = capacité de batterie utilisable ÷ consommation mesurée × 100, moins 2 %% de marge.") % (n, len(lignes))
         source = ('Cotes : <a href="%s">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) », '
                   "reprises sous la Licence du gouvernement ouvert. "
                   "Les cotes 2027 (BMW iX3, Kia EV5, Chevrolet Bolt) viennent de l'<a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/fr/Search\">outil de recherche des cotes de consommation</a> de RNCan, consulté le 9 décembre 2026. "
@@ -867,7 +877,8 @@ def contenu(lignes, lang):
                 "The figures and the dot chart only count runs whose model, year and trim match a row of the NRCan guide: "
                 "%d of %d runs. When the guide lists several versions, we took the smallest wheels or the base version. "
                 "The 2023 Nissan Ariya is compared with the guide's 2024 Ariya, and the Mercedes EQE 500 SUV with the 2025 version. "
-                "The 2025 Fiat 500e is outside the series: its consumption is approximate, and it has no gap.") % (n, len(lignes))
+                "The 2025 Fiat 500e is outside the series: its consumption is approximate, and it has no gap or range. "
+                "PDM validated range = usable battery capacity ÷ measured consumption × 100, minus a 2%% margin.") % (n, len(lignes))
         source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
                   "reused under the Open Government Licence. "
                   "The 2027 ratings (BMW iX3, Kia EV5, Chevrolet Bolt) come from NRCan's <a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/en/Search\">fuel consumption ratings search tool</a>, consulted on December 9, 2026. "
@@ -939,7 +950,7 @@ def noeud_dataset(lang, url, csv_url, id_org):
             ("Écart avec la consommation affichée", "%", "Non calculé : la consommation affichée n'est pas au fichier."),
             ("Température", "°C", "Température inscrite pour l'essai."),
             ("Temps normalisé", "h", "Conduite et recharges, pauses retranchées."),
-            ("Autonomie PdM", "km", "Capacité utile divisée par la consommation mesurée, fois 100."),
+            ("Autonomie validée PDM", "km", "Capacité de batterie utilisable divisée par la consommation mesurée, fois 100, moins 2 % de marge."),
             ("Autonomie RNCan", "km", "Distance estimée du guide sur une charge complète."),
             ("Puissance maximale de recharge", "kW", "Puissance maximale inscrite, si la cellule est remplie."),
             ("Trajet", "libellé", "Libellé de trajet inscrit au fichier."),
@@ -956,7 +967,7 @@ def noeud_dataset(lang, url, csv_url, id_org):
             ("Gap versus displayed consumption", "%", "Not calculated: displayed consumption is not in the file."),
             ("Temperature", "°C", "Temperature recorded for the run."),
             ("Normalized time", "h", "Driving and charging, with breaks subtracted."),
-            ("PdM range", "km", "Usable capacity divided by measured consumption, times 100."),
+            ("PDM validated range", "km", "Usable battery capacity divided by measured consumption, times 100, minus a 2% margin."),
             ("NRCan range", "km", "The guide's estimated distance on a full charge."),
             ("Peak charging power", "kW", "Peak power recorded, when the cell is filled in."),
             ("Route", "", "Route label recorded in the file."),
