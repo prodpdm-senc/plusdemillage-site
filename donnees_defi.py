@@ -35,6 +35,7 @@ DATE_PAGE = "2026-12-10"
 XLSX_URL = "https://docs.google.com/spreadsheets/d/%s/export?format=xlsx" % resultats.SHEET_ID
 COPIE = ROOT / "data" / "defi-500-complet.json"
 NRCAN_CSV = ROOT / "data" / "nrcan-vehicules-electriques-a-batterie-2012-2026.csv"
+NRCAN_2027_CSV = ROOT / "data" / "nrcan-2027-extrait.csv"
 NRCAN_URL = "https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64"
 NRCAN_TITRE = "Véhicules électriques à batterie 2012-2026 (2026-09-29)"
 NRCAN_DATE = "2026-09-29"
@@ -109,6 +110,72 @@ APPARIEMENTS = {
     ],
     ("Tesla", "Model Y LR 2020"): [
         ("2020", "Tesla", "Model Y Long Range AWD"),
+    ],
+    ("Kia", "EV6 Land AWD 2025"): [
+        ("2025", "Kia", 'EV6 Land AWD (19" Wheels)'),
+    ],
+    ("BMW", "i4 eDrive40 2025"): [
+        ("2025", "BMW", 'i4 eDrive40 Gran Coupe (18" Wheels)'),
+    ],
+    ("BMW", "iX3 50 Drive 21po 2027"): [
+        ("2027", "BMW", 'iX3 50 xDrive (21" Summer Tires)'),
+    ],
+    ("Kia", "EV5 GT-Line 2RM 2027"): [
+        ("2027", "Kia", "EV5 GT-Line"),
+    ],
+    ("Chevrolet", "Bolt RS 2027"): [
+        ("2027", "Chevrolet", "Bolt"),
+    ],
+    ("Tesla", "Model 3 LR 2023"): [
+        ("2023", "Tesla", "Model 3 Long Range AWD"),
+    ],
+    ("Chevrolet", "Equinox EV 2RS FWD"): [
+        ("2025", "Chevrolet", "Equinox EV"),
+    ],
+    ("Tesla", "Model 3 RWD 2024"): [
+        ("2024", "Tesla", "Model 3 RWD"),
+    ],
+    ("VW", "ID4 Pro S AWD 2023"): [
+        ("2023", "Volkswagen", "ID.4 AWD Pro"),
+    ],
+    ("Mercedes-Benz", "EQE500 SUV"): [
+        ("2025", "Mercedes-Benz", "EQE 500 4MATIC SUV"),
+    ],
+    ("Nissan", "Ariya P+ e-4force 2023"): [
+        ("2024", "Nissan", "ARIYA Evolve+ e-4ORCE"),
+    ],
+    ("Rivian", "R1T Dual Max Pack 2025"): [
+        ("2025", "Rivian", 'R1T Dual Max (20" Wheels)'),
+    ],
+    ("Hyundai", "IONIQ5 AWD 2025"): [
+        ("2025", "Hyundai", 'IONIQ 5 Long Range AWD (19" Wheels)'),
+    ],
+    ("Porsche", "Macan Électrique RWD 2025"): [
+        ("2025", "Porsche", "Macan Electric"),
+    ],
+    ("Polestar", "3 Dual Motor 2025"): [
+        ("2025", "Polestar", '3 Long Range Dual Motor (20" Wheels)'),
+    ],
+    ("Hyundai", "IONIQ9 AWD 21po 2026"): [
+        ("2026", "Hyundai", "IONIQ 9 AWD"),
+    ],
+    ("Cadillac", "Lyriq AWD 2025"): [
+        ("2025", "Cadillac", "LYRIQ AWD (11.5 kW Charger)"),
+    ],
+    ("Mini", "Countryman SE 2025"): [
+        ("2025", "MINI", 'Countryman SE ALL4 (18" Wheels)'),
+    ],
+    ("Volvo", "EX30 RWD 2025"): [
+        ("2025", "Volvo", 'EX30 Single Motor Extended Range (18" Wheels)'),
+    ],
+    ("Chevrolet", "Blazer EV RS 2024"): [
+        ("2024", "Chevrolet", "Blazer EV RS"),
+    ],
+    ("Toyota", "bZ XLE AWD 2026"): [
+        ("2026", "Toyota", "bZ AWD"),
+    ],
+    ("Hyundai", "Kona EV 2025"): [
+        ("2025", "Hyundai", 'Kona Electric (17" Wheels)'),
     ],
     ("Fiat", "500e 2025"): [
         ("2025", "FIAT", "500e"),
@@ -345,15 +412,16 @@ def charger_brut():
 def charger_nrcan():
     if not NRCAN_CSV.exists():
         raise FileNotFoundError(NRCAN_CSV)
-    texte = NRCAN_CSV.read_text(encoding="utf-8-sig")
     index = {}
-    for row in csv.DictReader(io.StringIO(texte)):
-        cle = (row["Année modèle"].strip(), row["Marque"].strip(), row["Modèle"].strip())
-        index[cle] = {
-            "route": _num(row["Route (kWh/100 km)"]),
-            "autonomie": _num(row["Autonomie (km)"]),
-            "nom": row["Modèle"].strip(),
-        }
+    for chemin in (NRCAN_CSV, NRCAN_2027_CSV):
+        texte = chemin.read_text(encoding="utf-8-sig")
+        for row in csv.DictReader(io.StringIO(texte)):
+            cle = (row["Année modèle"].strip(), row["Marque"].strip(), row["Modèle"].strip())
+            index[cle] = {
+                "route": _num(row["Route (kWh/100 km)"]),
+                "autonomie": _num(row["Autonomie (km)"]),
+                "nom": row["Modèle"].strip(),
+            }
     return index
 
 
@@ -542,11 +610,14 @@ def verifier(lignes):
         ("Polestar", "4 Dual Motor LR 2026"): ("-4.6", "", "451", "3", "24.9"),
         ("Ford", "Mach-e LR AWD 2024"): ("7.6", "", "483", "9", "24"),
         ("Hyundai", "Ioniq5 RWD 2024"): ("19.8", "", "488", "3", "26"),
-        ("Kia", "EV5 GT-Line 2RM 2027"): ("", "", "", "15", "20.8"),
-        ("BMW", "iX3 50 Drive 21po 2027"): ("", "", "", "-6", "21.4"),
-        ("Porsche", "Macan Électrique RWD 2025"): ("", "", "", "22", "18.5"),
-        ("Toyota", "bZ XLE AWD 2026"): ("", "", "", "-12", "26.3"),
-        ("Chevrolet", "Equinox EV 2RS FWD"): ("", "", "", "24", "23.3"),
+        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "", "15", "20.8"),
+        ("Kia", "EV6 Land AWD 2025"): ("-8.2", "", "475", "15", "20.2"),
+        ("BMW", "i4 eDrive40 2025"): ("32.3", "", "512", "-20", "25"),
+        ("Chevrolet", "Bolt RS 2027"): ("3.0", "", "422", "6", "20.4"),
+        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "", "-6", "21.4"),
+        ("Porsche", "Macan Électrique RWD 2025"): ("-20.3", "", "507", "22", "18.5"),
+        ("Toyota", "bZ XLE AWD 2026"): ("37.7", "", "468", "-12", "26.3"),
+        ("Chevrolet", "Equinox EV 2RS FWD"): ("9.9", "", "513", "24", "23.3"),
     }
     for cle, (ecart, pdm, auton, temp, conso) in attendus.items():
         r = par[cle]
@@ -570,11 +641,11 @@ def verifier(lignes):
         raise SystemExit("Fiat temps ou astérisque inattendu")
     a20 = stats_trajet([r for r in lignes if r["bloc"] == "A20 MTL-QC"])
     if (a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]) != (
-            25, Decimal("24.5"), 8, Decimal("27.4"), 8, Decimal("20.9"), 9, Decimal("5.2")):
+            25, Decimal("24.5"), 8, Decimal("27.4"), 8, Decimal("20.9"), 25, Decimal("2.1")):
         raise SystemExit("Moyennes A20 inattendues : %s" % (
-            a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]))
+            (a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]),))
     tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
-    if len(tous) != 20 or _moyenne(tous) != Decimal("9.7"):
+    if len(tous) != 42 or _moyenne(tous) != Decimal("6.7"):
         raise SystemExit("Écart global inattendu : %s %s" % (len(tous), _moyenne(tous)))
 
 
@@ -642,7 +713,7 @@ def graphique(lignes, lang):
     W, H = 760, 380
     gauche, droite, haut, bas = 64, 20, 18, 56
     x0, x1 = -20, 25
-    y0, y1 = -20, 50
+    y0, y1 = -30, 50
     def X(t):
         return gauche + (float(t) - x0) / (x1 - x0) * (W - gauche - droite)
     def Y(e):
@@ -650,7 +721,7 @@ def graphique(lignes, lang):
     out = ['<svg class="nuage" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (
         W, H, esc("Écart avec la cote Route de RNCan selon la température" if lang == "fr"
                   else "Gap versus the NRCan highway rating by temperature"))]
-    for e in range(-20, 51, 10):
+    for e in range(-30, 51, 10):
         classe = "zero" if e == 0 else "grille"
         out.append('<line class="%s" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>' % (classe, gauche, W - droite, Y(e), Y(e)))
         etiq = _moins("%+d" % e if e else "0")
@@ -673,22 +744,28 @@ def graphique(lignes, lang):
 def tableau(lignes, lang):
     if lang == "fr":
         titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart"]
-        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km."
+        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
     else:
         titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap"]
-        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km."
+        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km. A dash means no matching highway rating in the NRCan guide."
     entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
-    for r in comparables(lignes):
+    tous = sorted(lignes, key=lambda r: (r["temp_d"] is None, r["temp_d"] if r["temp_d"] is not None else 0, r["conso_d"] or 0))
+    for r in tous:
         nom = _veh(r)
         if r["lien_fiche"]:
             href = "/en/results/%s/" % r["slug"] if lang == "en" else r["lien_fiche"]
             nom = '<a href="%s">%s</a>' % (esc(href), nom)
-        ecart = _moins(_signe(r["ecart_route_d"], lang)) + (" %" if lang == "fr" else "%")
-        classe = "plus" if r["ecart_route_d"] > 0 else "moins"
-        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td></tr>' % (
-            nom, esc(_moins(_fmt_lang(r["temp_d"], lang))), esc(_fmt_lang(r["conso_d"], lang)),
-            esc(_fmt_lang(r["cote_route_d"], lang)), classe, esc(ecart)))
+        if r["ecart_route_d"] is not None:
+            ecart = _moins(_signe(r["ecart_route_d"], lang)) + ("\u00a0%" if lang == "fr" else "%")
+            classe = "plus" if r["ecart_route_d"] > 0 else "moins"
+            cote = _fmt_lang(r["cote_route_d"], lang)
+        else:
+            ecart, classe, cote = "\u2014", "vide", "\u2014"
+        conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
+        temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
+        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num %s">%s</td></tr>' % (
+            nom, esc(temp), esc(conso), classe, esc(cote), classe, esc(ecart)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -730,6 +807,7 @@ CSS = """
 .article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
 .article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais td.vide{color:var(--muted)}
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
@@ -757,13 +835,16 @@ def contenu(lignes, lang):
         h_nuage = "Un essai, un point"
         intro_nuage = ("Plus il fait froid, plus on s'éloigne de la cote. La ligne pointillée, c'est la cote RNCan : "
                        "au-dessus, on a consommé plus qu'elle ; en dessous, moins.")
-        h_tab = "Les %d essais" % n
+        h_tab = "Les %d essais" % len(lignes)
         lire = ("Écart = (consommation mesurée − cote Route) ÷ cote Route. Un écart positif veut dire qu'on a consommé plus que la cote. "
                 "Chaque essai est un seul trajet, dans les conditions du jour. "
-                "On ne garde ici que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
-                "%d essais sur %d. La Fiat 500e 2025, hors série, n'en fait pas partie.") % (n, len(lignes))
+                "Les chiffres et le nuage de points ne comptent que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
+                "%d essais sur %d. Quand le guide propose plusieurs versions, on a pris la plus petite jante ou la version de base. "
+                "La Nissan Ariya 2023 est comparée à l'Ariya 2024 du guide, et la Mercedes EQE 500 VUS à la version 2025. "
+                "La Fiat 500e 2025 est hors série : sa consommation est approximative, et elle n'a pas d'écart.") % (n, len(lignes))
         source = ('Cotes : <a href="%s">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) », '
                   "reprises sous la Licence du gouvernement ouvert. "
+                  "Les cotes 2027 (BMW iX3, Kia EV5, Chevrolet Bolt) viennent de l'<a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/fr/Search\">outil de recherche des cotes de consommation</a> de RNCan, consulté le 9 décembre 2026. "
                   "La cote Route de RNCan mélange l'autoroute et la route rurale.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
         b_res, href_res = "Tous les résultats", "/resultats/"
         b_meth, href_meth = "Notre méthode", "/methodologie/"
@@ -780,13 +861,16 @@ def contenu(lignes, lang):
         h_nuage = "One run, one dot"
         intro_nuage = ("The colder it gets, the further we drift from the rating. The dashed line is the NRCan rating: "
                        "above it, we used more than the rating; below it, less.")
-        h_tab = "The %d runs" % n
+        h_tab = "All %d runs" % len(lignes)
         lire = ("Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. "
                 "Each run is a single trip, in the conditions of the day. "
-                "Only runs whose model, year and trim match a row of the NRCan guide are kept here: "
-                "%d of %d runs. The 2025 Fiat 500e, outside the series, is not part of it.") % (n, len(lignes))
+                "The figures and the dot chart only count runs whose model, year and trim match a row of the NRCan guide: "
+                "%d of %d runs. When the guide lists several versions, we took the smallest wheels or the base version. "
+                "The 2023 Nissan Ariya is compared with the guide's 2024 Ariya, and the Mercedes EQE 500 SUV with the 2025 version. "
+                "The 2025 Fiat 500e is outside the series: its consumption is approximate, and it has no gap.") % (n, len(lignes))
         source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
                   "reused under the Open Government Licence. "
+                  "The 2027 ratings (BMW iX3, Kia EV5, Chevrolet Bolt) come from NRCan's <a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/en/Search\">fuel consumption ratings search tool</a>, consulted on December 9, 2026. "
                   "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
         b_res, href_res = "All results", "/en/results/"
         b_meth, href_meth = "Our method", "/en/methodology/"

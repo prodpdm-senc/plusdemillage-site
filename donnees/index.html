@@ -86,6 +86,7 @@
 .article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
 .article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais td.vide{color:var(--muted)}
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
@@ -96,25 +97,27 @@
     <p><a href="/">Accueil</a></p>
     <span class="eyebrow">Défi 500 km</span>
     <h1>Nos mesures face à la cote de RNCan</h1>
-    <p class="lede">On a comparé ce qu'on a mesuré sur la route à la cote Route de Ressources naturelles Canada. En moyenne, nos essais consomment <b>10 % de plus</b> que la cote. Mais l'écart dépend surtout de la température.</p>
-    <div class="trio"><div class="stat froid"><span class="t">0 °C ou moins</span><span class="n">+24 %</span><span class="s">écart moyen · 6 essais</span></div><div class="stat frais"><span class="t">1 à 10 °C</span><span class="n">+6 %</span><span class="s">écart moyen · 11 essais</span></div><div class="stat doux"><span class="t">Plus de 10 °C</span><span class="n">−3 %</span><span class="s">écart moyen · 3 essais</span></div></div>
+    <p class="lede">On a comparé ce qu'on a mesuré sur la route à la cote Route de Ressources naturelles Canada. En moyenne, nos essais consomment <b>7 % de plus</b> que la cote. Mais l'écart dépend surtout de la température.</p>
+    <div class="trio"><div class="stat froid"><span class="t">0 °C ou moins</span><span class="n">+21 %</span><span class="s">écart moyen · 14 essais</span></div><div class="stat frais"><span class="t">1 à 10 °C</span><span class="n">+5 %</span><span class="s">écart moyen · 15 essais</span></div><div class="stat doux"><span class="t">Plus de 10 °C</span><span class="n">−7 %</span><span class="s">écart moyen · 13 essais</span></div></div>
     <h2>Un essai, un point</h2>
     <p class="petit">Plus il fait froid, plus on s&#x27;éloigne de la cote. La ligne pointillée, c&#x27;est la cote RNCan : au-dessus, on a consommé plus qu&#x27;elle ; en dessous, moins.</p>
     <svg class="nuage" viewBox="0 0 760 380" role="img" aria-label="Écart avec la cote Route de RNCan selon la température">
 <line class="grille" x1="64" x2="740" y1="324.0" y2="324.0"/>
-<text class="ax" x="54" y="328.0" text-anchor="end">−20</text>
-<line class="grille" x1="64" x2="740" y1="280.3" y2="280.3"/>
-<text class="ax" x="54" y="284.3" text-anchor="end">−10</text>
-<line class="zero" x1="64" x2="740" y1="236.6" y2="236.6"/>
-<text class="ax" x="54" y="240.6" text-anchor="end">0</text>
-<line class="grille" x1="64" x2="740" y1="192.9" y2="192.9"/>
-<text class="ax" x="54" y="196.9" text-anchor="end">+10</text>
-<line class="grille" x1="64" x2="740" y1="149.1" y2="149.1"/>
-<text class="ax" x="54" y="153.1" text-anchor="end">+20</text>
-<line class="grille" x1="64" x2="740" y1="105.4" y2="105.4"/>
-<text class="ax" x="54" y="109.4" text-anchor="end">+30</text>
-<line class="grille" x1="64" x2="740" y1="61.7" y2="61.7"/>
-<text class="ax" x="54" y="65.7" text-anchor="end">+40</text>
+<text class="ax" x="54" y="328.0" text-anchor="end">−30</text>
+<line class="grille" x1="64" x2="740" y1="285.8" y2="285.8"/>
+<text class="ax" x="54" y="289.8" text-anchor="end">−20</text>
+<line class="grille" x1="64" x2="740" y1="247.5" y2="247.5"/>
+<text class="ax" x="54" y="251.5" text-anchor="end">−10</text>
+<line class="zero" x1="64" x2="740" y1="209.2" y2="209.2"/>
+<text class="ax" x="54" y="213.2" text-anchor="end">0</text>
+<line class="grille" x1="64" x2="740" y1="171.0" y2="171.0"/>
+<text class="ax" x="54" y="175.0" text-anchor="end">+10</text>
+<line class="grille" x1="64" x2="740" y1="132.8" y2="132.8"/>
+<text class="ax" x="54" y="136.8" text-anchor="end">+20</text>
+<line class="grille" x1="64" x2="740" y1="94.5" y2="94.5"/>
+<text class="ax" x="54" y="98.5" text-anchor="end">+30</text>
+<line class="grille" x1="64" x2="740" y1="56.2" y2="56.2"/>
+<text class="ax" x="54" y="60.2" text-anchor="end">+40</text>
 <line class="grille" x1="64" x2="740" y1="18.0" y2="18.0"/>
 <text class="ax" x="54" y="22.0" text-anchor="end">+50</text>
 <text class="ax" x="64.0" y="346" text-anchor="middle">−20</text>
@@ -128,60 +131,105 @@
 <text class="ax" x="664.9" y="346" text-anchor="middle">20</text>
 <text class="ax" x="740.0" y="346" text-anchor="middle">25</text>
 <line class="grille" x1="364.4" x2="364.4" y1="18" y2="324"/>
-<text class="ax zl" x="740" y="228.6" text-anchor="end">= cote RNCan</text>
+<text class="ax zl" x="740" y="201.2" text-anchor="end">= cote RNCan</text>
 <text class="ax" x="402.0" y="372" text-anchor="middle">Température (°C)</text>
-<circle class="pt froid" cx="109.1" cy="147.4" r="7"><title>Kia EV9 Land AWD 2025, −17 °C : +20,4 %</title></circle>
-<circle class="pt froid" cx="109.1" cy="107.6" r="7"><title>Tesla Model Y LR 2020, −17 °C : +29,5 %</title></circle>
-<circle class="pt froid" cx="139.1" cy="188.0" r="7"><title>Nissan LEAF SV+ 2026, −15 °C : +11,1 %</title></circle>
-<circle class="pt froid" cx="214.2" cy="25.9" r="7"><title>Toyota bZ4X LE 2RM 2023, −10 °C : +48,2 %</title></circle>
-<circle class="pt froid" cx="334.4" cy="161.4" r="7"><title>Polestar 2 Single Motor 2022, −2 °C : +17,2 %</title></circle>
-<circle class="pt froid" cx="364.4" cy="159.2" r="7"><title>Ford F150 Lightning Plat. 2024, 0 °C : +17,7 %</title></circle>
-<circle class="pt frais" cx="394.5" cy="195.9" r="7"><title>Cadillac Vistiq Sport 2026, 2 °C : +9,3 %</title></circle>
-<circle class="pt frais" cx="394.5" cy="136.5" r="7"><title>Volvo C40 RWD 2024, 2 °C : +22,9 %</title></circle>
-<circle class="pt frais" cx="409.5" cy="256.7" r="7"><title>Polestar 4 Dual Motor LR 2026, 3 °C : −4,6 %</title></circle>
-<circle class="pt frais" cx="409.5" cy="226.1" r="7"><title>Honda Prologue Touring 2024, 3 °C : +2,4 %</title></circle>
-<circle class="pt frais" cx="409.5" cy="150.0" r="7"><title>Hyundai Ioniq5 RWD 2024, 3 °C : +19,8 %</title></circle>
-<circle class="pt frais" cx="409.5" cy="128.6" r="7"><title>Hyundai Ioniq6 RWD 2024 (18&quot;), 3 °C : +24,7 %</title></circle>
-<circle class="pt frais" cx="469.6" cy="290.3" r="7"><title>Kia EV9 GT−Line 2024, 7 °C : −12,3 %</title></circle>
-<circle class="pt frais" cx="484.6" cy="251.4" r="7"><title>Chevrolet Silverado EV 4WT 2024, 8 °C : −3,4 %</title></circle>
-<circle class="pt frais" cx="484.6" cy="195.5" r="7"><title>Cadillac Optiq Sport 2025, 8 °C : +9,4 %</title></circle>
-<circle class="pt frais" cx="499.6" cy="203.3" r="7"><title>Ford Mach−e LR AWD 2024, 9 °C : +7,6 %</title></circle>
-<circle class="pt frais" cx="514.7" cy="302.6" r="7"><title>Kia EV4 GT−Line 2026, 10 °C : −15,1 %</title></circle>
-<circle class="pt doux" cx="559.7" cy="252.3" r="7"><title>Tesla Model 3 RWD 2023, 13 °C : −3,6 %</title></circle>
-<circle class="pt doux" cx="589.8" cy="247.5" r="7"><title>Chevrolet Bolt EUV 2023, 15 °C : −2,5 %</title></circle>
-<circle class="pt doux" cx="664.9" cy="254.5" r="7"><title>VW ID4 Pro S AWD 2024, 20 °C : −4,1 %</title></circle>
+<circle class="pt froid" cx="64.0" cy="85.7" r="7"><title>BMW i4 eDrive40 2025, −20 °C : +32,3 %</title></circle>
+<circle class="pt froid" cx="109.1" cy="131.2" r="7"><title>Kia EV9 Land AWD 2025, −17 °C : +20,4 %</title></circle>
+<circle class="pt froid" cx="109.1" cy="96.4" r="7"><title>Tesla Model Y LR 2020, −17 °C : +29,5 %</title></circle>
+<circle class="pt froid" cx="139.1" cy="166.8" r="7"><title>Nissan LEAF SV+ 2026, −15 °C : +11,1 %</title></circle>
+<circle class="pt froid" cx="169.2" cy="138.9" r="7"><title>Mercedes−Benz EQE500 SUV, −13 °C : +18,4 %</title></circle>
+<circle class="pt froid" cx="184.2" cy="65.0" r="7"><title>Toyota bZ XLE AWD 2026, −12 °C : +37,7 %</title></circle>
+<circle class="pt froid" cx="199.2" cy="109.4" r="7"><title>VW ID4 Pro S AWD 2023, −11 °C : +26,1 %</title></circle>
+<circle class="pt froid" cx="214.2" cy="146.1" r="7"><title>Nissan Ariya P+ e−4force 2023, −10 °C : +16,5 %</title></circle>
+<circle class="pt froid" cx="214.2" cy="24.9" r="7"><title>Toyota bZ4X LE 2RM 2023, −10 °C : +48,2 %</title></circle>
+<circle class="pt froid" cx="274.3" cy="207.3" r="7"><title>BMW iX3 50 Drive 21po 2027, −6 °C : +0,5 %</title></circle>
+<circle class="pt froid" cx="289.3" cy="184.8" r="7"><title>Hyundai Kona EV 2025, −5 °C : +6,4 %</title></circle>
+<circle class="pt froid" cx="334.4" cy="143.5" r="7"><title>Polestar 2 Single Motor 2022, −2 °C : +17,2 %</title></circle>
+<circle class="pt froid" cx="364.4" cy="164.5" r="7"><title>Chevrolet Blazer EV RS 2024, 0 °C : +11,7 %</title></circle>
+<circle class="pt froid" cx="364.4" cy="141.5" r="7"><title>Ford F150 Lightning Plat. 2024, 0 °C : +17,7 %</title></circle>
+<circle class="pt frais" cx="394.5" cy="173.7" r="7"><title>Cadillac Vistiq Sport 2026, 2 °C : +9,3 %</title></circle>
+<circle class="pt frais" cx="394.5" cy="147.3" r="7"><title>Volvo EX30 RWD 2025, 2 °C : +16,2 %</title></circle>
+<circle class="pt frais" cx="394.5" cy="121.7" r="7"><title>Volvo C40 RWD 2024, 2 °C : +22,9 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="226.8" r="7"><title>Polestar 4 Dual Motor LR 2026, 3 °C : −4,6 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="200.1" r="7"><title>Honda Prologue Touring 2024, 3 °C : +2,4 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="133.5" r="7"><title>Hyundai Ioniq5 RWD 2024, 3 °C : +19,8 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="114.8" r="7"><title>Hyundai Ioniq6 RWD 2024 (18&quot;), 3 °C : +24,7 %</title></circle>
+<circle class="pt frais" cx="439.6" cy="245.6" r="7"><title>Rivian R1T Dual Max Pack 2025, 5 °C : −9,5 %</title></circle>
+<circle class="pt frais" cx="454.6" cy="197.8" r="7"><title>Chevrolet Bolt RS 2027, 6 °C : +3,0 %</title></circle>
+<circle class="pt frais" cx="454.6" cy="177.5" r="7"><title>Tesla Model 3 RWD 2024, 6 °C : +8,3 %</title></circle>
+<circle class="pt frais" cx="469.6" cy="256.3" r="7"><title>Kia EV9 GT−Line 2024, 7 °C : −12,3 %</title></circle>
+<circle class="pt frais" cx="484.6" cy="222.3" r="7"><title>Chevrolet Silverado EV 4WT 2024, 8 °C : −3,4 %</title></circle>
+<circle class="pt frais" cx="484.6" cy="173.3" r="7"><title>Cadillac Optiq Sport 2025, 8 °C : +9,4 %</title></circle>
+<circle class="pt frais" cx="499.6" cy="180.2" r="7"><title>Ford Mach−e LR AWD 2024, 9 °C : +7,6 %</title></circle>
+<circle class="pt frais" cx="514.7" cy="267.0" r="7"><title>Kia EV4 GT−Line 2026, 10 °C : −15,1 %</title></circle>
+<circle class="pt doux" cx="559.7" cy="223.0" r="7"><title>Tesla Model 3 RWD 2023, 13 °C : −3,6 %</title></circle>
+<circle class="pt doux" cx="589.8" cy="240.6" r="7"><title>Kia EV6 Land AWD 2025, 15 °C : −8,2 %</title></circle>
+<circle class="pt doux" cx="589.8" cy="230.3" r="7"><title>Kia EV5 GT−Line 2RM 2027, 15 °C : −5,5 %</title></circle>
+<circle class="pt doux" cx="589.8" cy="218.8" r="7"><title>Chevrolet Bolt EUV 2023, 15 °C : −2,5 %</title></circle>
+<circle class="pt doux" cx="634.8" cy="274.3" r="7"><title>Mini Countryman SE 2025, 18 °C : −17,0 %</title></circle>
+<circle class="pt doux" cx="664.9" cy="224.9" r="7"><title>VW ID4 Pro S AWD 2024, 20 °C : −4,1 %</title></circle>
+<circle class="pt doux" cx="694.9" cy="286.9" r="7"><title>Porsche Macan Électrique RWD 2025, 22 °C : −20,3 %</title></circle>
+<circle class="pt doux" cx="694.9" cy="257.4" r="7"><title>Hyundai IONIQ5 AWD 2025, 22 °C : −12,6 %</title></circle>
+<circle class="pt doux" cx="725.0" cy="260.1" r="7"><title>Polestar 3 Dual Motor 2025, 24 °C : −13,3 %</title></circle>
+<circle class="pt doux" cx="725.0" cy="202.7" r="7"><title>Tesla Model 3 LR 2023, 24 °C : +1,7 %</title></circle>
+<circle class="pt doux" cx="725.0" cy="171.4" r="7"><title>Chevrolet Equinox EV 2RS FWD, 24 °C : +9,9 %</title></circle>
+<circle class="pt doux" cx="740.0" cy="247.5" r="7"><title>Hyundai IONIQ9 AWD 21po 2026, 25 °C : −10,0 %</title></circle>
+<circle class="pt doux" cx="740.0" cy="233.0" r="7"><title>Cadillac Lyriq AWD 2025, 25 °C : −6,2 %</title></circle>
 </svg>
-    <h2>Les 20 essais</h2>
+    <h2>Les 43 essais</h2>
     <div class="scroll" tabindex="0">
 <table class="essais">
-<caption>Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km.</caption>
+<caption>Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan.</caption>
 <thead><tr><th scope="col">Véhicule</th><th scope="col" class="num">Temp.</th><th scope="col" class="num">Mesuré</th><th scope="col" class="num">Cote RNCan</th><th scope="col" class="num">Écart</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="/resultats/kia-ev9-land-awd-2025-hiver/">Kia EV9 Land AWD 2025</a></th><td class="num">−17</td><td class="num">33,7</td><td class="num">28</td><td class="num plus">+20,4 %</td></tr>
-<tr><th scope="row"><a href="/resultats/tesla-model-y-lr-2020-hiver/">Tesla Model Y LR 2020</a></th><td class="num">−17</td><td class="num">23,7</td><td class="num">18,3</td><td class="num plus">+29,5 %</td></tr>
-<tr><th scope="row"><a href="/resultats/nissan-leaf-sv-2026-hiver/">Nissan LEAF SV+ 2026</a></th><td class="num">−15</td><td class="num">22,1</td><td class="num">19,9</td><td class="num plus">+11,1 %</td></tr>
-<tr><th scope="row"><a href="/resultats/toyota-bz4x-le-2rm-2023-hiver/">Toyota bZ4X LE 2RM 2023</a></th><td class="num">−10</td><td class="num">28,9</td><td class="num">19,5</td><td class="num plus">+48,2 %</td></tr>
-<tr><th scope="row"><a href="/resultats/polestar-2-single-motor-2022-hiver/">Polestar 2 Single Motor 2022</a></th><td class="num">−2</td><td class="num">24,5</td><td class="num">20,9</td><td class="num plus">+17,2 %</td></tr>
-<tr><th scope="row"><a href="/resultats/ford-f150-lightning-plat-2024-hiver/">Ford F150 Lightning Plat. 2024</a></th><td class="num">0</td><td class="num">41,2</td><td class="num">35</td><td class="num plus">+17,7 %</td></tr>
-<tr><th scope="row"><a href="/resultats/cadillac-vistiq-sport-2026-hiver/">Cadillac Vistiq Sport 2026</a></th><td class="num">2</td><td class="num">29,4</td><td class="num">26,9</td><td class="num plus">+9,3 %</td></tr>
-<tr><th scope="row"><a href="/resultats/volvo-c40-rwd-2024-hiver/">Volvo C40 RWD 2024</a></th><td class="num">2</td><td class="num">26,8</td><td class="num">21,8</td><td class="num plus">+22,9 %</td></tr>
-<tr><th scope="row"><a href="/resultats/polestar-4-dual-motor-lr-2026-hiver/">Polestar 4 Dual Motor LR 2026</a></th><td class="num">3</td><td class="num">24,9</td><td class="num">26,1</td><td class="num moins">−4,6 %</td></tr>
-<tr><th scope="row"><a href="/resultats/honda-prologue-touring-2024-hiver/">Honda Prologue Touring 2024</a></th><td class="num">3</td><td class="num">25,6</td><td class="num">25</td><td class="num plus">+2,4 %</td></tr>
-<tr><th scope="row"><a href="/resultats/hyundai-ioniq5-rwd-2024-ete/">Hyundai Ioniq5 RWD 2024</a></th><td class="num">3</td><td class="num">26</td><td class="num">21,7</td><td class="num plus">+19,8 %</td></tr>
-<tr><th scope="row"><a href="/resultats/hyundai-ioniq6-rwd-2024-18-ete/">Hyundai Ioniq6 RWD 2024 (18&quot;)</a></th><td class="num">3</td><td class="num">20,2</td><td class="num">16,2</td><td class="num plus">+24,7 %</td></tr>
-<tr><th scope="row"><a href="/resultats/kia-ev9-gt-line-2024-ete/">Kia EV9 GT-Line 2024</a></th><td class="num">7</td><td class="num">25,6</td><td class="num">29,2</td><td class="num moins">−12,3 %</td></tr>
-<tr><th scope="row"><a href="/resultats/chevrolet-silverado-ev-4wt-2024-ete/">Chevrolet Silverado EV 4WT 2024</a></th><td class="num">8</td><td class="num">34,5</td><td class="num">35,7</td><td class="num moins">−3,4 %</td></tr>
-<tr><th scope="row"><a href="/resultats/cadillac-optiq-sport-2025-ete/">Cadillac Optiq Sport 2025</a></th><td class="num">8</td><td class="num">24,4</td><td class="num">22,3</td><td class="num plus">+9,4 %</td></tr>
-<tr><th scope="row"><a href="/resultats/ford-mach-e-lr-awd-2024-ete/">Ford Mach-e LR AWD 2024</a></th><td class="num">9</td><td class="num">24</td><td class="num">22,3</td><td class="num plus">+7,6 %</td></tr>
-<tr><th scope="row"><a href="/resultats/kia-ev4-gt-line-2026-ete/">Kia EV4 GT-Line 2026</a></th><td class="num">10</td><td class="num">17,4</td><td class="num">20,5</td><td class="num moins">−15,1 %</td></tr>
-<tr><th scope="row"><a href="/resultats/tesla-model-3-rwd-2023-ete/">Tesla Model 3 RWD 2023</a></th><td class="num">13</td><td class="num">16</td><td class="num">16,6</td><td class="num moins">−3,6 %</td></tr>
-<tr><th scope="row"><a href="/resultats/chevrolet-bolt-euv-2023-ete/">Chevrolet Bolt EUV 2023</a></th><td class="num">15</td><td class="num">19,6</td><td class="num">20,1</td><td class="num moins">−2,5 %</td></tr>
-<tr><th scope="row"><a href="/resultats/vw-id4-pro-s-awd-2024-ete/">VW ID4 Pro S AWD 2024</a></th><td class="num">20</td><td class="num">21</td><td class="num">21,9</td><td class="num moins">−4,1 %</td></tr>
+<tr><th scope="row"><a href="/resultats/bmw-i4-edrive40-2025-hiver/">BMW i4 eDrive40 2025</a></th><td class="num">−20</td><td class="num">25</td><td class="num plus">18,9</td><td class="num plus">+32,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/tesla-model-y-lr-2020-hiver/">Tesla Model Y LR 2020</a></th><td class="num">−17</td><td class="num">23,7</td><td class="num plus">18,3</td><td class="num plus">+29,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/kia-ev9-land-awd-2025-hiver/">Kia EV9 Land AWD 2025</a></th><td class="num">−17</td><td class="num">33,7</td><td class="num plus">28</td><td class="num plus">+20,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/nissan-leaf-sv-2026-hiver/">Nissan LEAF SV+ 2026</a></th><td class="num">−15</td><td class="num">22,1</td><td class="num plus">19,9</td><td class="num plus">+11,1 %</td></tr>
+<tr><th scope="row"><a href="/resultats/mercedes-benz-eqe500-suv-hiver/">Mercedes-Benz EQE500 SUV</a></th><td class="num">−13</td><td class="num">31,6</td><td class="num plus">26,7</td><td class="num plus">+18,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/toyota-bz-xle-awd-2026-hiver/">Toyota bZ XLE AWD 2026</a></th><td class="num">−12</td><td class="num">26,3</td><td class="num plus">19,1</td><td class="num plus">+37,7 %</td></tr>
+<tr><th scope="row"><a href="/resultats/vw-id4-pro-s-awd-2023-hiver/">VW ID4 Pro S AWD 2023</a></th><td class="num">−11</td><td class="num">28,5</td><td class="num plus">22,6</td><td class="num plus">+26,1 %</td></tr>
+<tr><th scope="row"><a href="/resultats/fiat-500e-2025-hiver/">Fiat 500e 2025</a></th><td class="num">−10</td><td class="num">≈19</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/resultats/nissan-ariya-p-e-4force-2023-hiver/">Nissan Ariya P+ e-4force 2023</a></th><td class="num">−10</td><td class="num">28,3</td><td class="num plus">24,3</td><td class="num plus">+16,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/toyota-bz4x-le-2rm-2023-hiver/">Toyota bZ4X LE 2RM 2023</a></th><td class="num">−10</td><td class="num">28,9</td><td class="num plus">19,5</td><td class="num plus">+48,2 %</td></tr>
+<tr><th scope="row"><a href="/resultats/bmw-ix3-50-drive-21po-2027-ete/">BMW iX3 50 Drive 21po 2027</a></th><td class="num">−6</td><td class="num">21,4</td><td class="num plus">21,3</td><td class="num plus">+0,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/hyundai-kona-ev-2025-hiver/">Hyundai Kona EV 2025</a></th><td class="num">−5</td><td class="num">21,6</td><td class="num plus">20,3</td><td class="num plus">+6,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/polestar-2-single-motor-2022-hiver/">Polestar 2 Single Motor 2022</a></th><td class="num">−2</td><td class="num">24,5</td><td class="num plus">20,9</td><td class="num plus">+17,2 %</td></tr>
+<tr><th scope="row"><a href="/resultats/chevrolet-blazer-ev-rs-2024-hiver/">Chevrolet Blazer EV RS 2024</a></th><td class="num">0</td><td class="num">27,7</td><td class="num plus">24,8</td><td class="num plus">+11,7 %</td></tr>
+<tr><th scope="row"><a href="/resultats/ford-f150-lightning-plat-2024-hiver/">Ford F150 Lightning Plat. 2024</a></th><td class="num">0</td><td class="num">41,2</td><td class="num plus">35</td><td class="num plus">+17,7 %</td></tr>
+<tr><th scope="row"><a href="/resultats/volvo-ex30-rwd-2025-hiver/">Volvo EX30 RWD 2025</a></th><td class="num">2</td><td class="num">23,7</td><td class="num plus">20,4</td><td class="num plus">+16,2 %</td></tr>
+<tr><th scope="row"><a href="/resultats/volvo-c40-rwd-2024-hiver/">Volvo C40 RWD 2024</a></th><td class="num">2</td><td class="num">26,8</td><td class="num plus">21,8</td><td class="num plus">+22,9 %</td></tr>
+<tr><th scope="row"><a href="/resultats/cadillac-vistiq-sport-2026-hiver/">Cadillac Vistiq Sport 2026</a></th><td class="num">2</td><td class="num">29,4</td><td class="num plus">26,9</td><td class="num plus">+9,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/hyundai-ioniq6-rwd-2024-18-ete/">Hyundai Ioniq6 RWD 2024 (18&quot;)</a></th><td class="num">3</td><td class="num">20,2</td><td class="num plus">16,2</td><td class="num plus">+24,7 %</td></tr>
+<tr><th scope="row"><a href="/resultats/polestar-4-dual-motor-lr-2026-hiver/">Polestar 4 Dual Motor LR 2026</a></th><td class="num">3</td><td class="num">24,9</td><td class="num moins">26,1</td><td class="num moins">−4,6 %</td></tr>
+<tr><th scope="row"><a href="/resultats/honda-prologue-touring-2024-hiver/">Honda Prologue Touring 2024</a></th><td class="num">3</td><td class="num">25,6</td><td class="num plus">25</td><td class="num plus">+2,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/hyundai-ioniq5-rwd-2024-ete/">Hyundai Ioniq5 RWD 2024</a></th><td class="num">3</td><td class="num">26</td><td class="num plus">21,7</td><td class="num plus">+19,8 %</td></tr>
+<tr><th scope="row"><a href="/resultats/rivian-r1t-dual-max-pack-2025-ete/">Rivian R1T Dual Max Pack 2025</a></th><td class="num">5</td><td class="num">25,6</td><td class="num moins">28,3</td><td class="num moins">−9,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/tesla-model-3-rwd-2024-ete/">Tesla Model 3 RWD 2024</a></th><td class="num">6</td><td class="num">18,2</td><td class="num plus">16,8</td><td class="num plus">+8,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/chevrolet-bolt-rs-2027-ete/">Chevrolet Bolt RS 2027</a></th><td class="num">6</td><td class="num">20,4</td><td class="num plus">19,8</td><td class="num plus">+3,0 %</td></tr>
+<tr><th scope="row"><a href="/resultats/kia-ev9-gt-line-2024-ete/">Kia EV9 GT-Line 2024</a></th><td class="num">7</td><td class="num">25,6</td><td class="num moins">29,2</td><td class="num moins">−12,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/cadillac-optiq-sport-2025-ete/">Cadillac Optiq Sport 2025</a></th><td class="num">8</td><td class="num">24,4</td><td class="num plus">22,3</td><td class="num plus">+9,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/chevrolet-silverado-ev-4wt-2024-ete/">Chevrolet Silverado EV 4WT 2024</a></th><td class="num">8</td><td class="num">34,5</td><td class="num moins">35,7</td><td class="num moins">−3,4 %</td></tr>
+<tr><th scope="row"><a href="/resultats/ford-mach-e-lr-awd-2024-ete/">Ford Mach-e LR AWD 2024</a></th><td class="num">9</td><td class="num">24</td><td class="num plus">22,3</td><td class="num plus">+7,6 %</td></tr>
+<tr><th scope="row"><a href="/resultats/kia-ev4-gt-line-2026-ete/">Kia EV4 GT-Line 2026</a></th><td class="num">10</td><td class="num">17,4</td><td class="num moins">20,5</td><td class="num moins">−15,1 %</td></tr>
+<tr><th scope="row"><a href="/resultats/tesla-model-3-rwd-2023-ete/">Tesla Model 3 RWD 2023</a></th><td class="num">13</td><td class="num">16</td><td class="num moins">16,6</td><td class="num moins">−3,6 %</td></tr>
+<tr><th scope="row"><a href="/resultats/chevrolet-bolt-euv-2023-ete/">Chevrolet Bolt EUV 2023</a></th><td class="num">15</td><td class="num">19,6</td><td class="num moins">20,1</td><td class="num moins">−2,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/kia-ev6-land-awd-2025-ete/">Kia EV6 Land AWD 2025</a></th><td class="num">15</td><td class="num">20,2</td><td class="num moins">22</td><td class="num moins">−8,2 %</td></tr>
+<tr><th scope="row"><a href="/resultats/kia-ev5-gt-line-2rm-2027-ete/">Kia EV5 GT-Line 2RM 2027</a></th><td class="num">15</td><td class="num">20,8</td><td class="num moins">22</td><td class="num moins">−5,5 %</td></tr>
+<tr><th scope="row"><a href="/resultats/mini-countryman-se-2025-ete/">Mini Countryman SE 2025</a></th><td class="num">18</td><td class="num">18,5</td><td class="num moins">22,3</td><td class="num moins">−17,0 %</td></tr>
+<tr><th scope="row"><a href="/resultats/vw-id4-pro-s-awd-2024-ete/">VW ID4 Pro S AWD 2024</a></th><td class="num">20</td><td class="num">21</td><td class="num moins">21,9</td><td class="num moins">−4,1 %</td></tr>
+<tr><th scope="row"><a href="/resultats/porsche-macan-electrique-rwd-2025-ete/">Porsche Macan Électrique RWD 2025</a></th><td class="num">22</td><td class="num">18,5</td><td class="num moins">23,2</td><td class="num moins">−20,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/hyundai-ioniq5-awd-2025-ete/">Hyundai IONIQ5 AWD 2025</a></th><td class="num">22</td><td class="num">19,5</td><td class="num moins">22,3</td><td class="num moins">−12,6 %</td></tr>
+<tr><th scope="row"><a href="/resultats/tesla-model-3-lr-2023-ete/">Tesla Model 3 LR 2023</a></th><td class="num">24</td><td class="num">17,6</td><td class="num plus">17,3</td><td class="num plus">+1,7 %</td></tr>
+<tr><th scope="row"><a href="/resultats/polestar-3-dual-motor-2025-ete/">Polestar 3 Dual Motor 2025</a></th><td class="num">24</td><td class="num">22,1</td><td class="num moins">25,5</td><td class="num moins">−13,3 %</td></tr>
+<tr><th scope="row"><a href="/resultats/chevrolet-equinox-ev-2rs-fwd-ete/">Chevrolet Equinox EV 2RS FWD</a></th><td class="num">24</td><td class="num">23,3</td><td class="num plus">21,2</td><td class="num plus">+9,9 %</td></tr>
+<tr><th scope="row"><a href="/resultats/hyundai-ioniq9-awd-21po-2026-ete/">Hyundai IONIQ9 AWD 21po 2026</a></th><td class="num">25</td><td class="num">23,5</td><td class="num moins">26,1</td><td class="num moins">−10,0 %</td></tr>
+<tr><th scope="row"><a href="/resultats/cadillac-lyriq-awd-2025-ete/">Cadillac Lyriq AWD 2025</a></th><td class="num">25</td><td class="num">24,4</td><td class="num moins">26</td><td class="num moins">−6,2 %</td></tr>
 </tbody>
 </table>
 </div>
-    <p class="petit">Écart = (consommation mesurée − cote Route) ÷ cote Route. Un écart positif veut dire qu&#x27;on a consommé plus que la cote. Chaque essai est un seul trajet, dans les conditions du jour. On ne garde ici que les essais dont le modèle, l&#x27;année et la version correspondent à une ligne du guide de RNCan : 20 essais sur 43. La Fiat 500e 2025, hors série, n&#x27;en fait pas partie.</p>
-    <p class="petit">Cotes : <a href="https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Ressources naturelles Canada</a>, Véhicules électriques à batterie 2012-2026 (2026-09-29), colonne « Route (kWh/100 km) », reprises sous la Licence du gouvernement ouvert. La cote Route de RNCan mélange l'autoroute et la route rurale.</p>
+    <p class="petit">Écart = (consommation mesurée − cote Route) ÷ cote Route. Un écart positif veut dire qu&#x27;on a consommé plus que la cote. Chaque essai est un seul trajet, dans les conditions du jour. Les chiffres et le nuage de points ne comptent que les essais dont le modèle, l&#x27;année et la version correspondent à une ligne du guide de RNCan : 42 essais sur 43. Quand le guide propose plusieurs versions, on a pris la plus petite jante ou la version de base. La Nissan Ariya 2023 est comparée à l&#x27;Ariya 2024 du guide, et la Mercedes EQE 500 VUS à la version 2025. La Fiat 500e 2025 est hors série : sa consommation est approximative, et elle n&#x27;a pas d&#x27;écart.</p>
+    <p class="petit">Cotes : <a href="https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Ressources naturelles Canada</a>, Véhicules électriques à batterie 2012-2026 (2026-09-29), colonne « Route (kWh/100 km) », reprises sous la Licence du gouvernement ouvert. Les cotes 2027 (BMW iX3, Kia EV5, Chevrolet Bolt) viennent de l'<a href="https://fcr-ccc.nrcan-rncan.gc.ca/fr/Search">outil de recherche des cotes de consommation</a> de RNCan, consulté le 9 décembre 2026. La cote Route de RNCan mélange l'autoroute et la route rurale.</p>
     <div class="liens">
       <a class="btn btn-yellow" href="/resultats/">Tous les résultats</a>
       <a class="btn btn-line" href="/methodologie/">Notre méthode</a>
