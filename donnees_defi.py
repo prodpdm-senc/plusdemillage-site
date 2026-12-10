@@ -738,7 +738,7 @@ def graphique(lignes, lang):
         out.append('<text class="ax" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (X(t), H - bas + 22, _moins(str(t))))
     out.append('<line class="grille" x1="%.1f" x2="%.1f" y1="%d" y2="%d"/>' % (X(0), X(0), haut, H - bas))
     zero_lib = "= cote RNCan" if lang == "fr" else "= NRCan rating"
-    out.append('<text class="ax zl" x="%d" y="%.1f" text-anchor="end">%s</text>' % (W - droite, Y(0) - 8, esc(zero_lib)))
+    out.append('<text class="ax zl" x="%d" y="%.1f" text-anchor="start">%s</text>' % (gauche + 8, Y(0) + 24, esc(zero_lib)))
     out.append('<text class="ax" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (
         (gauche + W - droite) / 2, H - 8, "Température (°C)" if lang == "fr" else "Temperature (°C)"))
     for r in comp:
@@ -773,8 +773,9 @@ def tableau(lignes, lang):
         conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
         pdm = _fmt_lang(r["autonomie_pdm_d"], lang) if r["autonomie_pdm_d"] is not None else "\u2014"
         temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
-        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num %s">%s</td><td class="num">%s</td></tr>' % (
-            nom, esc(temp), esc(conso), classe, esc(cote), classe, esc(ecart), esc(pdm)))
+        corps.append('<tr><th scope="row">%s</th><td class="num" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num %s" data-l="%s">%s</td><td class="num %s ec" data-l="%s">%s</td><td class="num pdm" data-l="%s">%s</td></tr>' % (
+            nom, esc(titres[1]), esc(temp), esc(titres[2]), esc(conso), "vide" if classe == "vide" else "", esc(titres[3]), esc(cote),
+            classe, esc(titres[4]), esc(ecart), esc(titres[5]), esc(pdm)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -820,7 +821,21 @@ CSS = """
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
-@media(max-width:640px){.article.donnees .trio{grid-template-columns:1fr}}
+@media(max-width:640px){
+.article.donnees .trio{grid-template-columns:1fr}
+.article.donnees .scroll{overflow:visible;border:0;border-radius:0}
+.article.donnees table.essais,.article.donnees table.essais tbody{display:block;width:100%;min-width:0}
+.article.donnees table.essais caption{display:block;padding:0 0 10px}
+.article.donnees table.essais thead{display:none}
+.article.donnees table.essais tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;border:1px solid var(--line);background:var(--bg-2);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.article.donnees table.essais tbody th{grid-column:1/-1;min-width:0;padding:0;border:0;font-size:17px}
+.article.donnees table.essais td{display:block;padding:0;border:0;text-align:left;white-space:normal}
+.article.donnees table.essais td::before{content:attr(data-l);display:block;font:700 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.article.donnees table.essais td.num{font-size:16px;text-align:left}
+.article.donnees table.essais td.pdm{grid-column:span 2;font-size:18px}
+.article.donnees .nuage text.ax{font-size:21px}
+.article.donnees .nuage .pt{r:11px}
+}
 </style>
 """
 
