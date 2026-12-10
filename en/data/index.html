@@ -58,190 +58,137 @@
 
 
 <style>
-.article.donnees .boite{border:1px solid var(--line);background:var(--bg-2);border-radius:18px;padding:18px 22px;margin:18px 0 8px}
-.article.donnees .boite p:last-child{margin-bottom:0}
+.article.donnees{max-width:900px}
+.article.donnees .lede{font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);margin:14px 0 0;max-width:46em}
+.article.donnees .lede b{color:var(--text)}
+.article.donnees .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 8px}
+.article.donnees .stat{border:1px solid var(--line);background:var(--bg-2);border-radius:18px;padding:20px 22px}
+.article.donnees .stat .t{font:700 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.article.donnees .stat .n{display:block;font:400 clamp(44px,7vw,70px)/1 var(--display);margin:10px 0 6px}
+.article.donnees .stat .s{font-size:14px;color:var(--muted)}
+.article.donnees .stat.froid .n{color:var(--teal)}
+.article.donnees .stat.frais .n{color:var(--accent-text)}
+.article.donnees .stat.doux .n{color:var(--text)}
+.article.donnees h2{margin-top:1.8em}
+.article.donnees svg.nuage{width:100%;height:auto;display:block;margin:14px 0 6px}
+.article.donnees .nuage text.ax{font:12px var(--mono);fill:var(--muted)}
+.article.donnees .nuage text.zl{fill:var(--accent-text)}
+.article.donnees .nuage line.grille{stroke:var(--line);stroke-width:1}
+.article.donnees .nuage line.zero{stroke:var(--accent-text);stroke-width:1.5;stroke-dasharray:5 5}
+.article.donnees .nuage .pt{stroke:var(--bg);stroke-width:2}
+.article.donnees .nuage .pt.froid{fill:var(--teal)}
+.article.donnees .nuage .pt.frais{fill:var(--yellow)}
+.article.donnees .nuage .pt.doux{fill:var(--text)}
 .article.donnees .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:16px 0}
-.article.donnees table.essais{display:table;width:max-content;min-width:100%;border-collapse:collapse;margin:0}
-.article.donnees table.essais th,.article.donnees table.essais td{white-space:nowrap;padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.article.donnees table.essais td.num{text-align:right;font-family:var(--mono);font-size:14px}
-.article.donnees table.essais small{display:block;max-width:16em;white-space:normal;color:var(--muted);font-size:12px;font-family:var(--body)}
-.article.donnees h3{font-size:22px;margin-top:1.4em}
+.article.donnees table.essais{display:table;width:100%;min-width:560px;border-collapse:collapse;margin:0}
+.article.donnees table.essais caption{caption-side:top;text-align:left;padding:12px 14px;color:var(--muted);font-size:14px}
+.article.donnees table.essais th,.article.donnees table.essais td{padding:9px 14px;border-top:1px solid var(--line);text-align:left}
+.article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
+.article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais tbody th{min-width:12em;font-weight:600}
+.article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
+.article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+@media(max-width:640px){.article.donnees .trio{grid-template-columns:1fr}}
 </style>
 <main>
   <article class="wrap article donnees">
     <p><a href="/en/">Home</a></p>
     <span class="eyebrow">500 km Challenge</span>
-    <h1>Real-world electric vehicle range: 500 km Challenge measurements</h1>
-    <p>This page repeats the 43 rows of the official 500 km Challenge table: 17 runs on other routes, 25 runs on the A20 MTL-QC loop, and the 2025 Fiat 500e outside the series. Test dates are not in the table. We do not add them. An empty cell means the value is not in the table.</p>
-    <h2>Method</h2>
-    <div class="boite">
-<p>Normalized time adds driving and charging. Breaks are subtracted. The clock stops at the 500 km mark.</p>
-<p>The label <strong>A20 MTL-QC</strong> is the LaSalle–Lévis round trip on Highway 20: an early-morning start, 110 km/h, and Quebec's chargers. That format is described on the <a href="/en/methodology/">methodology page</a>. Where the source table writes “A20 MTL-QC*”, the asterisk is kept as written. It is marked * in the source table, with no further reading.</p>
-<p>The other labels are copied as written. For those labels, the table does not give a target speed or a starting point. We do not fill them in.</p>
-<p>The 2025 Fiat 500e is outside the series. Its consumption is marked approximate. It is left out of every average, and no gap is calculated from it.</p>
-<ul>
-<li>401 Ontario: 9</li>
-<li>401 Ont A30 QC: 6</li>
-<li>403 Ont-QEW: 1</li>
-<li>A-10 A-20 Québec: 1</li>
-<li>A20 MTL-QC*: 4</li>
-<li>A20 MTL-QC: 22</li>
-</ul>
-<p>Gap (%) = (measured consumption minus the highway rating) divided by the highway rating, times 100. A positive gap means the run used more energy than the highway rating.</p>
-<p>PdM range (km) = usable capacity (kWh) divided by measured consumption (kWh/100 km), times 100. We calculate it only when a source calls the capacity usable or net. It is not an official rating.</p>
-<p>NRCan's highway rating mixes open highway and rural driving. The guide's range is an estimated distance on a full charge. The two do not describe the same test. Each run is a single trip, in that day's conditions. The Season column is the tires, not the temperature.</p>
-</div>
-    <h2>What the runs show</h2>
-    <h3>A20 MTL-QC</h3>
-<p>Route “A20 MTL-QC”: 25 runs. Normalized time runs from 4 h 47 (Chevrolet Silverado EV 4WT 2024) to 5 h 57 (Hyundai Kona EV 2025). Recorded temperature runs from -20 °C (BMW i4 eDrive40 2025) to 25 °C (Hyundai IONIQ9 AWD 21po 2026 and Cadillac Lyriq AWD 2025). Mean consumption for these 25 runs is 24.5 kWh/100 km.</p>
-<p>Some rows are written “A20 MTL-QC*” in the source table. The asterisk is marked * in the source table. It is kept as written, with no further reading.</p>
-<p>At 0 °C or below (8 runs), mean consumption is 27.4 kWh/100 km. At 15 °C or above (8 runs), it is 20.9 kWh/100 km. The other 9 runs fall between the two thresholds and are in neither group. The thresholds are a way to read the table. They are not categories in the file.</p>
-<ul>
-<li>Chevrolet Silverado EV 4WT 2024, 8 °C: 34.5 kWh/100 km, highway rating 35.7 (Silverado EV 4WT), gap -3.4%</li>
-<li>Kia EV4 GT-Line 2026, 10 °C: 17.4 kWh/100 km, highway rating 20.5 (EV4 GT-Line), gap -15.1%</li>
-<li>Cadillac Optiq Sport 2025, 8 °C: 24.4 kWh/100 km, highway rating 22.3 (OPTIQ (11.5 kW Charger) ; OPTIQ (19.2 kW Charger)), gap +9.4%</li>
-<li>Polestar 4 Dual Motor LR 2026, 3 °C: 24.9 kWh/100 km, highway rating 26.1 (4 Long Range Dual Motor), gap -4.6%</li>
-<li>Cadillac Vistiq Sport 2026, 2 °C: 29.4 kWh/100 km, highway rating 26.9 (VISTIQ (11.5 kW Charger) ; VISTIQ (19.2 kW Charger)), gap +9.3%</li>
-<li>Honda Prologue Touring 2024, 3 °C: 25.6 kWh/100 km, highway rating 25 (Prologue Touring AWD), gap +2.4%</li>
-<li>Nissan LEAF SV+ 2026, -15 °C: 22.1 kWh/100 km, highway rating 19.9 (LEAF SV PLUS), gap +11.1%</li>
-<li>Kia EV9 Land AWD 2025, -17 °C: 33.7 kWh/100 km, highway rating 28 (EV9 Land AWD), gap +20.4%</li>
-<li>Ford F150 Lightning Plat. 2024, 0 °C: 41.2 kWh/100 km, highway rating 35 (F-150 Lightning Platinum), gap +17.7%</li>
-</ul>
-<p>Mean of these 9 gaps, for the route “A20 MTL-QC” only: +5.2%. These runs were not at the same temperature. This is not the same vehicle measured twice.</p>
-<h3>401 Ontario</h3>
-<p>Route “401 Ontario”: 9 runs. Normalized time runs from 4 h 34 (Tesla Model 3 LR 2023) to 5 h 51 (Nissan Ariya P+ e-4force 2023). Recorded temperature runs from -13 °C (Mercedes-Benz EQE500 SUV) to 24 °C (Tesla Model 3 LR 2023 and Chevrolet Equinox EV 2RS FWD). Mean consumption for these 9 runs is 23.4 kWh/100 km.</p>
-<p>At 0 °C or below (2 runs), mean consumption is 30.0 kWh/100 km. At 15 °C or above (4 runs), it is 20.4 kWh/100 km. The other 3 runs fall between the two thresholds and are in neither group. The thresholds are a way to read the table. They are not categories in the file.</p>
-<ul>
-<li>VW ID4 Pro S AWD 2024, 20 °C: 21 kWh/100 km, highway rating 21.9 (ID.4 AWD Pro S), gap -4.1%</li>
-<li>Tesla Model 3 RWD 2023, 13 °C: 16 kWh/100 km, highway rating 16.6 (Model 3 RWD), gap -3.6%</li>
-<li>Volvo C40 RWD 2024, 2 °C: 26.8 kWh/100 km, highway rating 21.8 (C40 Recharge), gap +22.9%</li>
-<li>Hyundai Ioniq5 RWD 2024, 3 °C: 26 kWh/100 km, highway rating 21.7 (IONIQ 5 Long Range), gap +19.8%</li>
-<li>Chevrolet Bolt EUV 2023, 15 °C: 19.6 kWh/100 km, highway rating 20.1 (Bolt EUV), gap -2.5%</li>
-</ul>
-<p>Mean of these 5 gaps, for the route “401 Ontario” only: +6.5%. These runs were not at the same temperature. This is not the same vehicle measured twice.</p>
-<h3>401 Ont A30 QC</h3>
-<p>Route “401 Ont A30 QC”: 6 runs. Normalized time runs from 4 h 37 (Hyundai Ioniq6 RWD 2024 (18&quot;)) to 6 h 00 (Toyota bZ4X LE 2RM 2023). Recorded temperature runs from -11 °C (VW ID4 Pro S AWD 2023) to 9 °C (Ford Mach-e LR AWD 2024). Mean consumption for these 6 runs is 24.1 kWh/100 km.</p>
-<ul>
-<li>Hyundai Ioniq6 RWD 2024 (18&quot;), 3 °C: 20.2 kWh/100 km, highway rating 16.2 (IONIQ 6 Long Range (18&quot; Wheels)), gap +24.7%</li>
-<li>Ford Mach-e LR AWD 2024, 9 °C: 24 kWh/100 km, highway rating 22.3 (Mustang Mach-E Extended Range AWD), gap +7.6%</li>
-<li>Polestar 2 Single Motor 2022, -2 °C: 24.5 kWh/100 km, highway rating 20.9 (2 Single Motor), gap +17.2%</li>
-<li>Toyota bZ4X LE 2RM 2023, -10 °C: 28.9 kWh/100 km, highway rating 19.5 (bZ4X), gap +48.2%</li>
-</ul>
-<p>Mean of these 4 gaps, for the route “401 Ont A30 QC” only: +24.4%. These runs were not at the same temperature. This is not the same vehicle measured twice.</p>
-<h3>403 Ont-QEW</h3>
-<p>Route “403 Ont-QEW”: 1 run, Kia EV9 GT-Line 2024, normalized time 5 h 01, temperature 7 °C, consumption 25.6 kWh/100 km.</p>
-<ul>
-<li>Kia EV9 GT-Line 2024, 7 °C: 25.6 kWh/100 km, highway rating 29.2 (EV9 Land AWD GT-Line), gap -12.3%</li>
-</ul>
-
-<h3>A-10 A-20 Québec</h3>
-<p>Route “A-10 A-20 Québec”: 1 run, Tesla Model Y LR 2020, normalized time 5 h 32, temperature -17 °C, consumption 23.7 kWh/100 km.</p>
-<ul>
-<li>Tesla Model Y LR 2020, -17 °C: 23.7 kWh/100 km, highway rating 18.3 (Model Y Long Range AWD), gap +29.5%</li>
-</ul>
-
-<h3>All routes combined</h3>
-<p>20 runs have a matched highway rating. The mean of these gaps is +9.7%. This mean mixes routes and temperatures. It does not replace the per-route means. The Fiat, outside the series, is not included.</p>
-<h3>Displayed consumption</h3>
-<p>The file does not record the onboard displayed consumption for any run. The gap against that value is not calculated.</p>
-<h3>Outside the series</h3>
-<p>The 2025 Fiat 500e is shown apart: normalized time 3 h 51, temperature -10 °C, consumption ≈19 kWh/100 km. That consumption is approximate. It is left out of every average, and no gap is calculated from it. Its route is written A20 MTL-QC*.</p>
-<h3>PdM range</h3>
-<p>PdM range is calculated only when a source cites usable capacity. Nissan lists 75 kWh as “Usage/Net Battery Capacity” for the 2026 LEAF SV+ (<a href="https://www.nissanusa.com/vehicles/electric-cars/leaf/specs-trims.html">manufacturer specifications</a>). At 22.1 kWh/100 km, PdM range is 339.4 km. The run was at -15 °C. The NRCan guide estimates 463 km for this model, on a full charge. For the other runs, the file gives a kWh capacity without saying whether it is usable or gross. PdM range is left blank.</p>
-    <h2>Every run</h2>
-    <p>The rows follow the order of the official table. Click a heading to sort. Without the script, every row is still there. S/O in the table is shown as N/A when charging does not apply.</p>
-    <p><a class="btn btn-line" href="/en/data/500-km-challenge.csv">Download the CSV</a></p>
+    <h1>Our measurements versus the NRCan rating</h1>
+    <p class="lede">We compared what we measured on the road with the Natural Resources Canada highway rating. On average, our runs use <b>10% more</b> than the rating. But the gap depends mostly on temperature.</p>
+    <div class="trio"><div class="stat froid"><span class="t">0 °C or below</span><span class="n">+24%</span><span class="s">average gap · 6 runs</span></div><div class="stat frais"><span class="t">1 to 10 °C</span><span class="n">+6%</span><span class="s">average gap · 11 runs</span></div><div class="stat doux"><span class="t">Above 10 °C</span><span class="n">−3%</span><span class="s">average gap · 3 runs</span></div></div>
+    <h2>One run, one dot</h2>
+    <p class="petit">The colder it gets, the further we drift from the rating. The dashed line is the NRCan rating: above it, we used more than the rating; below it, less.</p>
+    <svg class="nuage" viewBox="0 0 760 380" role="img" aria-label="Gap versus the NRCan highway rating by temperature">
+<line class="grille" x1="64" x2="740" y1="324.0" y2="324.0"/>
+<text class="ax" x="54" y="328.0" text-anchor="end">−20</text>
+<line class="grille" x1="64" x2="740" y1="280.3" y2="280.3"/>
+<text class="ax" x="54" y="284.3" text-anchor="end">−10</text>
+<line class="zero" x1="64" x2="740" y1="236.6" y2="236.6"/>
+<text class="ax" x="54" y="240.6" text-anchor="end">0</text>
+<line class="grille" x1="64" x2="740" y1="192.9" y2="192.9"/>
+<text class="ax" x="54" y="196.9" text-anchor="end">+10</text>
+<line class="grille" x1="64" x2="740" y1="149.1" y2="149.1"/>
+<text class="ax" x="54" y="153.1" text-anchor="end">+20</text>
+<line class="grille" x1="64" x2="740" y1="105.4" y2="105.4"/>
+<text class="ax" x="54" y="109.4" text-anchor="end">+30</text>
+<line class="grille" x1="64" x2="740" y1="61.7" y2="61.7"/>
+<text class="ax" x="54" y="65.7" text-anchor="end">+40</text>
+<line class="grille" x1="64" x2="740" y1="18.0" y2="18.0"/>
+<text class="ax" x="54" y="22.0" text-anchor="end">+50</text>
+<text class="ax" x="64.0" y="346" text-anchor="middle">−20</text>
+<text class="ax" x="139.1" y="346" text-anchor="middle">−15</text>
+<text class="ax" x="214.2" y="346" text-anchor="middle">−10</text>
+<text class="ax" x="289.3" y="346" text-anchor="middle">−5</text>
+<text class="ax" x="364.4" y="346" text-anchor="middle">0</text>
+<text class="ax" x="439.6" y="346" text-anchor="middle">5</text>
+<text class="ax" x="514.7" y="346" text-anchor="middle">10</text>
+<text class="ax" x="589.8" y="346" text-anchor="middle">15</text>
+<text class="ax" x="664.9" y="346" text-anchor="middle">20</text>
+<text class="ax" x="740.0" y="346" text-anchor="middle">25</text>
+<line class="grille" x1="364.4" x2="364.4" y1="18" y2="324"/>
+<text class="ax zl" x="740" y="228.6" text-anchor="end">= NRCan rating</text>
+<text class="ax" x="402.0" y="372" text-anchor="middle">Temperature (°C)</text>
+<circle class="pt froid" cx="109.1" cy="147.4" r="7"><title>Kia EV9 Land AWD 2025, −17 °C : +20.4 %</title></circle>
+<circle class="pt froid" cx="109.1" cy="107.6" r="7"><title>Tesla Model Y LR 2020, −17 °C : +29.5 %</title></circle>
+<circle class="pt froid" cx="139.1" cy="188.0" r="7"><title>Nissan LEAF SV+ 2026, −15 °C : +11.1 %</title></circle>
+<circle class="pt froid" cx="214.2" cy="25.9" r="7"><title>Toyota bZ4X LE 2RM 2023, −10 °C : +48.2 %</title></circle>
+<circle class="pt froid" cx="334.4" cy="161.4" r="7"><title>Polestar 2 Single Motor 2022, −2 °C : +17.2 %</title></circle>
+<circle class="pt froid" cx="364.4" cy="159.2" r="7"><title>Ford F150 Lightning Plat. 2024, 0 °C : +17.7 %</title></circle>
+<circle class="pt frais" cx="394.5" cy="195.9" r="7"><title>Cadillac Vistiq Sport 2026, 2 °C : +9.3 %</title></circle>
+<circle class="pt frais" cx="394.5" cy="136.5" r="7"><title>Volvo C40 RWD 2024, 2 °C : +22.9 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="256.7" r="7"><title>Polestar 4 Dual Motor LR 2026, 3 °C : −4.6 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="226.1" r="7"><title>Honda Prologue Touring 2024, 3 °C : +2.4 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="150.0" r="7"><title>Hyundai Ioniq5 RWD 2024, 3 °C : +19.8 %</title></circle>
+<circle class="pt frais" cx="409.5" cy="128.6" r="7"><title>Hyundai Ioniq6 RWD 2024 (18&quot;), 3 °C : +24.7 %</title></circle>
+<circle class="pt frais" cx="469.6" cy="290.3" r="7"><title>Kia EV9 GT−Line 2024, 7 °C : −12.3 %</title></circle>
+<circle class="pt frais" cx="484.6" cy="251.4" r="7"><title>Chevrolet Silverado EV 4WT 2024, 8 °C : −3.4 %</title></circle>
+<circle class="pt frais" cx="484.6" cy="195.5" r="7"><title>Cadillac Optiq Sport 2025, 8 °C : +9.4 %</title></circle>
+<circle class="pt frais" cx="499.6" cy="203.3" r="7"><title>Ford Mach−e LR AWD 2024, 9 °C : +7.6 %</title></circle>
+<circle class="pt frais" cx="514.7" cy="302.6" r="7"><title>Kia EV4 GT−Line 2026, 10 °C : −15.1 %</title></circle>
+<circle class="pt doux" cx="559.7" cy="252.3" r="7"><title>Tesla Model 3 RWD 2023, 13 °C : −3.6 %</title></circle>
+<circle class="pt doux" cx="589.8" cy="247.5" r="7"><title>Chevrolet Bolt EUV 2023, 15 °C : −2.5 %</title></circle>
+<circle class="pt doux" cx="664.9" cy="254.5" r="7"><title>VW ID4 Pro S AWD 2024, 20 °C : −4.1 %</title></circle>
+</svg>
+    <h2>The 20 runs</h2>
     <div class="scroll" tabindex="0">
 <table class="essais">
-<caption>500 km Challenge runs. An empty cell is not in the file. N/A is kept as written when the file says S/O.</caption>
-<thead><tr><th scope="col">Vehicle</th><th scope="col">Year</th><th scope="col">Date</th><th scope="col">Route</th><th scope="col">Tires</th><th scope="col">Temp. (°C)</th><th scope="col">Time</th><th scope="col">Consumption</th><th scope="col">Displayed</th><th scope="col">Displayed gap (%)</th><th scope="col">Highway rating</th><th scope="col">Highway gap (%)</th><th scope="col">NRCan range (km)</th><th scope="col">PdM range (km)</th><th scope="col">Charging stops</th><th scope="col">Peak kW</th><th scope="col">Link</th></tr></thead>
+<caption>Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km.</caption>
+<thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">Temp.</th><th scope="col" class="num">Measured</th><th scope="col" class="num">NRCan rating</th><th scope="col" class="num">Gap</th></tr></thead>
 <tbody>
-<tr><th scope="row">Tesla Model 3 LR 2023</th><td>2023</td><td></td><td>401 Ontario</td><td>Été</td><td class="num">24</td><td class="num">4h34</td><td class="num">17.6</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">222</td><td><a href="/en/results/tesla-model-3-lr-2023-ete/">Run page</a></td></tr>
-<tr><th scope="row">Hyundai Ioniq6 RWD 2024 (18&quot;)</th><td>2024</td><td></td><td>401 Ont A30 QC</td><td>Été</td><td class="num">3</td><td class="num">4h37</td><td class="num">20.2</td><td></td><td></td><td class="num">16.2 <small>IONIQ 6 Long Range (18&quot; Wheels)</small></td><td class="num">+24.7</td><td class="num">581</td><td class="num"></td><td class="num">1</td><td class="num">180</td><td><a href="/en/results/hyundai-ioniq6-rwd-2024-18-ete/">Run page</a></td></tr>
-<tr><th scope="row">VW ID4 Pro S AWD 2024</th><td>2024</td><td></td><td>401 Ontario</td><td>Été</td><td class="num">20</td><td class="num">4h43</td><td class="num">21</td><td></td><td></td><td class="num">21.9 <small>ID.4 AWD Pro S</small></td><td class="num">-4.1</td><td class="num">423</td><td class="num"></td><td class="num">1</td><td class="num">135</td><td><a href="/en/results/vw-id4-pro-s-awd-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">Chevrolet Equinox EV 2RS FWD</th><td></td><td></td><td>401 Ontario</td><td>Été</td><td class="num">24</td><td class="num">4h47</td><td class="num">23.3</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">104</td><td><a href="/en/results/chevrolet-equinox-ev-2rs-fwd-ete/">Run page</a></td></tr>
-<tr><th scope="row">Tesla Model 3 RWD 2023</th><td>2023</td><td></td><td>401 Ontario</td><td>Été</td><td class="num">13</td><td class="num">4h54</td><td class="num">16</td><td></td><td></td><td class="num">16.6 <small>Model 3 RWD</small></td><td class="num">-3.6</td><td class="num">438</td><td class="num"></td><td class="num">2</td><td class="num">144</td><td><a href="/en/results/tesla-model-3-rwd-2023-ete/">Run page</a></td></tr>
-<tr><th scope="row">Ford Mach-e LR AWD 2024</th><td>2024</td><td></td><td>401 Ont A30 QC</td><td>Été</td><td class="num">9</td><td class="num">4h54</td><td class="num">24</td><td></td><td></td><td class="num">22.3 <small>Mustang Mach-E Extended Range AWD</small></td><td class="num">+7.6</td><td class="num">483</td><td class="num"></td><td class="num">1</td><td class="num">138</td><td><a href="/en/results/ford-mach-e-lr-awd-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">Tesla Model 3 RWD 2024</th><td>2024</td><td></td><td>401 Ont A30 QC</td><td>Été</td><td class="num">6</td><td class="num">5h00</td><td class="num">18.2</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">170</td><td><a href="/en/results/tesla-model-3-rwd-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">Kia EV9 GT-Line 2024</th><td>2024</td><td></td><td>403 Ont-QEW</td><td>Été</td><td class="num">7</td><td class="num">5h01</td><td class="num">25.6</td><td></td><td></td><td class="num">29.2 <small>EV9 Land AWD GT-Line</small></td><td class="num">-12.3</td><td class="num">435</td><td class="num"></td><td class="num">1</td><td class="num">204</td><td><a href="/en/results/kia-ev9-gt-line-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">Volvo C40 RWD 2024</th><td>2024</td><td></td><td>401 Ontario</td><td>Hiver</td><td class="num">2</td><td class="num">5h05</td><td class="num">26.8</td><td></td><td></td><td class="num">21.8 <small>C40 Recharge</small></td><td class="num">+22.9</td><td class="num">478</td><td class="num"></td><td class="num">2</td><td class="num">145</td><td><a href="/en/results/volvo-c40-rwd-2024-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Hyundai Ioniq5 RWD 2024</th><td>2024</td><td></td><td>401 Ontario</td><td>Été</td><td class="num">3</td><td class="num">5h11</td><td class="num">26</td><td></td><td></td><td class="num">21.7 <small>IONIQ 5 Long Range</small></td><td class="num">+19.8</td><td class="num">488</td><td class="num"></td><td class="num">2</td><td class="num">150</td><td><a href="/en/results/hyundai-ioniq5-rwd-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">VW ID4 Pro S AWD 2023</th><td>2023</td><td></td><td>401 Ont A30 QC</td><td>Hiver</td><td class="num">-11</td><td class="num">5h16</td><td class="num">28.5</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">150</td><td><a href="/en/results/vw-id4-pro-s-awd-2023-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Tesla Model Y LR 2020</th><td>2020</td><td></td><td>A-10 A-20 Québec</td><td>Hiver</td><td class="num">-17</td><td class="num">5h32</td><td class="num">23.7</td><td></td><td></td><td class="num">18.3 <small>Model Y Long Range AWD</small></td><td class="num">+29.5</td><td class="num">509</td><td class="num"></td><td class="num">2</td><td class="num">235</td><td><a href="/en/results/tesla-model-y-lr-2020-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Polestar 2 Single Motor 2022</th><td>2022</td><td></td><td>401 Ont A30 QC</td><td>Hiver</td><td class="num">-2</td><td class="num">5h33</td><td class="num">24.5</td><td></td><td></td><td class="num">20.9 <small>2 Single Motor</small></td><td class="num">+17.2</td><td class="num">435</td><td class="num"></td><td class="num">2</td><td class="num">143</td><td><a href="/en/results/polestar-2-single-motor-2022-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Chevrolet Bolt EUV 2023</th><td>2023</td><td></td><td>401 Ontario</td><td>Été</td><td class="num">15</td><td class="num">5h37</td><td class="num">19.6</td><td></td><td></td><td class="num">20.1 <small>Bolt EUV</small></td><td class="num">-2.5</td><td class="num">397</td><td class="num"></td><td class="num">2</td><td class="num">52</td><td><a href="/en/results/chevrolet-bolt-euv-2023-ete/">Run page</a></td></tr>
-<tr><th scope="row">Mercedes-Benz EQE500 SUV</th><td></td><td></td><td>401 Ontario</td><td>Hiver</td><td class="num">-13</td><td class="num">5h37</td><td class="num">31.6</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">120</td><td><a href="/en/results/mercedes-benz-eqe500-suv-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Nissan Ariya P+ e-4force 2023</th><td>2023</td><td></td><td>401 Ontario</td><td>Hiver</td><td class="num">-10</td><td class="num">5h51</td><td class="num">28.3</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">100</td><td><a href="/en/results/nissan-ariya-p-e-4force-2023-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Toyota bZ4X LE 2RM 2023</th><td>2023</td><td></td><td>401 Ont A30 QC</td><td>Hiver</td><td class="num">-10</td><td class="num">6h00</td><td class="num">28.9</td><td></td><td></td><td class="num">19.5 <small>bZ4X</small></td><td class="num">+48.2</td><td class="num">406</td><td class="num"></td><td class="num">2</td><td class="num">80</td><td><a href="/en/results/toyota-bz4x-le-2rm-2023-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Chevrolet Silverado EV 4WT 2024</th><td>2024</td><td></td><td>A20 MTL-QC*</td><td>Été</td><td class="num">8</td><td class="num">4h47</td><td class="num">34.5</td><td></td><td></td><td class="num">35.7 <small>Silverado EV 4WT</small></td><td class="num">-3.4</td><td class="num">724</td><td class="num"></td><td class="num">0</td><td class="num">N/A</td><td><a href="/en/results/chevrolet-silverado-ev-4wt-2024-ete/">Run page</a></td></tr>
-<tr><th scope="row">Rivian R1T Dual Max Pack 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">5</td><td class="num">4h48</td><td class="num">25.6</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0</td><td class="num">N/A</td><td><a href="/en/results/rivian-r1t-dual-max-pack-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Hyundai IONIQ5 AWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">22</td><td class="num">4h49</td><td class="num">19.5</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">255</td><td><a href="/en/results/hyundai-ioniq5-awd-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Porsche Macan Électrique RWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">22</td><td class="num">4h52</td><td class="num">18.5</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0</td><td class="num">N/A</td><td><a href="/en/results/porsche-macan-electrique-rwd-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Polestar 3 Dual Motor 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">24</td><td class="num">4h52</td><td class="num">22.1</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">192</td><td><a href="/en/results/polestar-3-dual-motor-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Hyundai IONIQ9 AWD 21po 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">25</td><td class="num">4h56</td><td class="num">23.5</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">230</td><td><a href="/en/results/hyundai-ioniq9-awd-21po-2026-ete/">Run page</a></td></tr>
-<tr><th scope="row">Cadillac Lyriq AWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">25</td><td class="num">4h56</td><td class="num">24.4</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">182</td><td><a href="/en/results/cadillac-lyriq-awd-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Kia EV4 GT-Line 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">10</td><td class="num">4h58</td><td class="num">17.4</td><td></td><td></td><td class="num">20.5 <small>EV4 GT-Line</small></td><td class="num">-15.1</td><td class="num">488</td><td class="num"></td><td class="num">1</td><td class="num">120</td><td><a href="/en/results/kia-ev4-gt-line-2026-ete/">Run page</a></td></tr>
-<tr><th scope="row">Kia EV6 Land AWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC*</td><td>Été</td><td class="num">15</td><td class="num">4h59</td><td class="num">20.2</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">260</td><td><a href="/en/results/kia-ev6-land-awd-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">Cadillac Optiq Sport 2025</th><td>2025</td><td></td><td>A20 MTL-QC*</td><td>Été</td><td class="num">8</td><td class="num">5h00</td><td class="num">24.4</td><td></td><td></td><td class="num">22.3 <small>OPTIQ (11.5 kW Charger) ; OPTIQ (19.2 kW Charger)</small></td><td class="num">+9.4</td><td class="num">486</td><td class="num"></td><td class="num">1</td><td class="num">147</td><td><a href="/en/results/cadillac-optiq-sport-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">BMW iX3 50 Drive 21po 2027</th><td>2027</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">-6</td><td class="num">5h01</td><td class="num">21.4</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0</td><td class="num">N/A</td><td><a href="/en/results/bmw-ix3-50-drive-21po-2027-ete/">Run page</a></td></tr>
-<tr><th scope="row">Polestar 4 Dual Motor LR 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">3</td><td class="num">5h02</td><td class="num">24.9</td><td></td><td></td><td class="num">26.1 <small>4 Long Range Dual Motor</small></td><td class="num">-4.6</td><td class="num">451</td><td class="num"></td><td class="num">1</td><td class="num">200</td><td><a href="/en/results/polestar-4-dual-motor-lr-2026-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Kia EV5 GT-Line 2RM 2027</th><td>2027</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">15</td><td class="num">5h05</td><td class="num">20.8</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1</td><td class="num">151</td><td><a href="/en/results/kia-ev5-gt-line-2rm-2027-ete/">Run page</a> · <a href="/en/blog/defi-500-km-le-kia-ev5-boucle-le-trajet-en-5-h-05/">Article</a> · <a href="https://www.youtube.com/watch?v=-BSLe5BWuGs">Video</a></td></tr>
-<tr><th scope="row">Cadillac Vistiq Sport 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">2</td><td class="num">5h06</td><td class="num">29.4</td><td></td><td></td><td class="num">26.9 <small>VISTIQ (11.5 kW Charger) ; VISTIQ (19.2 kW Charger)</small></td><td class="num">+9.3</td><td class="num"><small>483, 491 km in the guide, depending on the row</small></td><td class="num"></td><td class="num">1</td><td class="num">180</td><td><a href="/en/results/cadillac-vistiq-sport-2026-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Honda Prologue Touring 2024</th><td>2024</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">3</td><td class="num">5h08</td><td class="num">25.6</td><td></td><td></td><td class="num">25 <small>Prologue Touring AWD</small></td><td class="num">+2.4</td><td class="num">439</td><td class="num"></td><td class="num">1</td><td class="num">155</td><td><a href="/en/results/honda-prologue-touring-2024-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Chevrolet Bolt RS 2027</th><td>2027</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">6</td><td class="num">5h11</td><td class="num">20.4</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">150</td><td><a href="/en/results/chevrolet-bolt-rs-2027-ete/">Run page</a></td></tr>
-<tr><th scope="row">Mini Countryman SE 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Été</td><td class="num">18</td><td class="num">5h16</td><td class="num">18.5</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">113</td><td><a href="/en/results/mini-countryman-se-2025-ete/">Run page</a></td></tr>
-<tr><th scope="row">BMW i4 eDrive40 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">-20</td><td class="num">5h18</td><td class="num">25</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">205</td><td><a href="/en/results/bmw-i4-edrive40-2025-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Nissan LEAF SV+ 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">-15</td><td class="num">5h20</td><td class="num">22.1</td><td></td><td></td><td class="num">19.9 <small>LEAF SV PLUS</small></td><td class="num">+11.1</td><td class="num">463</td><td class="num">339.4</td><td class="num">2</td><td class="num">150</td><td><a href="/en/results/nissan-leaf-sv-2026-hiver/">Run page</a> · <a href="/en/blog/nissan-leaf-2026-500-km-en-plein-hiver/">Article</a> · <a href="https://www.youtube.com/watch?v=AZZpcpJknB4">Video</a></td></tr>
-<tr><th scope="row">Volvo EX30 RWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">2</td><td class="num">5h20</td><td class="num">23.7</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">155</td><td><a href="/en/results/volvo-ex30-rwd-2025-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Kia EV9 Land AWD 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">-17</td><td class="num">5h21</td><td class="num">33.7</td><td></td><td></td><td class="num">28 <small>EV9 Land AWD</small></td><td class="num">+20.4</td><td class="num">451</td><td class="num"></td><td class="num">2</td><td class="num">205</td><td><a href="/en/results/kia-ev9-land-awd-2025-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Chevrolet Blazer EV RS 2024</th><td>2024</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">0</td><td class="num">5h24</td><td class="num">27.7</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">155</td><td><a href="/en/results/chevrolet-blazer-ev-rs-2024-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Ford F150 Lightning Plat. 2024</th><td>2024</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">0</td><td class="num">5h26</td><td class="num">41.2</td><td></td><td></td><td class="num">35 <small>F-150 Lightning Platinum</small></td><td class="num">+17.7</td><td class="num">483</td><td class="num"></td><td class="num">2</td><td class="num">175</td><td><a href="/en/results/ford-f150-lightning-plat-2024-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Toyota bZ XLE AWD 2026</th><td>2026</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">-12</td><td class="num">5h45</td><td class="num">26.3</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">150</td><td><a href="/en/results/toyota-bz-xle-awd-2026-hiver/">Run page</a> · <a href="/en/blog/defi-500-km-le-toyota-bz-2026-a-l-epreuve/">Article</a> · <a href="https://www.youtube.com/watch?v=g3vyZZ9qW8I">Video</a></td></tr>
-<tr><th scope="row">Hyundai Kona EV 2025</th><td>2025</td><td></td><td>A20 MTL-QC</td><td>Hiver</td><td class="num">-5</td><td class="num">5h57</td><td class="num">21.6</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">92</td><td><a href="/en/results/hyundai-kona-ev-2025-hiver/">Run page</a></td></tr>
-<tr><th scope="row">Fiat 500e 2025</th><td>2025</td><td></td><td>A20 MTL-QC*</td><td>Hiver</td><td class="num">-10</td><td class="num">3h51</td><td class="num">≈19</td><td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num">80</td><td><a href="/en/results/fiat-500e-2025-hiver/">Run page</a></td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev9-land-awd-2025-hiver/">Kia EV9 Land AWD 2025</a></th><td class="num">−17</td><td class="num">33.7</td><td class="num">28</td><td class="num plus">+20.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-y-lr-2020-hiver/">Tesla Model Y LR 2020</a></th><td class="num">−17</td><td class="num">23.7</td><td class="num">18.3</td><td class="num plus">+29.5%</td></tr>
+<tr><th scope="row"><a href="/en/results/nissan-leaf-sv-2026-hiver/">Nissan LEAF SV+ 2026</a></th><td class="num">−15</td><td class="num">22.1</td><td class="num">19.9</td><td class="num plus">+11.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/toyota-bz4x-le-2rm-2023-hiver/">Toyota bZ4X LE 2RM 2023</a></th><td class="num">−10</td><td class="num">28.9</td><td class="num">19.5</td><td class="num plus">+48.2%</td></tr>
+<tr><th scope="row"><a href="/en/results/polestar-2-single-motor-2022-hiver/">Polestar 2 Single Motor 2022</a></th><td class="num">−2</td><td class="num">24.5</td><td class="num">20.9</td><td class="num plus">+17.2%</td></tr>
+<tr><th scope="row"><a href="/en/results/ford-f150-lightning-plat-2024-hiver/">Ford F150 Lightning Plat. 2024</a></th><td class="num">0</td><td class="num">41.2</td><td class="num">35</td><td class="num plus">+17.7%</td></tr>
+<tr><th scope="row"><a href="/en/results/cadillac-vistiq-sport-2026-hiver/">Cadillac Vistiq Sport 2026</a></th><td class="num">2</td><td class="num">29.4</td><td class="num">26.9</td><td class="num plus">+9.3%</td></tr>
+<tr><th scope="row"><a href="/en/results/volvo-c40-rwd-2024-hiver/">Volvo C40 RWD 2024</a></th><td class="num">2</td><td class="num">26.8</td><td class="num">21.8</td><td class="num plus">+22.9%</td></tr>
+<tr><th scope="row"><a href="/en/results/polestar-4-dual-motor-lr-2026-hiver/">Polestar 4 Dual Motor LR 2026</a></th><td class="num">3</td><td class="num">24.9</td><td class="num">26.1</td><td class="num moins">−4.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/honda-prologue-touring-2024-hiver/">Honda Prologue Touring 2024</a></th><td class="num">3</td><td class="num">25.6</td><td class="num">25</td><td class="num plus">+2.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq5-rwd-2024-ete/">Hyundai Ioniq5 RWD 2024</a></th><td class="num">3</td><td class="num">26</td><td class="num">21.7</td><td class="num plus">+19.8%</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq6-rwd-2024-18-ete/">Hyundai Ioniq6 RWD 2024 (18&quot;)</a></th><td class="num">3</td><td class="num">20.2</td><td class="num">16.2</td><td class="num plus">+24.7%</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev9-gt-line-2024-ete/">Kia EV9 GT-Line 2024</a></th><td class="num">7</td><td class="num">25.6</td><td class="num">29.2</td><td class="num moins">−12.3%</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-silverado-ev-4wt-2024-ete/">Chevrolet Silverado EV 4WT 2024</a></th><td class="num">8</td><td class="num">34.5</td><td class="num">35.7</td><td class="num moins">−3.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/cadillac-optiq-sport-2025-ete/">Cadillac Optiq Sport 2025</a></th><td class="num">8</td><td class="num">24.4</td><td class="num">22.3</td><td class="num plus">+9.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/ford-mach-e-lr-awd-2024-ete/">Ford Mach-e LR AWD 2024</a></th><td class="num">9</td><td class="num">24</td><td class="num">22.3</td><td class="num plus">+7.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev4-gt-line-2026-ete/">Kia EV4 GT-Line 2026</a></th><td class="num">10</td><td class="num">17.4</td><td class="num">20.5</td><td class="num moins">−15.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-3-rwd-2023-ete/">Tesla Model 3 RWD 2023</a></th><td class="num">13</td><td class="num">16</td><td class="num">16.6</td><td class="num moins">−3.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-bolt-euv-2023-ete/">Chevrolet Bolt EUV 2023</a></th><td class="num">15</td><td class="num">19.6</td><td class="num">20.1</td><td class="num moins">−2.5%</td></tr>
+<tr><th scope="row"><a href="/en/results/vw-id4-pro-s-awd-2024-ete/">VW ID4 Pro S AWD 2024</a></th><td class="num">20</td><td class="num">21</td><td class="num">21.9</td><td class="num moins">−4.1%</td></tr>
 </tbody>
 </table>
 </div>
-    <h2>Charging curves</h2>
-    <p>The file does not contain charging curves, meaning a series of power readings against state of charge. This page does not publish any.</p>
-    <h2>Sources</h2>
-    <ul>
-      <li><a href="/en/data/500-km-challenge.csv">Official table, CSV file</a></li>
-      <li><a href="https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Natural Resources Canada</a> ratings, Véhicules électriques à batterie 2012-2026 (2026-09-29), “Route (kWh/100 km)” column and “Autonomie (km)” column. The guide's range is the estimated distance on a full battery. The guide's ratings are reused under the Open Government Licence.</li>
-      <li><a href="/en/results/">Results table</a></li>
-    </ul>
+    <p class="petit">Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. Each run is a single trip, in the conditions of the day. Only runs whose model, year and trim match a row of the NRCan guide are kept here: 20 of 43 runs. The 2025 Fiat 500e, outside the series, is not part of it.</p>
+    <p class="petit">Ratings: <a href="https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Natural Resources Canada</a>, Véhicules électriques à batterie 2012-2026 (2026-09-29), “Route (kWh/100 km)” column, reused under the Open Government Licence. NRCan's highway rating blends highway and rural driving.</p>
+    <div class="liens">
+      <a class="btn btn-yellow" href="/en/results/">All results</a>
+      <a class="btn btn-line" href="/en/methodology/">Our method</a>
+      <a class="btn btn-line" href="/en/data/500-km-challenge.csv">Download the CSV</a>
+    </div>
   </article>
 </main>
-
-<script>
-(function(){
-  var table = document.querySelector(".donnees table.essais");
-  if (!table) return;
-  var ths = table.querySelectorAll("thead th");
-  ths.forEach(function(th, i){
-    th.tabIndex = 0;
-    th.style.cursor = "pointer";
-    function trier(){
-      var desc = th.getAttribute("aria-sort") === "ascending";
-      ths.forEach(function(x){ x.removeAttribute("aria-sort"); });
-      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
-      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-      rows.sort(function(a, b){
-        var ta = a.cells[i].textContent.trim(), tb = b.cells[i].textContent.trim();
-        var na = parseFloat(ta.replace(",", ".").replace("+", ""));
-        var nb = parseFloat(tb.replace(",", ".").replace("+", ""));
-        var videA = ta === "", videB = tb === "";
-        if (videA || videB) return videA - videB;
-        var c = (!isNaN(na) && !isNaN(nb)) ? na - nb : ta.localeCompare(tb, "fr");
-        return desc ? -c : c;
-      });
-      rows.forEach(function(r){ table.tBodies[0].appendChild(r); });
-    }
-    th.addEventListener("click", trier);
-    th.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trier(); } });
-  });
-})();
-</script>
 
 
 <footer>

@@ -603,264 +603,92 @@ def _veh(r):
     return esc(r["constructeur"]) + " " + esc(r["modele"])
 
 
-def _li_ecart(r, lang):
-    temp = _fmt_lang(r["temp_d"], lang) + " °C"
-    conso = _fmt_lang(r["conso_d"], lang)
-    cote = _fmt_lang(r["cote_route_d"], lang)
-    ecart = _signe(r["ecart_route_d"], lang)
-    if lang == "fr":
-        return "<li>%s, %s : %s kWh/100 km, cote Route %s (%s), écart %s %%</li>" % (
-            _veh(r), esc(temp), esc(conso), esc(cote), esc(r["modele_rncan"]), esc(ecart))
-    return "<li>%s, %s: %s kWh/100 km, highway rating %s (%s), gap %s%%</li>" % (
-        _veh(r), esc(temp), esc(conso), esc(cote), esc(r["modele_rncan"]), esc(ecart))
+def _moins(texte):
+    """Vrai signe moins pour l'affichage."""
+    return texte.replace("-", "−")
 
 
-def _paragraphe_trajet(nom, st, lang):
-    if st["n"] == 1:
-        r = st["temps_min"]
-        if lang == "fr":
-            return ("Trajet « %s » : 1 essai, %s, temps normalisé %s, température %s °C, "
-                    "consommation %s kWh/100 km.") % (
-                esc(nom), esc(_nom(r)), esc(_temps_prose(r["temps"])),
-                esc(_fmt_lang(r["temp_d"], lang)), esc(_fmt_lang(r["conso_d"], lang)))
-        return ("Route “%s”: 1 run, %s, normalized time %s, temperature %s °C, "
-                "consumption %s kWh/100 km.") % (
-            esc(nom), esc(_nom(r)), esc(_temps_prose(r["temps"])),
-            esc(_fmt_lang(r["temp_d"], lang)), esc(_fmt_lang(r["conso_d"], lang)))
-    tmin = _temps_prose(st["temps_min"]["temps"])
-    tmax = _temps_prose(st["temps_max"]["temps"])
-    temp_min = _fmt_lang(st["temp_min"][0]["temp_d"], lang)
-    temp_max = _fmt_lang(st["temp_max"][0]["temp_d"], lang)
-    noms_min = _joindre([_nom(r) for r in st["temp_min"]], lang)
-    noms_max = _joindre([_nom(r) for r in st["temp_max"]], lang)
-    conso = _fmt1(st["conso"]).replace(".", ",") if lang == "fr" else _fmt1(st["conso"])
-    if lang == "fr":
-        return ("Trajet « %s » : %d essais. Le temps normalisé va de %s (%s) à %s (%s). "
-                "La température inscrite va de %s °C (%s) à %s °C (%s). "
-                "La consommation moyenne de ces %d essais est de %s kWh/100 km.") % (
-            esc(nom), st["n"], esc(tmin), esc(_nom(st["temps_min"])), esc(tmax), esc(_nom(st["temps_max"])),
-            esc(temp_min), esc(noms_min), esc(temp_max), esc(noms_max), st["n_conso"], esc(conso))
-    return ("Route “%s”: %d runs. Normalized time runs from %s (%s) to %s (%s). "
-            "Recorded temperature runs from %s °C (%s) to %s °C (%s). "
-            "Mean consumption for these %d runs is %s kWh/100 km.") % (
-        esc(nom), st["n"], esc(tmin), esc(_nom(st["temps_min"])), esc(tmax), esc(_nom(st["temps_max"])),
-        esc(temp_min), esc(noms_min), esc(temp_max), esc(noms_max), st["n_conso"], esc(conso))
+def _pct(valeur, lang, signe=True):
+    """Pourcentage arrondi à l'unité, pour les gros chiffres."""
+    n = int(valeur.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    texte = _moins(("%+d" % n) if signe else str(n))
+    return texte + (" %" if lang == "fr" else "%")
 
 
-def _paragraphe_froid(st, lang):
-    if st["n_froid"] < 2 or st["n_doux"] < 2:
-        return ""
-    froid = _fmt1(st["froid"]).replace(".", ",") if lang == "fr" else _fmt1(st["froid"])
-    doux = _fmt1(st["doux"]).replace(".", ",") if lang == "fr" else _fmt1(st["doux"])
-    if lang == "fr":
-        return ("À %s °C ou moins (%d essais), la consommation moyenne est de %s kWh/100 km. "
-                "À %s °C ou plus (%d essais), elle est de %s kWh/100 km. "
-                "Les %d autres essais se situent entre ces deux seuils et n'entrent dans aucun des deux groupes. "
-                "Les seuils servent à lire le tableau. Ils ne sont pas des catégories du fichier.") % (
-            _fmt_lang(SEUIL_FROID, lang), st["n_froid"], esc(froid),
-            _fmt_lang(SEUIL_DOUX, lang), st["n_doux"], esc(doux), st["n_milieu"])
-    return ("At %s °C or below (%d runs), mean consumption is %s kWh/100 km. "
-            "At %s °C or above (%d runs), it is %s kWh/100 km. "
-            "The other %d runs fall between the two thresholds and are in neither group. "
-            "The thresholds are a way to read the table. They are not categories in the file.") % (
-        _fmt_lang(SEUIL_FROID, lang), st["n_froid"], esc(froid),
-        _fmt_lang(SEUIL_DOUX, lang), st["n_doux"], esc(doux), st["n_milieu"])
+def comparables(lignes):
+    """Essais qui ont une cote Route RNCan appariée, du plus froid au plus doux."""
+    lst = [r for r in lignes if r["ecart_route_d"] is not None and r["temp_d"] is not None and not r["hors_serie"]]
+    return sorted(lst, key=lambda r: (r["temp_d"], r["ecart_route_d"]))
 
 
-def _groupes(lignes):
-    """A20 MTL-QC d'abord, astérisque compris. La Fiat hors série n'y entre pas."""
-    utiles = [r for r in lignes if not r["hors_serie"]]
-    groupes = []
-    a20 = [r for r in utiles if r["bloc"] == "A20 MTL-QC"]
-    if a20:
-        groupes.append(("A20 MTL-QC", a20))
-    vus = []
-    for r in utiles:
-        if r["bloc"] == "A20 MTL-QC" or r["trajet"] in vus:
-            continue
-        vus.append(r["trajet"])
-    for nom in vus:
-        groupes.append((nom, [r for r in utiles if r["trajet"] == nom]))
-    return groupes
+def plages(lignes):
+    """Écart moyen par plage de température, sur les essais comparables."""
+    comp = comparables(lignes)
+    defs = (
+        ("froid", lambda t: t <= 0),
+        ("frais", lambda t: 0 < t <= 10),
+        ("doux", lambda t: t > 10),
+    )
+    sortie = []
+    for cle, test in defs:
+        groupe = [r for r in comp if test(r["temp_d"])]
+        sortie.append((cle, len(groupe), _moyenne([r["ecart_route_d"] for r in groupe])))
+    return sortie
 
 
-def constats(lignes, lang):
-    blocs = []
-    for nom, groupe in _groupes(lignes):
-        st = stats_trajet(groupe)
-        parties = ["<p>%s</p>" % _paragraphe_trajet(nom, st, lang)]
-        if any(r["trajet"].endswith("*") for r in groupe):
-            if lang == "fr":
-                parties.append("<p>Certaines lignes sont écrites « A20 MTL-QC* » dans le tableau source. L'astérisque est marqué * dans le tableau source. Il est conservé tel quel, sans interprétation.</p>")
-            else:
-                parties.append("<p>Some rows are written “A20 MTL-QC*” in the source table. The asterisk is marked * in the source table. It is kept as written, with no further reading.</p>")
-        froid = _paragraphe_froid(st, lang)
-        if froid:
-            parties.append("<p>%s</p>" % froid)
-        if st["ecarts"]:
-            items = "\n".join(_li_ecart(r, lang) for r in st["ecarts"])
-            moyenne = ""
-            if st["n_ecart"] >= 2:
-                if lang == "fr":
-                    moyenne = ("<p>Moyenne de ces %d écarts, pour le trajet « %s » seulement : %s %%. "
-                               "Les températures de ces essais ne sont pas les mêmes. Ce n'est pas le même véhicule mesuré deux fois.</p>") % (
-                        st["n_ecart"], esc(nom), esc(_signe(st["ecart"], lang)))
-                else:
-                    moyenne = ("<p>Mean of these %d gaps, for the route “%s” only: %s%%. "
-                               "These runs were not at the same temperature. This is not the same vehicle measured twice.</p>") % (
-                        st["n_ecart"], esc(nom), esc(_signe(st["ecart"], lang)))
-            parties.append("<ul>\n%s\n</ul>\n%s" % (items, moyenne))
-        blocs.append("<h3>%s</h3>\n%s" % (esc(nom), "\n".join(parties)))
-    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
-    moy = _moyenne(tous)
-    if lang == "fr":
-        melange = ("<h3>Tous les trajets confondus</h3>\n<p>%d essais ont une cote Route appariée. "
-                   "La moyenne de ces écarts est de %s %%. Cette moyenne mélange les trajets et les températures. "
-                   "Elle ne remplace pas les moyennes par trajet. La Fiat hors série n'y est pas.</p>") % (len(tous), esc(_signe(moy, lang)))
-        affichee = ("<h3>Consommation affichée</h3>\n<p>Le fichier n'inscrit la consommation du tableau de bord pour aucun essai. "
-                    "L'écart avec cette valeur n'est pas calculé.</p>")
-        leaf = next(r for r in lignes if r["autonomie_pdm"])
-        pdm = ("<h3>Autonomie PdM</h3>\n<p>L'autonomie PdM est calculée seulement quand une source cite la capacité utile. "
-               "Nissan indique 75 kWh sous l'intitulé « Usage/Net Battery Capacity » pour la LEAF SV+ 2026 "
-               "(<a href=\"%s\">fiche du constructeur</a>). "
-               "À %s kWh/100 km, l'autonomie PdM est de %s km. L'essai s'est fait à %s °C. "
-               "Le guide de RNCan estime %s km pour ce modèle, sur une charge complète. "
-               "Pour les autres essais, le fichier donne une capacité en kWh sans dire si elle est utile ou brute. "
-               "L'autonomie PdM reste vide.</p>") % (
-            esc(leaf["url_utile"]), esc(_fmt_lang(leaf["conso_d"], lang)), esc(_fmt_lang(leaf["autonomie_pdm_d"], lang)),
-            esc(_fmt_lang(leaf["temp_d"], lang)), esc(_fmt_lang(Decimal(leaf["autonomie_rncan"]), lang)))
-    else:
-        melange = ("<h3>All routes combined</h3>\n<p>%d runs have a matched highway rating. "
-                   "The mean of these gaps is %s%%. This mean mixes routes and temperatures. "
-                   "It does not replace the per-route means. The Fiat, outside the series, is not included.</p>") % (len(tous), esc(_signe(moy, lang)))
-        affichee = ("<h3>Displayed consumption</h3>\n<p>The file does not record the onboard displayed consumption for any run. "
-                    "The gap against that value is not calculated.</p>")
-        leaf = next(r for r in lignes if r["autonomie_pdm"])
-        fiat = next(r for r in lignes if r["hors_serie"])
-        fiat_html = ("<h3>Outside the series</h3>\n<p>The 2025 Fiat 500e is shown apart: normalized time %s, temperature %s °C, "
-                     "consumption %s kWh/100 km. That consumption is approximate. It is left out of every average, "
-                     "and no gap is calculated from it. Its route is written %s.</p>") % (
-            esc(_temps_prose(fiat["temps"])), esc(_fmt_lang(fiat["temp_d"], lang)), esc(fiat["conso"]), esc(fiat["trajet"]))
-        pdm = ("<h3>PdM range</h3>\n<p>PdM range is calculated only when a source cites usable capacity. "
-               "Nissan lists 75 kWh as “Usage/Net Battery Capacity” for the 2026 LEAF SV+ "
-               "(<a href=\"%s\">manufacturer specifications</a>). "
-               "At %s kWh/100 km, PdM range is %s km. The run was at %s °C. "
-               "The NRCan guide estimates %s km for this model, on a full charge. "
-               "For the other runs, the file gives a kWh capacity without saying whether it is usable or gross. "
-               "PdM range is left blank.</p>") % (
-            esc(leaf["url_utile"]), esc(_fmt_lang(leaf["conso_d"], lang)), esc(_fmt_lang(leaf["autonomie_pdm_d"], lang)),
-            esc(_fmt_lang(leaf["temp_d"], lang)), esc(_fmt_lang(Decimal(leaf["autonomie_rncan"]), lang)))
-    if lang == "fr":
-        fiat = next(r for r in lignes if r["hors_serie"])
-        fiat_html = ("<h3>Hors série</h3>\n<p>La Fiat 500e 2025 est affichée à part : temps normalisé %s, température %s °C, "
-                     "consommation %s kWh/100 km. Cette consommation est approximative. Elle n'entre dans aucune moyenne, "
-                     "et aucun écart n'est calculé à partir d'elle. Son trajet est écrit %s.</p>") % (
-            esc(_temps_prose(fiat["temps"])), esc(_fmt_lang(fiat["temp_d"], lang)), esc(fiat["conso"]), esc(fiat["trajet"]))
-    return "\n".join(blocs) + "\n" + melange + "\n" + affichee + "\n" + fiat_html + "\n" + pdm
-
-
-def _compte_trajets(lignes):
-    ordre, comptes = [], {}
-    for r in lignes:
-        if r["trajet"] not in comptes:
-            ordre.append(r["trajet"])
-            comptes[r["trajet"]] = 0
-        comptes[r["trajet"]] += 1
-    return [(nom, comptes[nom]) for nom in ordre]
-
-
-def methode(lignes, lang):
-    items = []
-    for nom, n in _compte_trajets(lignes):
-        items.append("<li>%s : %d</li>" % (esc(nom), n) if lang == "fr" else "<li>%s: %d</li>" % (esc(nom), n))
-    liste = "<ul>\n%s\n</ul>" % "\n".join(items)
-    if lang == "fr":
-        return """<div class="boite">
-<p>Le temps normalisé additionne la conduite et les recharges. Les pauses sont retranchées. Le chronomètre s'arrête au jalon de 500 km.</p>
-<p>Le libellé <strong>A20 MTL-QC</strong> est l'aller-retour LaSalle–Lévis par l'autoroute 20 : départ tôt le matin, 110 km/h, bornes du Québec. C'est le format décrit sur la <a href="/methodologie/">page méthodologie</a>. Quand le tableau source écrit « A20 MTL-QC* », l'astérisque est conservé tel quel. Il est marqué * dans le tableau source, sans autre interprétation.</p>
-<p>Les autres libellés sont recopiés tels qu'ils sont écrits. Le tableau ne donne pas, pour eux, de vitesse cible ni de point de départ. On ne les complète pas.</p>
-<p>La Fiat 500e 2025 est hors série. Sa consommation est notée approximative. Elle n'entre dans aucune moyenne, et aucun écart n'est calculé à partir d'elle.</p>
-%s
-<p>Écart (%%) = (consommation mesurée moins cote Route) divisé par la cote Route, fois 100. Un écart positif veut dire que l'essai a consommé plus que la cote Route.</p>
-<p>Autonomie PdM (km) = capacité utile (kWh) divisée par la consommation mesurée (kWh/100 km), fois 100. On ne la calcule que si une source dit la capacité utile ou nette. Ce n'est pas une cote officielle.</p>
-<p>La cote Route de RNCan mélange l'autoroute et la route rurale. L'autonomie du guide est une distance estimée sur une charge complète. Les deux ne décrivent pas le même essai. Chaque essai est un seul trajet, dans les conditions du jour. La colonne Saison désigne les pneus, pas la température.</p>
-</div>""" % liste
-    return """<div class="boite">
-<p>Normalized time adds driving and charging. Breaks are subtracted. The clock stops at the 500 km mark.</p>
-<p>The label <strong>A20 MTL-QC</strong> is the LaSalle–Lévis round trip on Highway 20: an early-morning start, 110 km/h, and Quebec's chargers. That format is described on the <a href="/en/methodology/">methodology page</a>. Where the source table writes “A20 MTL-QC*”, the asterisk is kept as written. It is marked * in the source table, with no further reading.</p>
-<p>The other labels are copied as written. For those labels, the table does not give a target speed or a starting point. We do not fill them in.</p>
-<p>The 2025 Fiat 500e is outside the series. Its consumption is marked approximate. It is left out of every average, and no gap is calculated from it.</p>
-%s
-<p>Gap (%%) = (measured consumption minus the highway rating) divided by the highway rating, times 100. A positive gap means the run used more energy than the highway rating.</p>
-<p>PdM range (km) = usable capacity (kWh) divided by measured consumption (kWh/100 km), times 100. We calculate it only when a source calls the capacity usable or net. It is not an official rating.</p>
-<p>NRCan's highway rating mixes open highway and rural driving. The guide's range is an estimated distance on a full charge. The two do not describe the same test. Each run is a single trip, in that day's conditions. The Season column is the tires, not the temperature.</p>
-</div>""" % liste
-
-
-def _cellule(texte, numerique=False):
-    classe = ' class="num"' if numerique else ""
-    return "<td%s>%s</td>" % (classe, esc(texte) if texte != "" else "")
+def graphique(lignes, lang):
+    """Nuage de points : température (x) et écart avec la cote Route (y)."""
+    comp = comparables(lignes)
+    W, H = 760, 380
+    gauche, droite, haut, bas = 64, 20, 18, 56
+    x0, x1 = -20, 25
+    y0, y1 = -20, 50
+    def X(t):
+        return gauche + (float(t) - x0) / (x1 - x0) * (W - gauche - droite)
+    def Y(e):
+        return haut + (y1 - float(e)) / (y1 - y0) * (H - haut - bas)
+    out = ['<svg class="nuage" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (
+        W, H, esc("Écart avec la cote Route de RNCan selon la température" if lang == "fr"
+                  else "Gap versus the NRCan highway rating by temperature"))]
+    for e in range(-20, 51, 10):
+        classe = "zero" if e == 0 else "grille"
+        out.append('<line class="%s" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>' % (classe, gauche, W - droite, Y(e), Y(e)))
+        etiq = _moins("%+d" % e if e else "0")
+        out.append('<text class="ax" x="%d" y="%.1f" text-anchor="end">%s</text>' % (gauche - 10, Y(e) + 4, etiq))
+    for t in range(-20, 26, 5):
+        out.append('<text class="ax" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (X(t), H - bas + 22, _moins(str(t))))
+    out.append('<line class="grille" x1="%.1f" x2="%.1f" y1="%d" y2="%d"/>' % (X(0), X(0), haut, H - bas))
+    zero_lib = "= cote RNCan" if lang == "fr" else "= NRCan rating"
+    out.append('<text class="ax zl" x="%d" y="%.1f" text-anchor="end">%s</text>' % (W - droite, Y(0) - 8, esc(zero_lib)))
+    out.append('<text class="ax" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (
+        (gauche + W - droite) / 2, H - 8, "Température (°C)" if lang == "fr" else "Temperature (°C)"))
+    for r in comp:
+        cls = "pt froid" if r["temp_d"] <= 0 else ("pt frais" if r["temp_d"] <= 10 else "pt doux")
+        nom = "%s %s, %s °C : %s %%" % (r["constructeur"], r["modele"], _fmt_lang(r["temp_d"], lang), _signe(r["ecart_route_d"], lang))
+        out.append('<circle class="%s" cx="%.1f" cy="%.1f" r="7"><title>%s</title></circle>' % (cls, X(r["temp_d"]), Y(r["ecart_route_d"]), esc(_moins(nom))))
+    out.append("</svg>")
+    return "\n".join(out)
 
 
 def tableau(lignes, lang):
     if lang == "fr":
-        titres = ["Véhicule", "Année", "Date", "Trajet", "Pneus", "Temp. (°C)", "Temps",
-                  "Conso", "Conso affichée", "Écart affichée (%)", "Cote Route", "Écart Route (%)",
-                  "Autonomie RNCan (km)", "Autonomie PdM (km)", "Recharges", "Pmax (kW)", "Lien"]
-        legende = "Essais du Défi 500 km. Une cellule vide n'est pas au fichier. S/O est écrit tel quel."
+        titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart"]
+        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km."
     else:
-        titres = ["Vehicle", "Year", "Date", "Route", "Tires", "Temp. (°C)", "Time",
-                  "Consumption", "Displayed", "Displayed gap (%)", "Highway rating", "Highway gap (%)",
-                  "NRCan range (km)", "PdM range (km)", "Charging stops", "Peak kW", "Link"]
-        legende = "500 km Challenge runs. An empty cell is not in the file. N/A is kept as written when the file says S/O."
-    entete = "".join("<th scope=\"col\">%s</th>" % esc(t) for t in titres)
+        titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap"]
+        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km."
+    entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
-    for r in lignes:
-        liens = []
+    for r in comparables(lignes):
+        nom = _veh(r)
         if r["lien_fiche"]:
             href = "/en/results/%s/" % r["slug"] if lang == "en" else r["lien_fiche"]
-            lib = "Fiche" if lang == "fr" else "Run page"
-            liens.append('<a href="%s">%s</a>' % (esc(href), lib))
-        if r["lien_article"]:
-            href = r["lien_article"].replace("/blog/", "/en/blog/") if lang == "en" else r["lien_article"]
-            lib = "Article" if lang == "fr" else "Article"
-            liens.append('<a href="%s">%s</a>' % (esc(href), lib))
-        if r["lien_video"]:
-            lib = "Vidéo" if lang == "fr" else "Video"
-            liens.append('<a href="%s">%s</a>' % (esc(r["lien_video"]), lib))
-        temp = _fmt_lang(r["temp_d"], lang) if r["temp_d"] is not None else ""
-        if r["temp_min"]:
-            mini = _fmt_lang(Decimal(r["temp_min"]), lang)
-            temp = "%s (min. %s)" % (temp, mini) if lang == "fr" else "%s (min. %s)" % (temp, mini)
-        cote = _fmt_lang(Decimal(r["cote_route"]), lang) if r["cote_route"] else ""
-        if r["modele_rncan"]:
-            cote = "%s <small>%s</small>" % (cote, esc(r["modele_rncan"])) if cote else ""
-        auton = _fmt_lang(Decimal(r["autonomie_rncan"]), lang) if r["autonomie_rncan"] else ""
-        if r["autonomies_distinctes"] and not r["autonomie_rncan"]:
-            vals = ", ".join(_fmt_lang(Decimal(v), lang) for v in r["autonomies_distinctes"])
-            auton = ("<small>%s km au guide, selon la ligne</small>" % esc(vals)) if lang == "fr" else (
-                "<small>%s km in the guide, depending on the row</small>" % esc(vals))
-        pdm = _fmt_lang(r["autonomie_pdm_d"], lang) if r["autonomie_pdm_d"] is not None else ""
-        cellules = [
-            "<th scope=\"row\">%s</th>" % _veh(r),
-            _cellule(r["annee"]),
-            _cellule(r["date"]),
-            _cellule(r["trajet"]),
-            _cellule(r["saison"]),
-            _cellule(temp, True),
-            _cellule(r["temps"], True),
-            _cellule(_fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"], True),
-            _cellule(""),
-            _cellule(""),
-            "<td class=\"num\">%s</td>" % cote,
-            _cellule(_signe(r["ecart_route_d"], lang) if r["ecart_route_d"] is not None else "", True),
-            "<td class=\"num\">%s</td>" % auton,
-            _cellule(pdm, True),
-            _cellule(r["recharges"], True),
-            _cellule("S/O" if r["pmax"] == "S/O" and lang == "fr" else ("N/A" if r["pmax"] == "S/O" else r["pmax"]), True),
-            "<td>%s</td>" % (" · ".join(liens)),
-        ]
-        corps.append("<tr>%s</tr>" % "".join(cellules))
+            nom = '<a href="%s">%s</a>' % (esc(href), nom)
+        ecart = _moins(_signe(r["ecart_route_d"], lang)) + (" %" if lang == "fr" else "%")
+        classe = "plus" if r["ecart_route_d"] > 0 else "moins"
+        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td></tr>' % (
+            nom, esc(_moins(_fmt_lang(r["temp_d"], lang))), esc(_fmt_lang(r["conso_d"], lang)),
+            esc(_fmt_lang(r["cote_route_d"], lang)), classe, esc(ecart)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -874,141 +702,135 @@ def tableau(lignes, lang):
 
 CSS = """
 <style>
-.article.donnees .boite{border:1px solid var(--line);background:var(--bg-2);border-radius:18px;padding:18px 22px;margin:18px 0 8px}
-.article.donnees .boite p:last-child{margin-bottom:0}
+.article.donnees{max-width:900px}
+.article.donnees .lede{font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);margin:14px 0 0;max-width:46em}
+.article.donnees .lede b{color:var(--text)}
+.article.donnees .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 8px}
+.article.donnees .stat{border:1px solid var(--line);background:var(--bg-2);border-radius:18px;padding:20px 22px}
+.article.donnees .stat .t{font:700 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.article.donnees .stat .n{display:block;font:400 clamp(44px,7vw,70px)/1 var(--display);margin:10px 0 6px}
+.article.donnees .stat .s{font-size:14px;color:var(--muted)}
+.article.donnees .stat.froid .n{color:var(--teal)}
+.article.donnees .stat.frais .n{color:var(--accent-text)}
+.article.donnees .stat.doux .n{color:var(--text)}
+.article.donnees h2{margin-top:1.8em}
+.article.donnees svg.nuage{width:100%;height:auto;display:block;margin:14px 0 6px}
+.article.donnees .nuage text.ax{font:12px var(--mono);fill:var(--muted)}
+.article.donnees .nuage text.zl{fill:var(--accent-text)}
+.article.donnees .nuage line.grille{stroke:var(--line);stroke-width:1}
+.article.donnees .nuage line.zero{stroke:var(--accent-text);stroke-width:1.5;stroke-dasharray:5 5}
+.article.donnees .nuage .pt{stroke:var(--bg);stroke-width:2}
+.article.donnees .nuage .pt.froid{fill:var(--teal)}
+.article.donnees .nuage .pt.frais{fill:var(--yellow)}
+.article.donnees .nuage .pt.doux{fill:var(--text)}
 .article.donnees .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin:16px 0}
-.article.donnees table.essais{display:table;width:max-content;min-width:100%;border-collapse:collapse;margin:0}
-.article.donnees table.essais th,.article.donnees table.essais td{white-space:nowrap;padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.article.donnees table.essais td.num{text-align:right;font-family:var(--mono);font-size:14px}
-.article.donnees table.essais small{display:block;max-width:16em;white-space:normal;color:var(--muted);font-size:12px;font-family:var(--body)}
-.article.donnees h3{font-size:22px;margin-top:1.4em}
+.article.donnees table.essais{display:table;width:100%;min-width:560px;border-collapse:collapse;margin:0}
+.article.donnees table.essais caption{caption-side:top;text-align:left;padding:12px 14px;color:var(--muted);font-size:14px}
+.article.donnees table.essais th,.article.donnees table.essais td{padding:9px 14px;border-top:1px solid var(--line);text-align:left}
+.article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
+.article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais tbody th{min-width:12em;font-weight:600}
+.article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
+.article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+@media(max-width:640px){.article.donnees .trio{grid-template-columns:1fr}}
 </style>
-"""
-
-JS = """
-<script>
-(function(){
-  var table = document.querySelector(".donnees table.essais");
-  if (!table) return;
-  var ths = table.querySelectorAll("thead th");
-  ths.forEach(function(th, i){
-    th.tabIndex = 0;
-    th.style.cursor = "pointer";
-    function trier(){
-      var desc = th.getAttribute("aria-sort") === "ascending";
-      ths.forEach(function(x){ x.removeAttribute("aria-sort"); });
-      th.setAttribute("aria-sort", desc ? "descending" : "ascending");
-      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
-      rows.sort(function(a, b){
-        var ta = a.cells[i].textContent.trim(), tb = b.cells[i].textContent.trim();
-        var na = parseFloat(ta.replace(",", ".").replace("+", ""));
-        var nb = parseFloat(tb.replace(",", ".").replace("+", ""));
-        var videA = ta === "", videB = tb === "";
-        if (videA || videB) return videA - videB;
-        var c = (!isNaN(na) && !isNaN(nb)) ? na - nb : ta.localeCompare(tb, "fr");
-        return desc ? -c : c;
-      });
-      rows.forEach(function(r){ table.tBodies[0].appendChild(r); });
-    }
-    th.addEventListener("click", trier);
-    th.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trier(); } });
-  });
-})();
-</script>
 """
 
 
 def contenu(lignes, lang):
-    n = len(lignes)
+    comp = comparables(lignes)
+    n = len(comp)
+    moyenne = _moyenne([r["ecart_route_d"] for r in comp])
+    froid, frais, doux = plages(lignes)
     csv_href = "/en/data/500-km-challenge.csv" if lang == "en" else "/donnees/defi-500-km.csv"
     accueil = "/en/" if lang == "en" else "/"
-    nom_accueil = "Home" if lang == "en" else "Accueil"
     if lang == "fr":
-        titre = "Autonomie réelle des véhicules électriques : les mesures du Défi 500 km"
-        ouverture = ("Cette page reprend les %d lignes du tableau officiel du Défi 500 km : "
-                     "17 essais sur d'autres trajets, 25 essais sur la boucle A20 MTL-QC, "
-                     "et la Fiat 500e 2025 hors série. "
-                     "Les dates d'essai n'y sont pas. On ne les ajoute pas. "
-                     "Une cellule vide veut dire que la valeur n'est pas au tableau.") % n
-        h_methode = "Méthode"
-        h_constats = "Ce que les essais montrent"
-        h_tableau = "Tous les essais"
-        intro_tableau = ("Les lignes suivent l'ordre du tableau officiel. On peut trier une colonne en cliquant son titre. "
-                         "Sans script, toutes les lignes restent là. S/O est la marque du tableau quand la recharge ne s'applique pas.")
-        h_courbes = "Courbes de recharge"
-        courbes = ("Le fichier ne contient pas de courbe de recharge, c'est-à-dire une suite de puissances selon le niveau de charge. "
-                   "Cette page n'en publie pas.")
-        h_sources = "Sources"
-        source_fichier = "Tableau officiel, fichier CSV"
-        source_nrcan = ("Cotes de <a href=\"%s\">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) » et colonne « Autonomie (km) ». "
-                        "Le guide appelle l'autonomie la distance estimée sur une batterie pleine. "
-                        "Les cotes du guide sont reprises sous la Licence du gouvernement ouvert.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
-        telechargement = "Télécharger le CSV"
-        lib_resultats = "Tableau des résultats"
-        resultats_href = "/resultats/"
+        nom_accueil = "Accueil"
+        eyebrow = "Défi 500 km"
+        h1 = "Nos mesures face à la cote de RNCan"
+        lede = ("On a comparé ce qu'on a mesuré sur la route à la cote Route de Ressources naturelles Canada. "
+                "En moyenne, nos essais consomment <b>%s de plus</b> que la cote. "
+                "Mais l'écart dépend surtout de la température.") % _pct(moyenne, lang, signe=False)
+        etiquettes = {"froid": "0 °C ou moins", "frais": "1 à 10 °C", "doux": "Plus de 10 °C"}
+        sous = "écart moyen · %d essais"
+        h_nuage = "Un essai, un point"
+        intro_nuage = ("Plus il fait froid, plus on s'éloigne de la cote. La ligne pointillée, c'est la cote RNCan : "
+                       "au-dessus, on a consommé plus qu'elle ; en dessous, moins.")
+        h_tab = "Les %d essais" % n
+        lire = ("Écart = (consommation mesurée − cote Route) ÷ cote Route. Un écart positif veut dire qu'on a consommé plus que la cote. "
+                "Chaque essai est un seul trajet, dans les conditions du jour. "
+                "On ne garde ici que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
+                "%d essais sur %d. La Fiat 500e 2025, hors série, n'en fait pas partie.") % (n, len(lignes))
+        source = ('Cotes : <a href="%s">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) », '
+                  "reprises sous la Licence du gouvernement ouvert. "
+                  "La cote Route de RNCan mélange l'autoroute et la route rurale.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
+        b_res, href_res = "Tous les résultats", "/resultats/"
+        b_meth, href_meth = "Notre méthode", "/methodologie/"
+        b_csv = "Télécharger le CSV"
     else:
-        titre = "Real-world electric vehicle range: 500 km Challenge measurements"
-        ouverture = ("This page repeats the %d rows of the official 500 km Challenge table: "
-                     "17 runs on other routes, 25 runs on the A20 MTL-QC loop, "
-                     "and the 2025 Fiat 500e outside the series. "
-                     "Test dates are not in the table. We do not add them. "
-                     "An empty cell means the value is not in the table.") % n
-        h_methode = "Method"
-        h_constats = "What the runs show"
-        h_tableau = "Every run"
-        intro_tableau = ("The rows follow the order of the official table. Click a heading to sort. "
-                         "Without the script, every row is still there. S/O in the table is shown as N/A when charging does not apply.")
-        h_courbes = "Charging curves"
-        courbes = ("The file does not contain charging curves, meaning a series of power readings against state of charge. "
-                   "This page does not publish any.")
-        h_sources = "Sources"
-        source_fichier = "Official table, CSV file"
-        source_nrcan = ("<a href=\"%s\">Natural Resources Canada</a> ratings, %s, “Route (kWh/100 km)” column and “Autonomie (km)” column. "
-                        "The guide's range is the estimated distance on a full battery. "
-                        "The guide's ratings are reused under the Open Government Licence.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
-        telechargement = "Download the CSV"
-        lib_resultats = "Results table"
-        resultats_href = "/en/results/"
+        nom_accueil = "Home"
+        eyebrow = "500 km Challenge"
+        h1 = "Our measurements versus the NRCan rating"
+        lede = ("We compared what we measured on the road with the Natural Resources Canada highway rating. "
+                "On average, our runs use <b>%s more</b> than the rating. "
+                "But the gap depends mostly on temperature.") % _pct(moyenne, lang, signe=False)
+        etiquettes = {"froid": "0 °C or below", "frais": "1 to 10 °C", "doux": "Above 10 °C"}
+        sous = "average gap · %d runs"
+        h_nuage = "One run, one dot"
+        intro_nuage = ("The colder it gets, the further we drift from the rating. The dashed line is the NRCan rating: "
+                       "above it, we used more than the rating; below it, less.")
+        h_tab = "The %d runs" % n
+        lire = ("Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. "
+                "Each run is a single trip, in the conditions of the day. "
+                "Only runs whose model, year and trim match a row of the NRCan guide are kept here: "
+                "%d of %d runs. The 2025 Fiat 500e, outside the series, is not part of it.") % (n, len(lignes))
+        source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
+                  "reused under the Open Government Licence. "
+                  "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
+        b_res, href_res = "All results", "/en/results/"
+        b_meth, href_meth = "Our method", "/en/methodology/"
+        b_csv = "Download the CSV"
+    cartes = "".join(
+        '<div class="stat %s"><span class="t">%s</span><span class="n">%s</span><span class="s">%s</span></div>' % (
+            cle, esc(etiquettes[cle]), esc(_pct(moy, lang)), esc(sous % k))
+        for cle, k, moy in (froid, frais, doux))
     return CSS + """<main>
   <article class="wrap article donnees">
     <p><a href="%s">%s</a></p>
     <span class="eyebrow">%s</span>
     <h1>%s</h1>
-    <p>%s</p>
+    <p class="lede">%s</p>
+    <div class="trio">%s</div>
     <h2>%s</h2>
+    <p class="petit">%s</p>
     %s
     <h2>%s</h2>
     %s
-    <h2>%s</h2>
-    <p>%s</p>
-    <p><a class="btn btn-line" href="%s">%s</a></p>
-    %s
-    <h2>%s</h2>
-    <p>%s</p>
-    <h2>%s</h2>
-    <ul>
-      <li><a href="%s">%s</a></li>
-      <li>%s</li>
-      <li><a href="%s">%s</a></li>
-    </ul>
+    <p class="petit">%s</p>
+    <p class="petit">%s</p>
+    <div class="liens">
+      <a class="btn btn-yellow" href="%s">%s</a>
+      <a class="btn btn-line" href="%s">%s</a>
+      <a class="btn btn-line" href="%s">%s</a>
+    </div>
   </article>
 </main>
-%s""" % (
-        esc(accueil), esc(nom_accueil),
-        "500 km Challenge" if lang == "en" else "Défi 500 km",
-        esc(titre), ouverture,
-        esc(h_methode), methode(lignes, lang),
-        esc(h_constats), constats(lignes, lang),
-        esc(h_tableau), intro_tableau,
-        esc(csv_href), esc(telechargement),
-        tableau(lignes, lang),
-        esc(h_courbes), courbes,
-        esc(h_sources),
-        esc(csv_href), esc(source_fichier),
-        source_nrcan,
-        esc(resultats_href), esc(lib_resultats),
-        JS,
-    )
+""" % (
+        esc(accueil), esc(nom_accueil), esc(eyebrow), esc(h1), lede, cartes,
+        esc(h_nuage), esc(intro_nuage), graphique(lignes, lang),
+        esc(h_tab), tableau(lignes, lang), esc(lire), source,
+        esc(href_res), esc(b_res), esc(href_meth), esc(b_meth), esc(csv_href), esc(b_csv))
+
+
+def _compte_trajets(lignes):
+    ordre, comptes = [], {}
+    for r in lignes:
+        if r["trajet"] not in comptes:
+            ordre.append(r["trajet"])
+            comptes[r["trajet"]] = 0
+        comptes[r["trajet"]] += 1
+    return [(nom, comptes[nom]) for nom in ordre]
 
 
 def description(lang):
