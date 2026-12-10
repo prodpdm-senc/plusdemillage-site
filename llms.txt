@@ -30,6 +30,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.
 - [Méthodologie du Défi 500 km](https://plusdemillage.com/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %.
 - [500 km Challenge methodology](https://plusdemillage.com/en/methodology/)
+- [Mesures du Défi 500 km](https://plusdemillage.com/donnees/) : les essais du fichier, avec le trajet, la température, la consommation et l'écart avec la cote Route de RNCan. CSV téléchargeable.
+- [500 km Challenge measurements](https://plusdemillage.com/en/data/)
 
 ## Pages
 
