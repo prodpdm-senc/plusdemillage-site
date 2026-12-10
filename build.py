@@ -6,6 +6,7 @@
 - Version anglaise : posts/en/ (mêmes noms de fichiers), i18n/accueil_en.json (textes de l'accueil)
   et i18n/videos_en.json (titres de vidéos), publiées dans en/
 - Fil « Derniers articles » de l'accueil et lien « Blogue » du menu
+- Page « À propos » (/a-propos/ et /en/about/)
 - Page « Méthodologie du Défi 500 km » (/methodologie/ et /en/methodology/)
 - Fiche par essai du Défi 500 km (/resultats/<slug>/ et /en/results/<slug>/)
 - Flux RSS du blogue (/feed.xml et /en/feed.xml)
@@ -47,6 +48,8 @@ MOIS_EN = ["January", "February", "March", "April", "May", "June", "July",
 SITE = "https://plusdemillage.com"
 # Date de publication de la page méthodologie (stable d'une construction à l'autre).
 DATE_METHODE = date(2026, 12, 3)
+# Date de publication de la page À propos.
+DATE_APROPOS = date(2026, 12, 10)
 
 # Textes de l'interface par langue (le contenu de l'accueil anglais vient de i18n/accueil_en.json)
 UI = {
@@ -300,35 +303,66 @@ IMAGE_EQUIPE_H = 524
 ID_ORG = SITE + "/#organization"
 ID_ALEX = SITE + "/#alexandre-gosselin"
 ID_GABRIEL = SITE + "/#gabriel-cyr"
-# Chaîne YouTube (forme vérifiée) et les autres profils déjà liés dans le site.
+# Chaîne YouTube, site, simulateur, et les autres profils déjà liés dans le site.
+# Aucun Q-id Wikidata de l'organisation n'est donné dans les sources : on n'en invente pas.
 SAME_AS = [
     "https://www.youtube.com/@plusdemillage",
+    SITE + "/",
+    "https://simulateur.plusdemillage.com",
     "https://www.instagram.com/plusdemillage/",
     "https://x.com/charlesalexg",
 ]
-# Profils vérifiés d'Alexandre Gosselin. Aucun profil équivalent n'est publié pour Gabriel Cyr.
+# Profils d'Alexandre Gosselin. Aucun sameAs pour Gabriel Cyr : son Wikidata, s'il existe,
+# n'est pas dans les sources, et son LinkedIn n'a pas été validé.
 SAME_AS_ALEX = [
     "https://www.wikidata.org/wiki/Q141630776",
     "https://ecoloauto.com/author/alexandre-gosselin/",
     "https://motorillustrated.com/author/alexandre-gosselin/",
+    "https://www.linkedin.com/in/alexandre-gosselin-ing-9124759a/",
 ]
+URL_ALEX = SITE + "/a-propos/#alexandre-gosselin"
+URL_GABRIEL = SITE + "/a-propos/#gabriel-cyr"
 PERSONNES = {
     "fr": {
-        "alex_job": "Cofondateur et journaliste automobile",
+        "alex_job": "Cofondateur, ingénieur mécanique, animateur et producteur exécutif",
         "alex_desc": (
-            "Cofondateur de Plus de Millage, essayeur de véhicules électriques au Québec "
-            "et membre de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ)."
+            "Cofondateur de Plus de Millage. Ingénieur mécanique, il anime les essais "
+            "et en est le producteur exécutif. Il signe aussi des articles pour Ecoloauto "
+            "et Motor Illustrated, et fait partie de l'équipe de rédaction de L'Annuel "
+            "de l'automobile 2027 (fiches techniques VÉ)."
         ),
-        "gabriel_job": "Cofondateur, ingénieur (ing.)",
+        "gabriel_job": "Cofondateur, ingénieur mécanique et coanimateur",
+        "gabriel_desc": (
+            "Cofondateur de Plus de Millage. Ingénieur mécanique, il coanime la chaîne "
+            "et participe aux essais et aux vidéos explicatives."
+        ),
     },
     "en": {
-        "alex_job": "Co-founder and Automotive Journalist",
+        "alex_job": "Co-founder, mechanical engineer, host and executive producer",
         "alex_desc": (
-            "Co-founder of Plus de Millage, electric-vehicle tester in Quebec and member of "
-            "the L'Annuel de l'automobile 2027 editorial team (EV specification sheets)."
+            "Co-founder of Plus de Millage. A mechanical engineer, he hosts the road tests "
+            "and is the executive producer. He also writes for Ecoloauto and Motor Illustrated, "
+            "and is a member of the L'Annuel de l'automobile 2027 editorial team (EV specification sheets)."
         ),
-        "gabriel_job": "Co-founder, Engineer (P.Eng.)",
+        "gabriel_job": "Co-founder, mechanical engineer and co-host",
+        "gabriel_desc": (
+            "Co-founder of Plus de Millage. A mechanical engineer, he co-hosts the channel "
+            "and takes part in the tests and the explainer videos."
+        ),
     },
+}
+DESC_ORG = {
+    "fr": (
+        "Média québécois d'essais de véhicules électriques et hybrides en conditions réelles. "
+        "Cofondé par les ingénieurs mécaniques Alexandre Gosselin et Gabriel Cyr. "
+        "Défi 500 km : aller-retour LaSalle–Lévis à 110 km/h. Consommation, recharge et autonomie en hiver."
+    ),
+    "en": (
+        "Quebec media for real-world electric and hybrid vehicle testing, "
+        "co-founded by mechanical engineers Alexandre Gosselin and Gabriel Cyr. "
+        "The 500 km Challenge is a LaSalle–Lévis round trip at 110 km/h. "
+        "Consumption, charging and winter range."
+    ),
 }
 EMAIL = "info@plusdemillage.com"
 SIMULATEUR = "https://simulateur.plusdemillage.com"
@@ -339,8 +373,8 @@ BALADO = "https://www.youtube.com/playlist?list=PLGt8UUiVi4yVIH0jVKUwIOBLZZPzzdh
 # (dossier servi par GitHub Pages, destination sur le site actuel)
 REDIRECTIONS_WIX = [
     ("contact", "/#contact"),
-    ("a-propos", "/#a-propos"),
-    ("à-propos", "/#a-propos"),
+    # L'ancienne adresse Wix accentuée. /a-propos/ est maintenant la vraie page.
+    ("à-propos", "/a-propos/"),
     ("courbes-de-recharge", "/resultats/"),
     ("dashboard-énergétique", "/#outils"),
     ("dashboard-energetique", "/#outils"),
@@ -358,16 +392,25 @@ def json_ld(graph):
     return '<script type="application/ld+json">%s</script>' % brut.replace("<", "\\u003c")
 
 
-def organisation():
+def organisation(lang="fr"):
     return {
-        "@type": "Organization",
+        "@type": ["NewsMediaOrganization", "Organization"],
         "@id": ID_ORG,
         "name": "Plus de Millage",
         "url": SITE + "/",
         "email": EMAIL,
-        "logo": SITE + "/favicon.ico",
+        "foundingDate": "2020",
+        "description": DESC_ORG[lang],
+        "inLanguage": "fr-CA",
+        "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Quebec" if lang == "en" else "Québec",
+            "addressCountry": "CA",
+        },
+        "logo": {"@type": "ImageObject", "url": SITE + "/favicon.ico"},
         "sameAs": SAME_AS,
         "founder": [{"@id": ID_ALEX}, {"@id": ID_GABRIEL}],
+        "mainEntityOfPage": SITE + ("/en/about/" if lang == "en" else "/a-propos/"),
     }
 
 
@@ -377,6 +420,7 @@ def personne_alex(lang):
         "@type": "Person",
         "@id": ID_ALEX,
         "name": "Alexandre Gosselin",
+        "url": URL_ALEX,
         "jobTitle": fiche["alex_job"],
         "description": fiche["alex_desc"],
         "worksFor": {"@id": ID_ORG},
@@ -385,11 +429,14 @@ def personne_alex(lang):
 
 
 def personne_gabriel(lang):
+    fiche = PERSONNES[lang]
     return {
         "@type": "Person",
         "@id": ID_GABRIEL,
         "name": "Gabriel Cyr",
-        "jobTitle": PERSONNES[lang]["gabriel_job"],
+        "url": URL_GABRIEL,
+        "jobTitle": fiche["gabriel_job"],
+        "description": fiche["gabriel_desc"],
         "worksFor": {"@id": ID_ORG},
     }
 
@@ -440,7 +487,7 @@ def poser_seo(page, lang, canon, og_type, graph, image=None, autre_langue=True):
     locale = "en_CA" if lang == "en" else "fr_CA"
     if image is None:
         image = {"url": SITE + IMAGE_EQUIPE, "width": IMAGE_EQUIPE_W, "height": IMAGE_EQUIPE_H,
-                 "alt": "Alex and Gabriel" if lang == "en" else "Alex et Gabriel"}
+                 "alt": "Alexandre Gosselin and Gabriel Cyr" if lang == "en" else "Alexandre Gosselin et Gabriel Cyr"}
     flux = SITE + ("/en/feed.xml" if lang == "en" else "/feed.xml")
     titre_flux = "Plus de Millage — Blog" if lang == "en" else "Plus de Millage — Blogue"
     lignes = [
@@ -482,7 +529,7 @@ def description_page(page):
 def graph_accueil(lang, description):
     url = url_accueil(lang)
     return [
-        organisation(),
+        organisation(lang),
         {
             "@type": "WebSite",
             "@id": url + "#website",
@@ -527,6 +574,8 @@ def graph_article(a, lang, url):
         noeud["image"] = image["url"]
     return [
         noeud,
+        organisation(lang),
+        *personnes(lang),
         fil_ariane([(nom_accueil(lang), url_accueil(lang)), (nom_blog, blog), (a["meta"]["titre"], url)]),
     ]
 
@@ -553,6 +602,8 @@ def ecrire_sitemap(articles, essais=None):
         entrees.append((SITE + "/resultats/%s/" % d["slug"], None))
         entrees.append((SITE + "/en/results/%s/" % d["slug"], None))
     entrees += [
+        (SITE + "/a-propos/", DATE_APROPOS.isoformat()),
+        (SITE + "/en/about/", DATE_APROPOS.isoformat()),
         (SITE + "/methodologie/", DATE_METHODE.isoformat()),
         (SITE + "/en/methodology/", DATE_METHODE.isoformat()),
         (SITE + "/confidentialite/", None),
@@ -595,19 +646,23 @@ def ecrire_llms(articles, essais=None):
 
 > Essais de véhicules électriques au Québec : consommation réelle, recharge et autonomie en hiver.
 
-Alex et Gabriel, ingénieurs de métier, animent Plus de Millage depuis 2020. La chaîne est consacrée à l’automobile et surtout à la transition vers les véhicules électrifiés. Le site est en français (Québec), avec une version anglaise.
+Alexandre Gosselin et Gabriel Cyr, ingénieurs mécaniques, animent Plus de Millage depuis 2020. Le média est consacré à l’automobile et surtout à la transition vers les véhicules électrifiés. Le site est en français (Québec), avec une version anglaise.
 
 Contact : %s
 
 ## Cofondateurs
 
-Alexandre Gosselin est cofondateur de Plus de Millage et journaliste automobile. Il essaie des véhicules électriques au Québec et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
+Alexandre Gosselin est cofondateur de Plus de Millage, ingénieur mécanique, animateur et producteur exécutif. Il essaie des véhicules électriques au Québec, signe des articles pour Ecoloauto et Motor Illustrated, et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
 
 - [Wikidata](%s)
 - [Ecoloauto](%s)
 - [Motor Illustrated](%s)
+- [LinkedIn](%s)
+- [Page À propos](%s/a-propos/#alexandre-gosselin)
 
-Gabriel Cyr est cofondateur et ingénieur (ing.).
+Gabriel Cyr est cofondateur, ingénieur mécanique (ing.) et coanimateur. Il coanime la chaîne et participe aux essais.
+
+- [Page À propos](%s/a-propos/#gabriel-cyr)
 
 ## Défi 500 km
 
@@ -624,6 +679,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 
 - [Accueil](%s/)
 - [English home](%s/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
+- [À propos](%s/a-propos/) : Alexandre Gosselin et Gabriel Cyr, ingénieurs mécaniques, cofondateurs.
+- [About](%s/en/about/) : Alexandre Gosselin and Gabriel Cyr, mechanical engineers and co-founders.
 - [Blogue](%s/blog/) : articles sur les véhicules électriques au Québec.
 - [Blog](%s/en/blog/)
 - [Flux RSS du blogue](%s/feed.xml)
@@ -655,9 +712,9 @@ Une fiche par essai du tableau. Les chiffres sont ceux du fichier de résultats.
 One page per run in the results table. The figures are those of the results file.
 
 %s
-""" % (EMAIL, SAME_AS_ALEX[0], SAME_AS_ALEX[1], SAME_AS_ALEX[2],
-       SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
-       SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
+""" % (EMAIL, SAME_AS_ALEX[0], SAME_AS_ALEX[1], SAME_AS_ALEX[2], SAME_AS_ALEX[3],
+       SITE, SITE, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
+       SITE, SITE, SITE, SITE, SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
     (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
 
 
@@ -922,7 +979,7 @@ def graph_methodologie(lang, url, t):
     }
     return [
         article,
-        organisation(),
+        organisation(lang),
         *personnes(lang),
         fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["h1"], url)]),
         faq,
@@ -1091,9 +1148,39 @@ def construire_blogue(lang, articles, slugs_autre, index_html):
 
 # ---------------------------------------------------------------- pages fixes
 PAGES_FIXES = [  # (langue, source Markdown, dossier de sortie, adresse de la jumelle)
+    ("fr", "pages/a-propos.md", "a-propos", "/en/about/"),
+    ("en", "pages/en/about.md", "en/about", "/a-propos/"),
     ("fr", "pages/confidentialite.md", "confidentialite", "/en/privacy/"),
     ("en", "pages/en/privacy.md", "en/privacy", "/confidentialite/"),
 ]
+# Titre du document, distinct du h1, pour la page À propos.
+SEO_APROPOS = {
+    "pages/a-propos.md": "À propos | Plus de Millage, essais de VÉ par deux ingénieurs",
+    "pages/en/about.md": "About | Plus de Millage, EV tests by two engineers",
+}
+
+
+def graph_apropos(lang, url, titre, description):
+    """Page À propos : l'organisation et ses deux cofondateurs, reliés par @id."""
+    nom_fil = "About" if lang == "en" else "À propos"
+    page = {
+        "@type": "AboutPage",
+        "@id": url + "#webpage",
+        "url": url,
+        "name": titre,
+        "description": description,
+        "inLanguage": "en" if lang == "en" else "fr-CA",
+        "isPartOf": {"@id": url_accueil(lang) + "#website"},
+        "about": {"@id": ID_ORG},
+        "mainEntity": {"@id": ID_ORG},
+        "publisher": {"@id": ID_ORG},
+    }
+    return [
+        page,
+        organisation(lang),
+        *personnes(lang),
+        fil_ariane([(nom_accueil(lang), url_accueil(lang)), (nom_fil, url)]),
+    ]
 
 
 def construire_pages_fixes(index_par_langue):
@@ -1102,16 +1189,25 @@ def construire_pages_fixes(index_par_langue):
         if not chemin.exists():
             continue
         p = lire_article(chemin)
-        corps = markdown.markdown(p["corps"], extensions=["extra", "sane_lists"])
+        extensions = ["extra", "sane_lists"]
+        if source in SEO_APROPOS:
+            extensions.append("toc")  # ajoute un id aux intertitres (ancres des personnes)
+        corps = markdown.markdown(p["corps"], extensions=extensions)
         notes = '<p class="notice">%s</p>' % UI[lang]["trad"].replace("article", "page") if oui(p["meta"].get("traduit_par_ia")) else ""
         contenu = ('<main>\n  <article class="wrap article">\n    <h1>%s</h1>\n    %s\n    %s\n  </article>\n</main>'
                    % (esc(p["meta"]["titre"]), notes, corps))
         moi = "/" + sortie + "/"
         alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
         url = SITE + moi
-        page = gabarit_page(index_par_langue[lang], p["meta"]["titre"] + " | Plus de Millage",
+        if source in SEO_APROPOS:
+            titre_doc = SEO_APROPOS[source]
+            graph = graph_apropos(lang, url, p["meta"]["titre"], p["meta"].get("resume", ""))
+        else:
+            titre_doc = p["meta"]["titre"] + " | Plus de Millage"
+            graph = graph_fil(lang, p["meta"]["titre"], url)
+        page = gabarit_page(index_par_langue[lang], titre_doc,
                             p["meta"].get("resume", ""), lang, 1 + sortie.count("/") - (1 if lang == "en" else 0), contenu, jumelle, alt,
-                            url, graph_fil(lang, p["meta"]["titre"], url))
+                            url, graph)
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
@@ -1167,7 +1263,7 @@ def graph_fiche(lang, url, essai):
     }
     return [
         article,
-        organisation(),
+        organisation(lang),
         *personnes(lang),
         fil_ariane([(nom_accueil(lang), url_accueil(lang)), (t["titre"], index), (nom, url)]),
     ]
@@ -1400,6 +1496,40 @@ def lier_simulateur_anglais():
             f.write_text(n, encoding="utf-8")
 
 
+def verifier_jsonld():
+    """Chaque JSON-LD doit s'analyser, et la page À propos doit nommer les deux cofondateurs."""
+    motif = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+    n = 0
+    for chemin in ROOT.rglob("*.html"):
+        texte = chemin.read_text(encoding="utf-8")
+        for bloc in motif.findall(texte):
+            try:
+                json.loads(bloc)
+            except json.JSONDecodeError as err:
+                sys.exit("JSON-LD illisible dans %s : %s" % (chemin.relative_to(ROOT), err))
+            n += 1
+    page = (ROOT / "a-propos" / "index.html").read_text(encoding="utf-8")
+    debut = page.split("<main>", 1)[1].split("</main>", 1)[0][:900]
+    for nom in ("Alexandre Gosselin", "Gabriel Cyr"):
+        if nom not in debut:
+            sys.exit("La page À propos ne nomme pas %s en haut de page" % nom)
+    data = json.loads(motif.search(page).group(1))
+    org = next(x for x in data["@graph"] if x.get("@id") == ID_ORG)
+    ids = {f.get("@id") for f in org.get("founder", [])}
+    if ids != {ID_ALEX, ID_GABRIEL}:
+        sys.exit("Les fondateurs JSON-LD ne correspondent pas : %s" % ids)
+    types = org["@type"] if isinstance(org["@type"], list) else [org["@type"]]
+    if "NewsMediaOrganization" not in types:
+        sys.exit("Type d'organisation inattendu : %s" % types)
+    article = next((ROOT / "blog").glob("*/index.html"))
+    graphe = json.loads(motif.search(article.read_text(encoding="utf-8")).group(1))["@graph"]
+    presents = {x.get("@id") for x in graphe}
+    for attendu in (ID_ORG, ID_ALEX, ID_GABRIEL):
+        if attendu not in presents:
+            sys.exit("L'article %s ne contient pas %s" % (article.name, attendu))
+    print("JSON-LD : %d bloc(s) lisible(s) ; À propos et les articles relient les deux cofondateurs" % n)
+
+
 def main():
     articles = {"fr": charger_articles("fr"), "en": charger_articles("en")}
     videos = videos_youtube()
@@ -1438,6 +1568,7 @@ def main():
     ecrire_redirections()
     lier_simulateur_anglais()
     assurer_consentement()
+    verifier_jsonld()
     print("OK : %d article(s) en français, %d en anglais, %d fiche(s) d'essai, méthodologie et flux RSS"
           % (len(articles["fr"]), len(articles["en"]), len(essais)))
 
