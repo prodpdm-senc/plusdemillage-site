@@ -35,6 +35,7 @@ DATE_PAGE = "2026-12-10"
 XLSX_URL = "https://docs.google.com/spreadsheets/d/%s/export?format=xlsx" % resultats.SHEET_ID
 COPIE = ROOT / "data" / "defi-500-complet.json"
 NRCAN_CSV = ROOT / "data" / "nrcan-vehicules-electriques-a-batterie-2012-2026.csv"
+NRCAN_2027_CSV = ROOT / "data" / "nrcan-2027-extrait.csv"
 NRCAN_URL = "https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64"
 NRCAN_TITRE = "Véhicules électriques à batterie 2012-2026 (2026-09-29)"
 NRCAN_DATE = "2026-09-29"
@@ -109,6 +110,21 @@ APPARIEMENTS = {
     ],
     ("Tesla", "Model Y LR 2020"): [
         ("2020", "Tesla", "Model Y Long Range AWD"),
+    ],
+    ("Kia", "EV6 Land AWD 2025"): [
+        ("2025", "Kia", 'EV6 Land AWD (19" Wheels)'),
+    ],
+    ("BMW", "i4 eDrive40 2025"): [
+        ("2025", "BMW", 'i4 eDrive40 Gran Coupe (18" Wheels)'),
+    ],
+    ("BMW", "iX3 50 Drive 21po 2027"): [
+        ("2027", "BMW", 'iX3 50 xDrive (21" Summer Tires)'),
+    ],
+    ("Kia", "EV5 GT-Line 2RM 2027"): [
+        ("2027", "Kia", "EV5 GT-Line"),
+    ],
+    ("Chevrolet", "Bolt RS 2027"): [
+        ("2027", "Chevrolet", "Bolt"),
     ],
     ("Fiat", "500e 2025"): [
         ("2025", "FIAT", "500e"),
@@ -345,15 +361,16 @@ def charger_brut():
 def charger_nrcan():
     if not NRCAN_CSV.exists():
         raise FileNotFoundError(NRCAN_CSV)
-    texte = NRCAN_CSV.read_text(encoding="utf-8-sig")
     index = {}
-    for row in csv.DictReader(io.StringIO(texte)):
-        cle = (row["Année modèle"].strip(), row["Marque"].strip(), row["Modèle"].strip())
-        index[cle] = {
-            "route": _num(row["Route (kWh/100 km)"]),
-            "autonomie": _num(row["Autonomie (km)"]),
-            "nom": row["Modèle"].strip(),
-        }
+    for chemin in (NRCAN_CSV, NRCAN_2027_CSV):
+        texte = chemin.read_text(encoding="utf-8-sig")
+        for row in csv.DictReader(io.StringIO(texte)):
+            cle = (row["Année modèle"].strip(), row["Marque"].strip(), row["Modèle"].strip())
+            index[cle] = {
+                "route": _num(row["Route (kWh/100 km)"]),
+                "autonomie": _num(row["Autonomie (km)"]),
+                "nom": row["Modèle"].strip(),
+            }
     return index
 
 
@@ -542,8 +559,11 @@ def verifier(lignes):
         ("Polestar", "4 Dual Motor LR 2026"): ("-4.6", "", "451", "3", "24.9"),
         ("Ford", "Mach-e LR AWD 2024"): ("7.6", "", "483", "9", "24"),
         ("Hyundai", "Ioniq5 RWD 2024"): ("19.8", "", "488", "3", "26"),
-        ("Kia", "EV5 GT-Line 2RM 2027"): ("", "", "", "15", "20.8"),
-        ("BMW", "iX3 50 Drive 21po 2027"): ("", "", "", "-6", "21.4"),
+        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "", "15", "20.8"),
+        ("Kia", "EV6 Land AWD 2025"): ("-8.2", "", "475", "15", "20.2"),
+        ("BMW", "i4 eDrive40 2025"): ("32.3", "", "512", "-20", "25"),
+        ("Chevrolet", "Bolt RS 2027"): ("3.0", "", "422", "6", "20.4"),
+        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "", "-6", "21.4"),
         ("Porsche", "Macan Électrique RWD 2025"): ("", "", "", "22", "18.5"),
         ("Toyota", "bZ XLE AWD 2026"): ("", "", "", "-12", "26.3"),
         ("Chevrolet", "Equinox EV 2RS FWD"): ("", "", "", "24", "23.3"),
@@ -570,11 +590,11 @@ def verifier(lignes):
         raise SystemExit("Fiat temps ou astérisque inattendu")
     a20 = stats_trajet([r for r in lignes if r["bloc"] == "A20 MTL-QC"])
     if (a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]) != (
-            25, Decimal("24.5"), 8, Decimal("27.4"), 8, Decimal("20.9"), 9, Decimal("5.2")):
+            25, Decimal("24.5"), 8, Decimal("27.4"), 8, Decimal("20.9"), 14, Decimal("5.0")):
         raise SystemExit("Moyennes A20 inattendues : %s" % (
-            a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]))
+            (a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]),))
     tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
-    if len(tous) != 20 or _moyenne(tous) != Decimal("9.7"):
+    if len(tous) != 25 or _moyenne(tous) != Decimal("8.7"):
         raise SystemExit("Écart global inattendu : %s %s" % (len(tous), _moyenne(tous)))
 
 
@@ -771,6 +791,7 @@ def contenu(lignes, lang):
                 "%d essais sur %d. Les autres sont dans le tableau, sans écart. La Fiat 500e 2025 est hors série : sa consommation est approximative.") % (n, len(lignes))
         source = ('Cotes : <a href="%s">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) », '
                   "reprises sous la Licence du gouvernement ouvert. "
+                  "Les cotes 2027 (BMW iX3, Kia EV5, Chevrolet Bolt) viennent de l'<a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/fr/Search\">outil de recherche des cotes de consommation</a> de RNCan, consulté le 9 décembre 2026. "
                   "La cote Route de RNCan mélange l'autoroute et la route rurale.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
         b_res, href_res = "Tous les résultats", "/resultats/"
         b_meth, href_meth = "Notre méthode", "/methodologie/"
@@ -794,6 +815,7 @@ def contenu(lignes, lang):
                 "%d of %d runs. The others are in the table, without a gap. The 2025 Fiat 500e is outside the series: its consumption is approximate.") % (n, len(lignes))
         source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
                   "reused under the Open Government Licence. "
+                  "The 2027 ratings (BMW iX3, Kia EV5, Chevrolet Bolt) come from NRCan's <a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/en/Search\">fuel consumption ratings search tool</a>, consulted on December 9, 2026. "
                   "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
         b_res, href_res = "All results", "/en/results/"
         b_meth, href_meth = "Our method", "/en/methodology/"
