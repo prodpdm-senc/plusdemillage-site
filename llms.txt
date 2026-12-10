@@ -2,19 +2,23 @@
 
 > Essais de véhicules électriques au Québec : consommation réelle, recharge et autonomie en hiver.
 
-Alex et Gabriel, ingénieurs de métier, animent Plus de Millage depuis 2020. La chaîne est consacrée à l’automobile et surtout à la transition vers les véhicules électrifiés. Le site est en français (Québec), avec une version anglaise.
+Alexandre Gosselin et Gabriel Cyr, ingénieurs mécaniques, animent Plus de Millage depuis 2020. Le média est consacré à l’automobile et surtout à la transition vers les véhicules électrifiés. Le site est en français (Québec), avec une version anglaise.
 
 Contact : info@plusdemillage.com
 
 ## Cofondateurs
 
-Alexandre Gosselin est cofondateur de Plus de Millage et journaliste automobile. Il essaie des véhicules électriques au Québec et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
+Alexandre Gosselin est cofondateur de Plus de Millage, ingénieur mécanique, animateur et producteur exécutif. Il essaie des véhicules électriques au Québec, signe des articles pour Ecoloauto et Motor Illustrated, et fait partie de l’équipe de rédaction de L’Annuel de l’automobile 2027 (fiches techniques VÉ).
 
 - [Wikidata](https://www.wikidata.org/wiki/Q141630776)
 - [Ecoloauto](https://ecoloauto.com/author/alexandre-gosselin/)
 - [Motor Illustrated](https://motorillustrated.com/author/alexandre-gosselin/)
+- [LinkedIn](https://www.linkedin.com/in/alexandre-gosselin-ing-9124759a/)
+- [Page À propos](https://plusdemillage.com/a-propos/#alexandre-gosselin)
 
-Gabriel Cyr est cofondateur et ingénieur (ing.).
+Gabriel Cyr est cofondateur, ingénieur mécanique (ing.) et coanimateur. Il coanime la chaîne et participe aux essais.
+
+- [Page À propos](https://plusdemillage.com/a-propos/#gabriel-cyr)
 
 ## Défi 500 km
 
@@ -31,6 +35,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 
 - [Accueil](https://plusdemillage.com/)
 - [English home](https://plusdemillage.com/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
+- [À propos](https://plusdemillage.com/a-propos/) : Alexandre Gosselin et Gabriel Cyr, ingénieurs mécaniques, cofondateurs.
+- [About](https://plusdemillage.com/en/about/) : Alexandre Gosselin and Gabriel Cyr, mechanical engineers and co-founders.
 - [Blogue](https://plusdemillage.com/blog/) : articles sur les véhicules électriques au Québec.
 - [Blog](https://plusdemillage.com/en/blog/)
 - [Flux RSS du blogue](https://plusdemillage.com/feed.xml)

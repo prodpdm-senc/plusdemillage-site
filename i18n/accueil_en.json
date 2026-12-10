@@ -28,8 +28,8 @@
   "<a href=\"#outils\">Tools</a>"
  ],
  [
-  "<a href=\"#a-propos\">À propos</a>",
-  "<a href=\"#a-propos\">About</a>"
+  "<a href=\"/a-propos/\">À propos</a>",
+  "<a href=\"/en/about/\">About</a>"
  ],
  [
   ">S’abonner</a>",
@@ -148,12 +148,12 @@
   "<h2 style=\"margin-top:12px\">Engineers behind the wheel</h2>"
  ],
  [
-  "<p><strong>Alex et Gabriel</strong>, ingénieurs de métier, animent Plus de Millage, une chaîne consacrée à notre passion pour l’automobile. Nous nous intéressons surtout à la transition vers les véhicules électrifiés.</p>\n        <p>Chef de file québécois des essais techniques de véhicules électriques grâce à notre Défi 500 km.</p>\n        <p>Notre priorité : offrir du contenu en français qui reflète la réalité des automobilistes du Québec et tester les véhicules dans les conditions les plus réalistes possible.</p>",
-  "<p><strong>Alex and Gabriel</strong>, engineers by trade, host Plus de Millage, a channel dedicated to our passion for the world of automobiles. We are primarily focused on the transition to electrified vehicles.</p>\n        <p>Quebec’s leader in technical testing of electric vehicles through our renowned Défi 500km (500 km Challenge).</p>\n        <p>Our priority is to deliver French-language content that reflects the real-life experience of Quebec motorists and to test vehicles under the most realistic conditions possible.</p>"
+  "<p><strong>Alexandre Gosselin et Gabriel Cyr</strong>, ingénieurs mécaniques, animent Plus de Millage, un média québécois d’essais de véhicules électriques et hybrides. Nous nous intéressons surtout à la transition vers les véhicules électrifiés.</p>\n        <p>Chef de file québécois des essais techniques de véhicules électriques grâce à notre Défi 500 km.</p>\n        <p>Notre priorité : offrir du contenu en français qui reflète la réalité des automobilistes du Québec et tester les véhicules dans les conditions les plus réalistes possible.</p>\n        <p><a href=\"/a-propos/\">Page À propos</a> : les deux cofondateurs, le Défi 500 km et le simulateur.</p>",
+  "<p><strong>Alexandre Gosselin and Gabriel Cyr</strong>, mechanical engineers, host Plus de Millage, a Quebec media outlet for real-world electric and hybrid vehicle tests. We are primarily focused on the transition to electrified vehicles.</p>\n        <p>Quebec’s leader in technical testing of electric vehicles through our renowned Défi 500km (500 km Challenge).</p>\n        <p>Our priority is to deliver French-language content that reflects the real-life experience of Quebec motorists and to test vehicles under the most realistic conditions possible.</p>\n        <p><a href=\"/en/about/\">About page</a>: the two co-founders, the 500 km Challenge and the simulator.</p>"
  ],
  [
-  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alex et Gabriel\"><small>ALEX ET GABRIEL · DEPUIS 2020</small></div>",
-  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alex and Gabriel\"><small>ALEX AND GABRIEL · SINCE 2020</small></div>"
+  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alexandre Gosselin et Gabriel Cyr\"><small>ALEX ET GABRIEL · DEPUIS 2020</small></div>",
+  "<div class=\"duo\"><img src=\"/img/equipe.webp\" width=\"698\" height=\"524\" loading=\"lazy\" alt=\"Alexandre Gosselin and Gabriel Cyr\"><small>ALEX AND GABRIEL · SINCE 2020</small></div>"
  ],
  [
   "<span class=\"eyebrow\">Balado</span><h2>Écoutez-nous en route</h2>",
