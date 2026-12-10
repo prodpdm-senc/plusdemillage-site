@@ -1,8 +1,9 @@
 """Page de données du Défi 500 km.
 
-Source des essais : le classeur public (onglet « Défi 500 km »), y compris les
-lignes masquées. Ce sont des essais sur d'autres trajets. Le libellé de trajet
-vient de la colonne du fichier. On ne le devine pas.
+Source des essais : data/tableau-defi-500km.csv, la liste officielle fournie
+par Alex (Tableau_defi_500km). Elle remplace le Google Sheet. La Fiat 500e
+2025 est hors série et n'entre dans aucune moyenne. Un astérisque sur le
+trajet est conservé tel quel.
 
 Cotes Route et autonomie : fichier ouvert de RNCan
 « Véhicules électriques à batterie 2012-2026 (2026-09-29) », colonne
@@ -53,14 +54,20 @@ APPARIEMENTS = {
     ("Nissan", "LEAF SV+ 2026"): [
         ("2026", "Nissan", "LEAF SV PLUS"),
     ],
-    ("Kia", "EV9 Land AWD 2024"): [
-        ("2024", "Kia", "EV9 Land AWD"),
+    ("Kia", "EV9 Land AWD 2025"): [
+        ("2025", "Kia", "EV9 Land AWD"),
     ],
-    ("Kia", "EV9 GT-Line AWD 2024"): [
+    ("Kia", "EV9 GT-Line 2024"): [
         ("2024", "Kia", "EV9 Land AWD GT-Line"),
     ],
-    ("Ford", "F150 Lightning Platinium 2024"): [
+    ("Kia", "EV4 GT-Line 2026"): [
+        ("2026", "Kia", "EV4 GT-Line"),
+    ],
+    ("Ford", "F150 Lightning Plat. 2024"): [
         ("2024", "Ford", "F-150 Lightning Platinum"),
+    ],
+    ("Ford", "Mach-e LR AWD 2024"): [
+        ("2024", "Ford", "Mustang Mach-E Extended Range AWD"),
     ],
     ("Cadillac", "Optiq Sport 2025"): [
         ("2025", "Cadillac", "OPTIQ (11.5 kW Charger)"),
@@ -73,32 +80,38 @@ APPARIEMENTS = {
     ("Chevrolet", "Bolt EUV 2023"): [
         ("2023", "Chevrolet", "Bolt EUV"),
     ],
-    ("Chevrolet", "Equinox EV 2RS FWD 2024"): [
-        ("2024", "Chevrolet", "Equinox EV"),
+    ("Chevrolet", "Silverado EV 4WT 2024"): [
+        ("2024", "Chevrolet", "Silverado EV 4WT"),
     ],
-    ("Hyundai", "Ioniq6 RWD 18po 2024"): [
+    ("Hyundai", 'Ioniq6 RWD 2024 (18")'): [
         ("2024", "Hyundai", 'IONIQ 6 Long Range (18" Wheels)'),
     ],
-    ("Volkswagen", "VW ID.4 Pro S AWD 2024"): [
+    ("Hyundai", "Ioniq5 RWD 2024"): [
+        ("2024", "Hyundai", "IONIQ 5 Long Range"),
+    ],
+    ("VW", "ID4 Pro S AWD 2024"): [
         ("2024", "Volkswagen", "ID.4 AWD Pro S"),
     ],
-    ("Volvo", "C40 RWD Ultimate 2024"): [
+    ("Volvo", "C40 RWD 2024"): [
         ("2024", "Volvo", "C40 Recharge"),
     ],
-    ("Polestar", "Polestar2 Single Motor 2022"): [
+    ("Polestar", "2 Single Motor 2022"): [
         ("2022", "Polestar", "2 Single Motor"),
+    ],
+    ("Polestar", "4 Dual Motor LR 2026"): [
+        ("2026", "Polestar", "4 Long Range Dual Motor"),
     ],
     ("Toyota", "bZ4X LE 2RM 2023"): [
         ("2023", "Toyota", "bZ4X"),
-    ],
-    ("Kia", "Niro EV 2019"): [
-        ("2019", "Kia", "Niro EV"),
     ],
     ("Tesla", "Model 3 RWD 2023"): [
         ("2023", "Tesla", "Model 3 RWD"),
     ],
     ("Tesla", "Model Y LR 2020"): [
         ("2020", "Tesla", "Model Y Long Range AWD"),
+    ],
+    ("Fiat", "500e 2025"): [
+        ("2025", "FIAT", "500e"),
     ],
 }
 
@@ -116,6 +129,7 @@ COLONNES_CSV = [
     ("annee", "Année modèle", "Model year"),
     ("date", "Date de l'essai", "Test date"),
     ("trajet", "Trajet", "Route"),
+    ("bloc", "Bloc", "Group"),
     ("saison", "Saison des pneus", "Tire season"),
     ("temp", "Température (°C)", "Temperature (°C)"),
     ("temp_min", "Minimum noté (°C)", "Noted minimum (°C)"),
@@ -367,34 +381,42 @@ def _associer(ligne, guide):
     }
 
 
+def _conso_exacte(texte):
+    """Une consommation marquée approximative (≈) ne sert à aucun calcul."""
+    if not re.fullmatch(r"-?\d+(?:\.\d+)?", (texte or "").strip()):
+        return None
+    return Decimal(texte.strip())
+
+
 def enrichir(brut, guide, articles):
-    fiches = _fiches_visibles(brut)
-    liens = {
-        "fr": resultats.articles_pour(list(fiches.values()), articles["fr"], "fr"),
-        "en": resultats.articles_pour(list(fiches.values()), articles["en"], "en"),
-    }
+    liens = {}
+    for lang in ("fr", "en"):
+        trouves = resultats.articles_pour(brut, articles[lang], lang)
+        liens[lang] = resultats.completer_articles(brut, trouves, articles[lang], lang)
     videos = {}
     for lang, liste in (("fr", articles["fr"]), ("en", articles["en"])):
-        for essai in fiches.values():
-            for article in liens[lang].get(essai["slug"], []):
+        for essai in brut:
+            for article in liens[lang].get(essai.get("slug"), []):
                 source = next(a for a in liste if a["slug"] == article["slug"])
                 m = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?[^\s]*v=[\w-]+|youtu\.be/[\w-]+)", source.get("corps") or "")
                 if m:
                     videos[(lang, essai["slug"])] = m.group(0)
     lignes = []
     for d in brut:
-        conso = _num(d["conso"])
+        conso = _conso_exacte(d["conso"])
         temp = _num(d["temp"])
         assoc = _associer(d, guide)
-        cle_utile = (d["constructeur"], d["modele"])
-        utile = CAPACITE_UTILE.get(cle_utile)
-        ecart_route = _q((conso - assoc["route"]) / assoc["route"] * 100) if assoc and conso is not None else None
+        utile = CAPACITE_UTILE.get((d["constructeur"], d["modele"]))
+        # Pas d'écart à partir d'une consommation approximative, même si le guide a une ligne.
+        if d.get("hors_serie"):
+            assoc_calcul = None
+        else:
+            assoc_calcul = assoc
+        ecart_route = _q((conso - assoc_calcul["route"]) / assoc_calcul["route"] * 100) if assoc_calcul and conso is not None else None
         autonomie_pdm = None
-        if utile and conso is not None and conso != 0:
+        if utile and conso is not None and conso != 0 and not d.get("hors_serie"):
             autonomie_pdm = _q(utile["kwh"] / conso * 100)
-        cle_fiche = (d["constructeur"], d["modele"], _norm_temps(d["temps_total"]), d["trajet"])
-        fiche = fiches.get(cle_fiche)
-        slug = fiche["slug"] if fiche else ""
+        slug = d.get("slug") or ""
         articles_fr = liens["fr"].get(slug, []) if slug else []
         ligne = {
             "constructeur": d["constructeur"],
@@ -402,41 +424,42 @@ def enrichir(brut, guide, articles):
             "annee": _annee(d["modele"]),
             "date": "",
             "trajet": d["trajet"],
+            "bloc": d["bloc"],
+            "hors_serie": bool(d.get("hors_serie")),
             "saison": d["saison"],
             "temp": _fmt(temp) if temp is not None else "",
             "temp_d": temp,
-            "temp_min": _fmt(_minimum_note(d["note"])) if _minimum_note(d["note"]) is not None else "",
-            "temps": _norm_temps(d["temps_total"]),
-            "minutes": _minutes(_norm_temps(d["temps_total"])),
-            "conso": _fmt(conso) if conso is not None else "",
+            "temp_min": "",
+            "temps": d["temps_total"],
+            "minutes": d.get("minutes"),
+            "conso": d["conso"],
             "conso_d": conso,
             "conso_affichee": "",
             "ecart_affichee": "",
-            "cote_route": _fmt(assoc["route"]) if assoc else "",
-            "cote_route_d": assoc["route"] if assoc else None,
-            "modele_rncan": " ; ".join(assoc["noms"]) if assoc else "",
+            "cote_route": _fmt(assoc["route"]) if assoc and not d.get("hors_serie") else "",
+            "cote_route_d": assoc["route"] if assoc and not d.get("hors_serie") else None,
+            "modele_rncan": " ; ".join(assoc["noms"]) if assoc and not d.get("hors_serie") else "",
             "ecart_route": _fmt1(ecart_route) if ecart_route is not None else "",
             "ecart_route_d": ecart_route,
-            "autonomie_rncan": _fmt(assoc["autonomie"]) if assoc and assoc["autonomie"] is not None else "",
-            "autonomies_distinctes": [_fmt(v) for v in assoc["autonomies_distinctes"]] if assoc else [],
+            "autonomie_rncan": _fmt(assoc["autonomie"]) if assoc and not d.get("hors_serie") and assoc["autonomie"] is not None else "",
+            "autonomies_distinctes": [_fmt(v) for v in assoc["autonomies_distinctes"]] if assoc and not d.get("hors_serie") else [],
             "capacite_fichier": _fmt(_num(d["batterie"])) if _num(d["batterie"]) is not None else "",
-            "capacite_utile": _fmt(utile["kwh"]) if utile else "",
-            "source_utile": utile["source"] if utile else "",
-            "url_utile": utile["url"] if utile else "",
+            "capacite_utile": _fmt(utile["kwh"]) if utile and not d.get("hors_serie") else "",
+            "source_utile": utile["source"] if utile and not d.get("hors_serie") else "",
+            "url_utile": utile["url"] if utile and not d.get("hors_serie") else "",
             "autonomie_pdm": _fmt(autonomie_pdm) if autonomie_pdm is not None else "",
             "autonomie_pdm_d": autonomie_pdm,
-            "recharges": _fmt(_num(d["recharges"])) if _num(d["recharges"]) is not None else d["recharges"],
-            "pmax": "S/O" if d["pmax"].upper() == "S/O" else (_fmt(_num(d["pmax"])) if _num(d["pmax"]) is not None else ""),
+            "recharges": d["recharges"],
+            "pmax": d["pmax"],
+            "temps_recharge": d["temps_recharge"],
             "note": d["note"],
             "lien_article": articles_fr[0]["href"] if articles_fr else "",
             "titre_article": articles_fr[0]["titre"] if articles_fr else "",
             "lien_video": videos.get(("fr", slug), ""),
             "lien_fiche": ("/resultats/%s/" % slug) if slug else "",
             "slug": slug,
-            "masquee": bool(d["masquee"]),
         }
         lignes.append(ligne)
-    lignes.sort(key=lambda r: (0 if r["trajet"] == "A20 QC MTL" else 1, r["trajet"], r["minutes"] is None, r["minutes"] or 0))
     return lignes
 
 
@@ -497,54 +520,73 @@ def stats_trajet(lignes):
 def verifier(lignes):
     if len(lignes) != 43:
         raise SystemExit("Nombre d'essais inattendu : %d" % len(lignes))
-    if any(not r["trajet"] for r in lignes):
-        raise SystemExit("Un essai n'a pas de trajet")
-    if any(r["conso_d"] is None for r in lignes):
-        raise SystemExit("Une consommation est vide")
-    if any(r["conso_affichee"] for r in lignes):
-        raise SystemExit("Une consommation affichée a été remplie sans source")
-    par = {(r["constructeur"], r["modele"], r["trajet"]): r for r in lignes}
+    if sum(1 for r in lignes if r["bloc"] == "A20 MTL-QC") != 25:
+        raise SystemExit("La boucle A20 MTL-QC doit compter 25 essais")
+    if sum(1 for r in lignes if r["bloc"] == "autres trajets") != 17:
+        raise SystemExit("Les autres trajets doivent compter 17 essais")
+    if sum(1 for r in lignes if r["hors_serie"]) != 1:
+        raise SystemExit("Une seule ligne hors série est attendue")
+    noms = {_nom(r) for r in lignes}
+    for interdit in ("Niro EV 2019", "Model 3 LR 2018", "ID4 Pro S 2021", "ID.4 Pro S 2021"):
+        if any(interdit in nom for nom in noms):
+            raise SystemExit("Ligne exclue encore présente : %s" % interdit)
+    par = {(r["constructeur"], r["modele"]): r for r in lignes}
     attendus = {
-        ("Nissan", "LEAF SV+ 2026", "A20 QC MTL"): ("11.1", "339.4", "463", "-15"),
-        ("Ford", "F150 Lightning Platinium 2024", "A20 QC MTL"): ("17.7", "", "483", "0"),
-        ("Kia", "EV9 Land AWD 2024", "A20 QC MTL"): ("20.4", "", "451", "-17"),
-        ("Cadillac", "Optiq Sport 2025", "A20 QC MTL"): ("9.4", "", "486", "8"),
-        ("Cadillac", "Vistiq Sport 2026", "A20 QC MTL"): ("9.3", "", "", "2"),
-        ("Chevrolet", "Bolt EUV 2023", "401 Ontario"): ("-2.5", "", "397", "15"),
-        ("Tesla", "Model 3 RWD 2023", "401 Ontario"): ("-3.6", "", "438", "13"),
-        ("Kia", "Niro EV 2019", "A-20 A-55 Québec"): ("16.0", "", "385", "-14"),
+        ("Nissan", "LEAF SV+ 2026"): ("11.1", "339.4", "463", "-15", "22.1"),
+        ("Ford", "F150 Lightning Plat. 2024"): ("17.7", "", "483", "0", "41.2"),
+        ("Kia", "EV9 Land AWD 2025"): ("20.4", "", "451", "-17", "33.7"),
+        ("Cadillac", "Optiq Sport 2025"): ("9.4", "", "486", "8", "24.4"),
+        ("Cadillac", "Vistiq Sport 2026"): ("9.3", "", "", "2", "29.4"),
+        ("Chevrolet", "Silverado EV 4WT 2024"): ("-3.4", "", "724", "8", "34.5"),
+        ("Kia", "EV4 GT-Line 2026"): ("-15.1", "", "488", "10", "17.4"),
+        ("Polestar", "4 Dual Motor LR 2026"): ("-4.6", "", "451", "3", "24.9"),
+        ("Ford", "Mach-e LR AWD 2024"): ("7.6", "", "483", "9", "24"),
+        ("Hyundai", "Ioniq5 RWD 2024"): ("19.8", "", "488", "3", "26"),
+        ("Kia", "EV5 GT-Line 2RM 2027"): ("", "", "", "15", "20.8"),
+        ("BMW", "iX3 50 Drive 21po 2027"): ("", "", "", "-6", "21.4"),
+        ("Porsche", "Macan Électrique RWD 2025"): ("", "", "", "22", "18.5"),
+        ("Toyota", "bZ XLE AWD 2026"): ("", "", "", "-12", "26.3"),
+        ("Chevrolet", "Equinox EV 2RS FWD"): ("", "", "", "24", "23.3"),
     }
-    for cle, (ecart, pdm, auton, temp) in attendus.items():
+    for cle, (ecart, pdm, auton, temp, conso) in attendus.items():
         r = par[cle]
-        if r["ecart_route"] != ecart or r["autonomie_pdm"] != pdm or r["autonomie_rncan"] != auton or r["temp"] != temp:
-            raise SystemExit("Contrôle %s : %s" % (cle, (r["ecart_route"], r["autonomie_pdm"], r["autonomie_rncan"], r["temp"])))
-    if par[("Cadillac", "Vistiq Sport 2026", "A20 QC MTL")]["autonomies_distinctes"] != ["483", "491"]:
+        obtenu = (r["ecart_route"], r["autonomie_pdm"], r["autonomie_rncan"], r["temp"], r["conso"])
+        if obtenu != (ecart, pdm, auton, temp, conso):
+            raise SystemExit("Contrôle %s : %s" % (cle, obtenu))
+    if par[("Cadillac", "Vistiq Sport 2026")]["autonomies_distinctes"] != ["483", "491"]:
         raise SystemExit("Autonomies Vistiq inattendues")
-    a20 = stats_trajet([r for r in lignes if r["trajet"] == "A20 QC MTL"])
-    if a20["n"] != 23 or a20["conso"] != Decimal("24.6") or a20["froid"] != Decimal("27.4") or a20["doux"] != Decimal("20.8"):
-        raise SystemExit("Moyennes A20 inattendues : %s" % (a20["n"], a20["conso"], a20["froid"], a20["doux"]))
-    if a20["ecart"] != Decimal("11.7") or a20["n_ecart"] != 6:
-        raise SystemExit("Écart A20 inattendu : %s %s" % (a20["ecart"], a20["n_ecart"]))
-    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None]
-    if len(tous) != 17 or _moyenne(tous) != Decimal("12.7"):
+    if par[("BMW", "i4 eDrive40 2025")]["temp"] != "-20" or par[("BMW", "i4 eDrive40 2025")]["temp_min"]:
+        raise SystemExit("Température i4 inattendue")
+    if par[("Chevrolet", "Blazer EV RS 2024")]["capacite_fichier"] != "94":
+        raise SystemExit("Batterie Blazer inattendue")
+    if par[("Polestar", "3 Dual Motor 2025")]["temp"] != "24":
+        raise SystemExit("Température Polestar 3 inattendue")
+    if par[("Hyundai", "Kona EV 2025")]["saison"] != "Hiver":
+        raise SystemExit("Saison Kona inattendue")
+    fiat = par[("Fiat", "500e 2025")]
+    if not fiat["hors_serie"] or fiat["conso"] != "≈19" or fiat["conso_d"] is not None or fiat["ecart_route"]:
+        raise SystemExit("Fiat hors série mal lue")
+    if fiat["temps"] != "3h51" or not fiat["trajet"].endswith("*"):
+        raise SystemExit("Fiat temps ou astérisque inattendu")
+    a20 = stats_trajet([r for r in lignes if r["bloc"] == "A20 MTL-QC"])
+    if (a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]) != (
+            25, Decimal("24.5"), 8, Decimal("27.4"), 8, Decimal("20.9"), 9, Decimal("5.2")):
+        raise SystemExit("Moyennes A20 inattendues : %s" % (
+            a20["n"], a20["conso"], a20["n_froid"], a20["froid"], a20["n_doux"], a20["doux"], a20["n_ecart"], a20["ecart"]))
+    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
+    if len(tous) != 20 or _moyenne(tous) != Decimal("9.7"):
         raise SystemExit("Écart global inattendu : %s %s" % (len(tous), _moyenne(tous)))
-    i4 = par[("BMW", "i4 eDrive40 2025", "A20 QC MTL")]
-    if i4["temp_min"] != "-26.5":
-        raise SystemExit("Minimum i4 non lu")
-    if par[("Kia", "EV4 2026", "A20 QC MTL")]["conso"] != "17.4":
-        raise SystemExit("Consommation EV4 non lue")
-    if par[("Toyota", "bZ XLE AWD 2026", "A20 QC MTL")]["conso"] != "26.4":
-        raise SystemExit("Consommation bZ non lue")
 
 
 def preparer(articles):
-    brut, origine = charger_brut()
+    brut = resultats.charger_tableau()
+    resultats.attribuer_slugs(brut)
     if any(not str(d.get("trajet", "")).strip() for d in brut):
         raise SystemExit("Trajet vide dans le fichier source")
     lignes = enrichir(brut, charger_nrcan(), articles)
     verifier(lignes)
-    return {"lignes": lignes, "origine": origine, "brut_n": len(brut),
-            "n_masquees": sum(1 for d in brut if d["masquee"])}
+    return {"lignes": lignes, "origine": "tableau officiel", "brut_n": len(brut),
+            "n_masquees": 0}
 
 
 def csv_texte(lignes, lang):
@@ -625,16 +667,33 @@ def _paragraphe_froid(st, lang):
         _fmt_lang(SEUIL_DOUX, lang), st["n_doux"], esc(doux), st["n_milieu"])
 
 
+def _groupes(lignes):
+    """A20 MTL-QC d'abord, astérisque compris. La Fiat hors série n'y entre pas."""
+    utiles = [r for r in lignes if not r["hors_serie"]]
+    groupes = []
+    a20 = [r for r in utiles if r["bloc"] == "A20 MTL-QC"]
+    if a20:
+        groupes.append(("A20 MTL-QC", a20))
+    vus = []
+    for r in utiles:
+        if r["bloc"] == "A20 MTL-QC" or r["trajet"] in vus:
+            continue
+        vus.append(r["trajet"])
+    for nom in vus:
+        groupes.append((nom, [r for r in utiles if r["trajet"] == nom]))
+    return groupes
+
+
 def constats(lignes, lang):
-    ordre = []
-    for r in lignes:
-        if r["trajet"] not in ordre:
-            ordre.append(r["trajet"])
     blocs = []
-    for nom in ordre:
-        groupe = [r for r in lignes if r["trajet"] == nom]
+    for nom, groupe in _groupes(lignes):
         st = stats_trajet(groupe)
         parties = ["<p>%s</p>" % _paragraphe_trajet(nom, st, lang)]
+        if any(r["trajet"].endswith("*") for r in groupe):
+            if lang == "fr":
+                parties.append("<p>Certaines lignes sont écrites « A20 MTL-QC* » dans le tableau source. L'astérisque est marqué * dans le tableau source. Il est conservé tel quel, sans interprétation.</p>")
+            else:
+                parties.append("<p>Some rows are written “A20 MTL-QC*” in the source table. The asterisk is marked * in the source table. It is kept as written, with no further reading.</p>")
         froid = _paragraphe_froid(st, lang)
         if froid:
             parties.append("<p>%s</p>" % froid)
@@ -652,12 +711,12 @@ def constats(lignes, lang):
                         st["n_ecart"], esc(nom), esc(_signe(st["ecart"], lang)))
             parties.append("<ul>\n%s\n</ul>\n%s" % (items, moyenne))
         blocs.append("<h3>%s</h3>\n%s" % (esc(nom), "\n".join(parties)))
-    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None]
+    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
     moy = _moyenne(tous)
     if lang == "fr":
         melange = ("<h3>Tous les trajets confondus</h3>\n<p>%d essais ont une cote Route appariée. "
                    "La moyenne de ces écarts est de %s %%. Cette moyenne mélange les trajets et les températures. "
-                   "Elle ne remplace pas les moyennes par trajet.</p>") % (len(tous), esc(_signe(moy, lang)))
+                   "Elle ne remplace pas les moyennes par trajet. La Fiat hors série n'y est pas.</p>") % (len(tous), esc(_signe(moy, lang)))
         affichee = ("<h3>Consommation affichée</h3>\n<p>Le fichier n'inscrit la consommation du tableau de bord pour aucun essai. "
                     "L'écart avec cette valeur n'est pas calculé.</p>")
         leaf = next(r for r in lignes if r["autonomie_pdm"])
@@ -673,10 +732,15 @@ def constats(lignes, lang):
     else:
         melange = ("<h3>All routes combined</h3>\n<p>%d runs have a matched highway rating. "
                    "The mean of these gaps is %s%%. This mean mixes routes and temperatures. "
-                   "It does not replace the per-route means.</p>") % (len(tous), esc(_signe(moy, lang)))
+                   "It does not replace the per-route means. The Fiat, outside the series, is not included.</p>") % (len(tous), esc(_signe(moy, lang)))
         affichee = ("<h3>Displayed consumption</h3>\n<p>The file does not record the onboard displayed consumption for any run. "
                     "The gap against that value is not calculated.</p>")
         leaf = next(r for r in lignes if r["autonomie_pdm"])
+        fiat = next(r for r in lignes if r["hors_serie"])
+        fiat_html = ("<h3>Outside the series</h3>\n<p>The 2025 Fiat 500e is shown apart: normalized time %s, temperature %s °C, "
+                     "consumption %s kWh/100 km. That consumption is approximate. It is left out of every average, "
+                     "and no gap is calculated from it. Its route is written %s.</p>") % (
+            esc(_temps_prose(fiat["temps"])), esc(_fmt_lang(fiat["temp_d"], lang)), esc(fiat["conso"]), esc(fiat["trajet"]))
         pdm = ("<h3>PdM range</h3>\n<p>PdM range is calculated only when a source cites usable capacity. "
                "Nissan lists 75 kWh as “Usage/Net Battery Capacity” for the 2026 LEAF SV+ "
                "(<a href=\"%s\">manufacturer specifications</a>). "
@@ -686,7 +750,13 @@ def constats(lignes, lang):
                "PdM range is left blank.</p>") % (
             esc(leaf["url_utile"]), esc(_fmt_lang(leaf["conso_d"], lang)), esc(_fmt_lang(leaf["autonomie_pdm_d"], lang)),
             esc(_fmt_lang(leaf["temp_d"], lang)), esc(_fmt_lang(Decimal(leaf["autonomie_rncan"]), lang)))
-    return "\n".join(blocs) + "\n" + melange + "\n" + affichee + "\n" + pdm
+    if lang == "fr":
+        fiat = next(r for r in lignes if r["hors_serie"])
+        fiat_html = ("<h3>Hors série</h3>\n<p>La Fiat 500e 2025 est affichée à part : temps normalisé %s, température %s °C, "
+                     "consommation %s kWh/100 km. Cette consommation est approximative. Elle n'entre dans aucune moyenne, "
+                     "et aucun écart n'est calculé à partir d'elle. Son trajet est écrit %s.</p>") % (
+            esc(_temps_prose(fiat["temps"])), esc(_fmt_lang(fiat["temp_d"], lang)), esc(fiat["conso"]), esc(fiat["trajet"]))
+    return "\n".join(blocs) + "\n" + melange + "\n" + affichee + "\n" + fiat_html + "\n" + pdm
 
 
 def _compte_trajets(lignes):
@@ -707,8 +777,9 @@ def methode(lignes, lang):
     if lang == "fr":
         return """<div class="boite">
 <p>Le temps normalisé additionne la conduite et les recharges. Les pauses sont retranchées. Le chronomètre s'arrête au jalon de 500 km.</p>
-<p>Le libellé <strong>A20 QC MTL</strong> est l'aller-retour LaSalle–Lévis par l'autoroute 20 : départ tôt le matin, 110 km/h, bornes du Québec. C'est le format décrit sur la <a href="/methodologie/">page méthodologie</a>.</p>
-<p>Les autres libellés sont recopiés tels qu'ils sont écrits. Le fichier ne donne pas, pour eux, de vitesse cible ni de point de départ. On ne les complète pas.</p>
+<p>Le libellé <strong>A20 MTL-QC</strong> est l'aller-retour LaSalle–Lévis par l'autoroute 20 : départ tôt le matin, 110 km/h, bornes du Québec. C'est le format décrit sur la <a href="/methodologie/">page méthodologie</a>. Quand le tableau source écrit « A20 MTL-QC* », l'astérisque est conservé tel quel. Il est marqué * dans le tableau source, sans autre interprétation.</p>
+<p>Les autres libellés sont recopiés tels qu'ils sont écrits. Le tableau ne donne pas, pour eux, de vitesse cible ni de point de départ. On ne les complète pas.</p>
+<p>La Fiat 500e 2025 est hors série. Sa consommation est notée approximative. Elle n'entre dans aucune moyenne, et aucun écart n'est calculé à partir d'elle.</p>
 %s
 <p>Écart (%%) = (consommation mesurée moins cote Route) divisé par la cote Route, fois 100. Un écart positif veut dire que l'essai a consommé plus que la cote Route.</p>
 <p>Autonomie PdM (km) = capacité utile (kWh) divisée par la consommation mesurée (kWh/100 km), fois 100. On ne la calcule que si une source dit la capacité utile ou nette. Ce n'est pas une cote officielle.</p>
@@ -716,8 +787,9 @@ def methode(lignes, lang):
 </div>""" % liste
     return """<div class="boite">
 <p>Normalized time adds driving and charging. Breaks are subtracted. The clock stops at the 500 km mark.</p>
-<p>The label <strong>A20 QC MTL</strong> is the LaSalle–Lévis round trip on Highway 20: an early-morning start, 110 km/h, and Quebec's chargers. That format is described on the <a href="/en/methodology/">methodology page</a>.</p>
-<p>The other labels are copied as written. For those labels, the file does not give a target speed or a starting point. We do not fill them in.</p>
+<p>The label <strong>A20 MTL-QC</strong> is the LaSalle–Lévis round trip on Highway 20: an early-morning start, 110 km/h, and Quebec's chargers. That format is described on the <a href="/en/methodology/">methodology page</a>. Where the source table writes “A20 MTL-QC*”, the asterisk is kept as written. It is marked * in the source table, with no further reading.</p>
+<p>The other labels are copied as written. For those labels, the table does not give a target speed or a starting point. We do not fill them in.</p>
+<p>The 2025 Fiat 500e is outside the series. Its consumption is marked approximate. It is left out of every average, and no gap is calculated from it.</p>
 %s
 <p>Gap (%%) = (measured consumption minus the highway rating) divided by the highway rating, times 100. A positive gap means the run used more energy than the highway rating.</p>
 <p>PdM range (km) = usable capacity (kWh) divided by measured consumption (kWh/100 km), times 100. We calculate it only when a source calls the capacity usable or net. It is not an official rating.</p>
@@ -777,7 +849,7 @@ def tableau(lignes, lang):
             _cellule(r["saison"]),
             _cellule(temp, True),
             _cellule(r["temps"], True),
-            _cellule(_fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else "", True),
+            _cellule(_fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"], True),
             _cellule(""),
             _cellule(""),
             "<td class=\"num\">%s</td>" % cote,
@@ -853,21 +925,21 @@ def contenu(lignes, lang):
     nom_accueil = "Home" if lang == "en" else "Accueil"
     if lang == "fr":
         titre = "Autonomie réelle des véhicules électriques : les mesures du Défi 500 km"
-        ouverture = ("Cette page rassemble les %d essais inscrits au fichier de résultats du Défi 500 km. "
-                     "Chaque ligne reprend les valeurs du fichier : véhicule, trajet, température, temps normalisé, "
-                     "consommation, recharges et puissance maximale lorsque la cellule est remplie. "
+        ouverture = ("Cette page reprend les %d lignes du tableau officiel du Défi 500 km : "
+                     "17 essais sur d'autres trajets, 25 essais sur la boucle A20 MTL-QC, "
+                     "et la Fiat 500e 2025 hors série. "
                      "Les dates d'essai n'y sont pas. On ne les ajoute pas. "
-                     "Une cellule vide veut dire que la valeur n'est pas au fichier.") % n
+                     "Une cellule vide veut dire que la valeur n'est pas au tableau.") % n
         h_methode = "Méthode"
         h_constats = "Ce que les essais montrent"
         h_tableau = "Tous les essais"
-        intro_tableau = ("Le tableau est trié par trajet, puis par temps normalisé. On peut trier une colonne en cliquant son titre. "
-                         "Sans script, toutes les lignes restent là. S/O est la marque du fichier quand la recharge ne s'applique pas.")
+        intro_tableau = ("Les lignes suivent l'ordre du tableau officiel. On peut trier une colonne en cliquant son titre. "
+                         "Sans script, toutes les lignes restent là. S/O est la marque du tableau quand la recharge ne s'applique pas.")
         h_courbes = "Courbes de recharge"
         courbes = ("Le fichier ne contient pas de courbe de recharge, c'est-à-dire une suite de puissances selon le niveau de charge. "
                    "Cette page n'en publie pas.")
         h_sources = "Sources"
-        source_fichier = "Fichier de résultats du Défi 500 km"
+        source_fichier = "Tableau officiel, fichier CSV"
         source_nrcan = ("Cotes de <a href=\"%s\">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) » et colonne « Autonomie (km) ». "
                         "Le guide appelle l'autonomie la distance estimée sur une batterie pleine. "
                         "Les cotes du guide sont reprises sous la Licence du gouvernement ouvert.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
@@ -876,21 +948,21 @@ def contenu(lignes, lang):
         resultats_href = "/resultats/"
     else:
         titre = "Real-world electric vehicle range: 500 km Challenge measurements"
-        ouverture = ("This page gathers the %d runs recorded in the 500 km Challenge results file. "
-                     "Each row repeats the file's values: vehicle, route, temperature, normalized time, "
-                     "consumption, charging stops and peak power when the cell is filled in. "
-                     "Test dates are not in the file. We do not add them. "
-                     "An empty cell means the value is not in the file.") % n
+        ouverture = ("This page repeats the %d rows of the official 500 km Challenge table: "
+                     "17 runs on other routes, 25 runs on the A20 MTL-QC loop, "
+                     "and the 2025 Fiat 500e outside the series. "
+                     "Test dates are not in the table. We do not add them. "
+                     "An empty cell means the value is not in the table.") % n
         h_methode = "Method"
         h_constats = "What the runs show"
         h_tableau = "Every run"
-        intro_tableau = ("The table is sorted by route, then by normalized time. Click a heading to sort. "
-                         "Without the script, every row is still there. S/O in the file is shown as N/A when charging does not apply.")
+        intro_tableau = ("The rows follow the order of the official table. Click a heading to sort. "
+                         "Without the script, every row is still there. S/O in the table is shown as N/A when charging does not apply.")
         h_courbes = "Charging curves"
         courbes = ("The file does not contain charging curves, meaning a series of power readings against state of charge. "
                    "This page does not publish any.")
         h_sources = "Sources"
-        source_fichier = "500 km Challenge results file"
+        source_fichier = "Official table, CSV file"
         source_nrcan = ("<a href=\"%s\">Natural Resources Canada</a> ratings, %s, “Route (kWh/100 km)” column and “Autonomie (km)” column. "
                         "The guide's range is the estimated distance on a full battery. "
                         "The guide's ratings are reused under the Open Government Licence.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
@@ -932,7 +1004,7 @@ def contenu(lignes, lang):
         tableau(lignes, lang),
         esc(h_courbes), courbes,
         esc(h_sources),
-        esc(resultats.URL_VUE), esc(source_fichier),
+        esc(csv_href), esc(source_fichier),
         source_nrcan,
         esc(resultats_href), esc(lib_resultats),
         JS,
@@ -1011,8 +1083,7 @@ def noeud_dataset(lang, url, csv_url, id_org):
             "contentUrl": csv_url,
         }],
         "isBasedOn": [
-            {"@type": "Dataset", "name": "Fichier de résultats du Défi 500 km" if lang == "fr" else "500 km Challenge results file",
-             "url": resultats.URL_VUE},
+            {"@type": "Dataset", "name": "Tableau officiel du Défi 500 km" if lang == "fr" else "Official 500 km Challenge table"},
             {"@type": "Dataset", "name": NRCAN_TITRE, "url": NRCAN_URL,
              "creator": {"@type": "Organization", "name": "Ressources naturelles Canada" if lang == "fr" else "Natural Resources Canada"},
              "dateModified": NRCAN_DATE},
@@ -1022,12 +1093,12 @@ def noeud_dataset(lang, url, csv_url, id_org):
 
 def resume_chiffres(lignes):
     """Chiffres pour le rapport, calculés sur les mêmes lignes que la page."""
-    a20 = stats_trajet([r for r in lignes if r["trajet"] == "A20 QC MTL"])
-    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None]
-    temps = [r["temp_d"] for r in lignes if r["temp_d"] is not None]
+    a20 = stats_trajet([r for r in lignes if r["bloc"] == "A20 MTL-QC" and not r["hors_serie"]])
+    tous = [r["ecart_route_d"] for r in lignes if r["ecart_route_d"] is not None and not r["hors_serie"]]
+    temps = [r["temp_d"] for r in lignes if r["temp_d"] is not None and not r["hors_serie"]]
     return {
         "n": len(lignes),
-        "n_masquees_attendues": sum(1 for r in lignes if r["masquee"]),
+        "n_hors": sum(1 for r in lignes if r["hors_serie"]),
         "trajets": _compte_trajets(lignes),
         "temp_min": min(temps),
         "temp_max": max(temps),

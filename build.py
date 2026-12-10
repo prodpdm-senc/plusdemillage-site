@@ -1292,29 +1292,35 @@ def _nettoyer_fiches(dossier, slugs):
 
 
 def construire_resultats(index_par_langue, articles):
-    lignes = resultats.charger_resultats()
-    if not lignes:
+    tout = resultats.charger_tableau()
+    if not tout:
         print("AVERTISSEMENT : aucune donnée de résultats ; page non générée")
         return []
-    resultats.attribuer_slugs(lignes)
-    liens = {lang: resultats.articles_pour(lignes, articles[lang], lang) for lang in ("fr", "en")}
-    lies = {d["slug"]: resultats.essais_lies(d, lignes) for d in lignes}
+    resultats.attribuer_slugs(tout)
+    lignes = [d for d in tout if not d.get("hors_serie")]
+    hors = [d for d in tout if d.get("hors_serie")]
+    lignes.sort(key=lambda d: (d.get("minutes") is None, d.get("minutes") or 0))
+    liens = {}
+    for lang in ("fr", "en"):
+        trouves = resultats.articles_pour(tout, articles[lang], lang)
+        liens[lang] = resultats.completer_articles(tout, trouves, articles[lang], lang)
+    lies = {d["slug"]: resultats.essais_lies(d, tout) for d in tout}
     for lang, sortie, jumelle in (("fr", "resultats", "/en/results/"), ("en", "en/results", "/resultats/")):
         t = resultats.TEXTES[lang]
         moi = "/" + sortie + "/"
         alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
         url = SITE + moi
         page = gabarit_page(index_par_langue[lang], t["titre"] + " | Plus de Millage", t["desc"], lang, 1,
-                            resultats.contenu_page(lang, lignes), jumelle, alt,
+                            resultats.contenu_page(lang, lignes, hors), jumelle, alt,
                             url, graph_resultats(lang, url, lignes))
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
-    slugs = {d["slug"] for d in lignes}
+    slugs = {d["slug"] for d in tout}
     for lang, sortie in (("fr", "resultats"), ("en", "en/results")):
         dossier = ROOT / sortie
         _nettoyer_fiches(dossier, slugs)
-        for d in lignes:
+        for d in tout:
             slug = d["slug"]
             chemin_fr = "/resultats/%s/" % slug
             chemin_en = "/en/results/%s/" % slug
@@ -1333,9 +1339,9 @@ def construire_resultats(index_par_langue, articles):
             cible = dossier / slug
             cible.mkdir(parents=True, exist_ok=True)
             (cible / "index.html").write_text(page, encoding="utf-8")
-    n_articles = sum(1 for d in lignes if liens["fr"].get(d["slug"]))
-    print("Fiches : %d essai(s), %d avec un article de blogue correspondant" % (len(lignes), n_articles))
-    return lignes
+    n_articles = sum(1 for d in tout if liens["fr"].get(d["slug"]))
+    print("Fiches : %d essai(s), %d avec un article de blogue correspondant" % (len(tout), n_articles))
+    return tout
 
 
 # ---------------------------------------------------------------- accueil anglais
@@ -1541,8 +1547,7 @@ def construire_donnees(index_par_langue, articles):
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
         (dossier / csv_nom).write_text(donnees_defi.csv_texte(lignes, lang), encoding="utf-8-sig")
-    print("Données : %d essai(s), source %s, %d ligne(s) d'autres trajets incluse(s)"
-          % (len(lignes), paquet["origine"], paquet["n_masquees"]))
+    print("Données : %d essai(s), source %s" % (len(lignes), paquet["origine"]))
     return lignes
 
 
