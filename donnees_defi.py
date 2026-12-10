@@ -214,6 +214,7 @@ COLONNES_CSV = [
     ("capacite_utile", "Capacité utilisable (kWh)", "Usable capacity (kWh)"),
     ("source_utile", "Source de la capacité utilisable", "Usable capacity source"),
     ("autonomie_pdm", "Autonomie validée PDM (km)", "PDM validated range (km)"),
+    ("autonomie_conservee", "Autonomie conservée (%)", "Range retained (%)"),
     ("recharges", "Recharges", "Charging stops"),
     ("pmax", "Puissance maximale de recharge (kW)", "Peak charging power (kW)"),
     ("note", "Note", "Note"),
@@ -427,6 +428,12 @@ def charger_nrcan():
     return index
 
 
+# Autonomie retenue quand le guide donne plusieurs valeurs pour un même essai.
+AUTONOMIE_RETENUE = {
+    ("Cadillac", "Vistiq Sport 2026"): 491,  # chargeur de 11,5 kW (483 km avec celui de 19,2 kW)
+}
+
+
 def _associer(ligne, guide):
     cle = (ligne["constructeur"], ligne["modele"])
     voulu = APPARIEMENTS.get(cle)
@@ -443,6 +450,8 @@ def _associer(ligne, guide):
         return None
     autonomies = {r["autonomie"] for r in trouves}
     autonomie = next(iter(autonomies)) if len(autonomies) == 1 else None
+    if cle in AUTONOMIE_RETENUE:
+        autonomie = Decimal(AUTONOMIE_RETENUE[cle])
     return {
         "route": next(iter(routes)),
         "autonomie": autonomie,
@@ -487,6 +496,8 @@ def enrichir(brut, guide, articles):
         autonomie_pdm = None
         if capacite is not None and conso is not None and conso != 0 and not d.get("hors_serie"):
             autonomie_pdm = (capacite / conso * 100 * MARGE).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        autonomie_rncan = assoc["autonomie"] if assoc and not d.get("hors_serie") else None
+        conservee = (autonomie_pdm / autonomie_rncan * 100) if autonomie_pdm is not None and autonomie_rncan else None
         slug = d.get("slug") or ""
         articles_fr = liens["fr"].get(slug, []) if slug else []
         ligne = {
@@ -513,6 +524,7 @@ def enrichir(brut, guide, articles):
             "ecart_route": _fmt1(ecart_route) if ecart_route is not None else "",
             "ecart_route_d": ecart_route,
             "autonomie_rncan": _fmt(assoc["autonomie"]) if assoc and not d.get("hors_serie") and assoc["autonomie"] is not None else "",
+            "autonomie_rncan_d": autonomie_rncan,
             "autonomies_distinctes": [_fmt(v) for v in assoc["autonomies_distinctes"]] if assoc and not d.get("hors_serie") else [],
             "capacite_fichier": _fmt(_num(d["batterie"])) if _num(d["batterie"]) is not None else "",
             "capacite_utile": _fmt(capacite) if capacite is not None and not d.get("hors_serie") else "",
@@ -520,6 +532,8 @@ def enrichir(brut, guide, articles):
             "url_utile": utile["url"] if utile and not d.get("hors_serie") else "",
             "autonomie_pdm": _fmt(autonomie_pdm) if autonomie_pdm is not None else "",
             "autonomie_pdm_d": autonomie_pdm,
+            "autonomie_conservee": _fmt(conservee.quantize(Decimal("1"), rounding=ROUND_HALF_UP)) if conservee is not None else "",
+            "autonomie_conservee_d": conservee,
             "recharges": d["recharges"],
             "pmax": d["pmax"],
             "temps_recharge": d["temps_recharge"],
@@ -607,17 +621,17 @@ def verifier(lignes):
         ("Ford", "F150 Lightning Plat. 2024"): ("17.7", "", "483", "0", "41.2"),
         ("Kia", "EV9 Land AWD 2025"): ("20.4", "", "451", "-17", "33.7"),
         ("Cadillac", "Optiq Sport 2025"): ("9.4", "", "486", "8", "24.4"),
-        ("Cadillac", "Vistiq Sport 2026"): ("9.3", "", "", "2", "29.4"),
+        ("Cadillac", "Vistiq Sport 2026"): ("9.3", "", "491", "2", "29.4"),
         ("Chevrolet", "Silverado EV 4WT 2024"): ("-3.4", "", "724", "8", "34.5"),
         ("Kia", "EV4 GT-Line 2026"): ("-15.1", "", "488", "10", "17.4"),
         ("Polestar", "4 Dual Motor LR 2026"): ("-4.6", "", "451", "3", "24.9"),
         ("Ford", "Mach-e LR AWD 2024"): ("7.6", "", "483", "9", "24"),
         ("Hyundai", "Ioniq5 RWD 2024"): ("19.8", "", "488", "3", "26"),
-        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "", "15", "20.8"),
+        ("Kia", "EV5 GT-Line 2RM 2027"): ("-5.5", "", "457", "15", "20.8"),
         ("Kia", "EV6 Land AWD 2025"): ("-8.2", "", "475", "15", "20.2"),
         ("BMW", "i4 eDrive40 2025"): ("32.3", "", "512", "-20", "25"),
         ("Chevrolet", "Bolt RS 2027"): ("3.0", "", "422", "6", "20.4"),
-        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "", "-6", "21.4"),
+        ("BMW", "iX3 50 Drive 21po 2027"): ("0.5", "", "641", "-6", "21.4"),
         ("Porsche", "Macan Électrique RWD 2025"): ("-20.3", "", "507", "22", "18.5"),
         ("Toyota", "bZ XLE AWD 2026"): ("37.7", "", "468", "-12", "26.3"),
         ("Chevrolet", "Equinox EV 2RS FWD"): ("9.9", "", "513", "24", "23.3"),
@@ -631,6 +645,13 @@ def verifier(lignes):
                          (("Chevrolet", "Silverado EV 4WT 2024"), "608")):
         if par[cle]["autonomie_pdm"] != attendu:
             raise SystemExit("Autonomie validée PDM %s : %s au lieu de %s" % (cle, par[cle]["autonomie_pdm"], attendu))
+    if par[("Nissan", "LEAF SV+ 2026")]["autonomie_conservee"] != "72":
+        raise SystemExit("Autonomie conservée LEAF : %s" % par[("Nissan", "LEAF SV+ 2026")]["autonomie_conservee"])
+    if par[("Fiat", "500e 2025")]["autonomie_conservee"]:
+        raise SystemExit("Autonomie conservée inattendue (Fiat)")
+    for cle, attendu in ((("Cadillac", "Vistiq Sport 2026"), "491"), (("BMW", "iX3 50 Drive 21po 2027"), "641"), (("Kia", "EV5 GT-Line 2RM 2027"), "457")):
+        if par[cle]["autonomie_rncan"] != attendu:
+            raise SystemExit("Autonomie RNCan inattendue : %s %s" % (cle, par[cle]["autonomie_rncan"]))
     if par[("Fiat", "500e 2025")]["autonomie_pdm"]:
         raise SystemExit("La Fiat hors série ne doit pas avoir d'autonomie PDM")
     if par[("Cadillac", "Vistiq Sport 2026")]["autonomies_distinctes"] != ["483", "491"]:
@@ -716,6 +737,31 @@ def plages(lignes):
     return sortie
 
 
+def plages_conservee(lignes):
+    """Autonomie conservée moyenne (autonomie validée PDM ÷ autonomie RNCan) par plage de température."""
+    avec = [r for r in lignes if r["autonomie_conservee_d"] is not None and r["temp_d"] is not None and not r["hors_serie"]]
+    defs = (("froid", lambda t: t <= 0), ("frais", lambda t: 0 < t <= 10), ("doux", lambda t: t > 10))
+    sortie = []
+    for cle, test in defs:
+        groupe = [r for r in avec if test(r["temp_d"])]
+        sortie.append((cle, len(groupe), _moyenne([r["autonomie_conservee_d"] for r in groupe])))
+    return sortie
+
+
+def texte_conservee(lignes, lang):
+    (_, n1, m1), (_, n2, m2), (_, n3, m3) = plages_conservee(lignes)
+    p1, p2, p3 = (_pct(m, lang, signe=False) for m in (m1, m2, m3))
+    if lang == "fr":
+        return (" Autonomie conservée = autonomie validée PDM ÷ autonomie RNCan. "
+                "À 0 °C ou moins, elle est en moyenne de %s (%d essais) ; de 1 à 10 °C, de %s (%d essais) ; au-dessus de 10 °C, de %s (%d essais). "
+                "Pour le Cadillac Vistiq, le guide donne 491 km (chargeur de 11,5 kW) et 483 km (19,2 kW) : on retient 491 km. "
+                "L'autonomie RNCan combine ville et route, alors que le Défi se roule à vitesse d'autoroute.") % (p1, n1, p2, n2, p3, n3)
+    return (" Range retained = PDM validated range ÷ NRCan range. "
+            "At 0 °C or below it averages %s (%d runs); from 1 to 10 °C, %s (%d runs); above 10 °C, %s (%d runs). "
+            "For the Cadillac Vistiq the guide gives 491 km (11.5 kW charger) and 483 km (19.2 kW); we use 491 km. "
+            "NRCan's range blends city and highway driving, whereas the Challenge is driven at highway speed.") % (p1, n1, p2, n2, p3, n3)
+
+
 def graphique(lignes, lang):
     """Nuage de points : température (x) et écart avec la cote Route (y)."""
     comp = comparables(lignes)
@@ -756,11 +802,11 @@ def _sans_accent(texte):
 
 def tableau(lignes, lang):
     if lang == "fr":
-        titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart", "Autonomie validée PDM"]
-        legende = "<span class=\"ordre-b\">Du plus froid au plus doux. </span><span class=\"ordre-m\">Par ordre alphabétique. </span>Température en °C, consommation et cote Route en kWh/100 km, autonomie en km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
+        titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart", "Autonomie RNCan", "Autonomie validée PDM", "Conservée"]
+        legende = "<span class=\"ordre-b\">Du plus froid au plus doux. </span><span class=\"ordre-m\">Par ordre alphabétique. </span>Température en °C, consommation et cote Route en kWh/100 km, autonomie en km. Conservée = autonomie validée PDM ÷ autonomie RNCan. Le tiret veut dire : pas de donnée correspondante au guide de RNCan."
     else:
-        titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap", "PDM validated range"]
-        legende = "<span class=\"ordre-b\">Coldest first. </span><span class=\"ordre-m\">In alphabetical order. </span>Temperature in °C, consumption and highway rating in kWh/100 km, range in km. A dash means no matching highway rating in the NRCan guide."
+        titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap", "NRCan range", "PDM validated range", "Retained"]
+        legende = "<span class=\"ordre-b\">Coldest first. </span><span class=\"ordre-m\">In alphabetical order. </span>Temperature in °C, consumption and highway rating in kWh/100 km, range in km. Retained = PDM validated range ÷ NRCan range. A dash means no matching data in the NRCan guide."
     entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
     tous = sorted(lignes, key=lambda r: (r["temp_d"] is None, r["temp_d"] if r["temp_d"] is not None else 0, r["conso_d"] or 0))
@@ -778,10 +824,15 @@ def tableau(lignes, lang):
             ecart, classe, cote = "\u2014", "vide", "\u2014"
         conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
         pdm = _fmt_lang(r["autonomie_pdm_d"], lang) if r["autonomie_pdm_d"] is not None else "\u2014"
+        rncan = _fmt_lang(r["autonomie_rncan_d"], lang) if r["autonomie_rncan_d"] is not None else "\u2014"
+        if r["autonomie_conservee_d"] is not None:
+            conservee = r["autonomie_conservee"] + ("\u00a0%" if lang == "fr" else "%")
+        else:
+            conservee = "\u2014"
         temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
-        corps.append('<tr style="--o:%d"><th scope="row">%s</th><td class="num" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num %s" data-l="%s">%s</td><td class="num %s ec" data-l="%s">%s</td><td class="num pdm" data-l="%s">%s</td></tr>' % (
+        corps.append('<tr style="--o:%d"><th scope="row">%s</th><td class="num" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num %s" data-l="%s">%s</td><td class="num %s ec" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num pdm" data-l="%s">%s</td><td class="num" data-l="%s">%s</td></tr>' % (
             alpha[id(r)], nom, esc(titres[1]), esc(temp), esc(titres[2]), esc(conso), "vide" if classe == "vide" else "", esc(titres[3]), esc(cote),
-            classe, esc(titres[4]), esc(ecart), esc(titres[5]), esc(pdm)))
+            classe, esc(titres[4]), esc(ecart), esc(titres[5]), esc(rncan), esc(titres[6]), esc(pdm), esc(titres[7]), esc(conservee)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -843,7 +894,7 @@ CSS = """
 .article.donnees table.essais td{display:block;padding:0;border:0;text-align:left;white-space:normal}
 .article.donnees table.essais td::before{content:attr(data-l);display:block;font:700 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .article.donnees table.essais td.num{font-size:16px;text-align:left}
-.article.donnees table.essais td.pdm{grid-column:span 2;font-size:18px}
+.article.donnees table.essais td.pdm{font-size:18px}
 .article.donnees .nuage text.ax{font-size:21px}
 .article.donnees .nuage .pt{r:11px}
 }
@@ -912,6 +963,7 @@ def contenu(lignes, lang):
         b_res, href_res = "All results", "/en/results/"
         b_meth, href_meth = "Our method", "/en/methodology/"
         b_csv = "Download the CSV"
+    lire += texte_conservee(lignes, lang)
     cartes = "".join(
         '<div class="stat %s"><span class="t">%s</span><span class="n">%s</span><span class="s">%s</span></div>' % (
             cle, esc(etiquettes[cle]), esc(_pct(moy, lang)), esc(sous % k))
@@ -978,6 +1030,7 @@ def noeud_dataset(lang, url, csv_url, id_org):
             ("Temps normalisé", "h", "Conduite et recharges, pauses retranchées."),
             ("Autonomie validée PDM", "km", "Capacité de batterie utilisable divisée par la consommation mesurée, fois 100, moins 2 % de marge."),
             ("Autonomie RNCan", "km", "Distance estimée du guide sur une charge complète."),
+            ("Autonomie conservée", "%", "Autonomie validée PDM divisée par l'autonomie RNCan, fois 100."),
             ("Puissance maximale de recharge", "kW", "Puissance maximale inscrite, si la cellule est remplie."),
             ("Trajet", "libellé", "Libellé de trajet inscrit au fichier."),
         ]
@@ -995,6 +1048,7 @@ def noeud_dataset(lang, url, csv_url, id_org):
             ("Normalized time", "h", "Driving and charging, with breaks subtracted."),
             ("PDM validated range", "km", "Usable battery capacity divided by measured consumption, times 100, minus a 2% margin."),
             ("NRCan range", "km", "The guide's estimated distance on a full charge."),
+            ("Range retained", "%", "PDM validated range divided by the NRCan range, times 100."),
             ("Peak charging power", "kW", "Peak power recorded, when the cell is filled in."),
             ("Route", "", "Route label recorded in the file."),
         ]
