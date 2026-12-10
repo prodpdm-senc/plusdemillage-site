@@ -673,22 +673,28 @@ def graphique(lignes, lang):
 def tableau(lignes, lang):
     if lang == "fr":
         titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart"]
-        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km."
+        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
     else:
         titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap"]
-        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km."
+        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km. A dash means no matching highway rating in the NRCan guide."
     entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
-    for r in comparables(lignes):
+    tous = sorted(lignes, key=lambda r: (r["temp_d"] is None, r["temp_d"] if r["temp_d"] is not None else 0, r["conso_d"] or 0))
+    for r in tous:
         nom = _veh(r)
         if r["lien_fiche"]:
             href = "/en/results/%s/" % r["slug"] if lang == "en" else r["lien_fiche"]
             nom = '<a href="%s">%s</a>' % (esc(href), nom)
-        ecart = _moins(_signe(r["ecart_route_d"], lang)) + (" %" if lang == "fr" else "%")
-        classe = "plus" if r["ecart_route_d"] > 0 else "moins"
-        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td></tr>' % (
-            nom, esc(_moins(_fmt_lang(r["temp_d"], lang))), esc(_fmt_lang(r["conso_d"], lang)),
-            esc(_fmt_lang(r["cote_route_d"], lang)), classe, esc(ecart)))
+        if r["ecart_route_d"] is not None:
+            ecart = _moins(_signe(r["ecart_route_d"], lang)) + ("\u00a0%" if lang == "fr" else "%")
+            classe = "plus" if r["ecart_route_d"] > 0 else "moins"
+            cote = _fmt_lang(r["cote_route_d"], lang)
+        else:
+            ecart, classe, cote = "\u2014", "vide", "\u2014"
+        conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
+        temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
+        corps.append('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num %s">%s</td></tr>' % (
+            nom, esc(temp), esc(conso), classe, esc(cote), classe, esc(ecart)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
 <caption>%s</caption>
@@ -730,6 +736,7 @@ CSS = """
 .article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
 .article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais td.vide{color:var(--muted)}
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
@@ -757,11 +764,11 @@ def contenu(lignes, lang):
         h_nuage = "Un essai, un point"
         intro_nuage = ("Plus il fait froid, plus on s'éloigne de la cote. La ligne pointillée, c'est la cote RNCan : "
                        "au-dessus, on a consommé plus qu'elle ; en dessous, moins.")
-        h_tab = "Les %d essais" % n
+        h_tab = "Les %d essais" % len(lignes)
         lire = ("Écart = (consommation mesurée − cote Route) ÷ cote Route. Un écart positif veut dire qu'on a consommé plus que la cote. "
                 "Chaque essai est un seul trajet, dans les conditions du jour. "
-                "On ne garde ici que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
-                "%d essais sur %d. La Fiat 500e 2025, hors série, n'en fait pas partie.") % (n, len(lignes))
+                "Les chiffres et le nuage de points ne comptent que les essais dont le modèle, l'année et la version correspondent à une ligne du guide de RNCan : "
+                "%d essais sur %d. Les autres sont dans le tableau, sans écart. La Fiat 500e 2025 est hors série : sa consommation est approximative.") % (n, len(lignes))
         source = ('Cotes : <a href="%s">Ressources naturelles Canada</a>, %s, colonne « Route (kWh/100 km) », '
                   "reprises sous la Licence du gouvernement ouvert. "
                   "La cote Route de RNCan mélange l'autoroute et la route rurale.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
@@ -780,11 +787,11 @@ def contenu(lignes, lang):
         h_nuage = "One run, one dot"
         intro_nuage = ("The colder it gets, the further we drift from the rating. The dashed line is the NRCan rating: "
                        "above it, we used more than the rating; below it, less.")
-        h_tab = "The %d runs" % n
+        h_tab = "All %d runs" % len(lignes)
         lire = ("Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. "
                 "Each run is a single trip, in the conditions of the day. "
-                "Only runs whose model, year and trim match a row of the NRCan guide are kept here: "
-                "%d of %d runs. The 2025 Fiat 500e, outside the series, is not part of it.") % (n, len(lignes))
+                "The figures and the dot chart only count runs whose model, year and trim match a row of the NRCan guide: "
+                "%d of %d runs. The others are in the table, without a gap. The 2025 Fiat 500e is outside the series: its consumption is approximate.") % (n, len(lignes))
         source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
                   "reused under the Open Government Licence. "
                   "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))

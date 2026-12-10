@@ -86,6 +86,7 @@
 .article.donnees table.essais thead th{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .article.donnees table.essais .num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
 .article.donnees table.essais td.plus{color:var(--accent-text)}
+.article.donnees table.essais td.vide{color:var(--muted)}
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
@@ -151,36 +152,59 @@
 <circle class="pt doux" cx="589.8" cy="247.5" r="7"><title>Chevrolet Bolt EUV 2023, 15 °C : −2.5 %</title></circle>
 <circle class="pt doux" cx="664.9" cy="254.5" r="7"><title>VW ID4 Pro S AWD 2024, 20 °C : −4.1 %</title></circle>
 </svg>
-    <h2>The 20 runs</h2>
+    <h2>All 43 runs</h2>
     <div class="scroll" tabindex="0">
 <table class="essais">
-<caption>Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km.</caption>
+<caption>Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km. A dash means no matching highway rating in the NRCan guide.</caption>
 <thead><tr><th scope="col">Vehicle</th><th scope="col" class="num">Temp.</th><th scope="col" class="num">Measured</th><th scope="col" class="num">NRCan rating</th><th scope="col" class="num">Gap</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="/en/results/kia-ev9-land-awd-2025-hiver/">Kia EV9 Land AWD 2025</a></th><td class="num">−17</td><td class="num">33.7</td><td class="num">28</td><td class="num plus">+20.4%</td></tr>
-<tr><th scope="row"><a href="/en/results/tesla-model-y-lr-2020-hiver/">Tesla Model Y LR 2020</a></th><td class="num">−17</td><td class="num">23.7</td><td class="num">18.3</td><td class="num plus">+29.5%</td></tr>
-<tr><th scope="row"><a href="/en/results/nissan-leaf-sv-2026-hiver/">Nissan LEAF SV+ 2026</a></th><td class="num">−15</td><td class="num">22.1</td><td class="num">19.9</td><td class="num plus">+11.1%</td></tr>
-<tr><th scope="row"><a href="/en/results/toyota-bz4x-le-2rm-2023-hiver/">Toyota bZ4X LE 2RM 2023</a></th><td class="num">−10</td><td class="num">28.9</td><td class="num">19.5</td><td class="num plus">+48.2%</td></tr>
-<tr><th scope="row"><a href="/en/results/polestar-2-single-motor-2022-hiver/">Polestar 2 Single Motor 2022</a></th><td class="num">−2</td><td class="num">24.5</td><td class="num">20.9</td><td class="num plus">+17.2%</td></tr>
-<tr><th scope="row"><a href="/en/results/ford-f150-lightning-plat-2024-hiver/">Ford F150 Lightning Plat. 2024</a></th><td class="num">0</td><td class="num">41.2</td><td class="num">35</td><td class="num plus">+17.7%</td></tr>
-<tr><th scope="row"><a href="/en/results/cadillac-vistiq-sport-2026-hiver/">Cadillac Vistiq Sport 2026</a></th><td class="num">2</td><td class="num">29.4</td><td class="num">26.9</td><td class="num plus">+9.3%</td></tr>
-<tr><th scope="row"><a href="/en/results/volvo-c40-rwd-2024-hiver/">Volvo C40 RWD 2024</a></th><td class="num">2</td><td class="num">26.8</td><td class="num">21.8</td><td class="num plus">+22.9%</td></tr>
-<tr><th scope="row"><a href="/en/results/polestar-4-dual-motor-lr-2026-hiver/">Polestar 4 Dual Motor LR 2026</a></th><td class="num">3</td><td class="num">24.9</td><td class="num">26.1</td><td class="num moins">−4.6%</td></tr>
-<tr><th scope="row"><a href="/en/results/honda-prologue-touring-2024-hiver/">Honda Prologue Touring 2024</a></th><td class="num">3</td><td class="num">25.6</td><td class="num">25</td><td class="num plus">+2.4%</td></tr>
-<tr><th scope="row"><a href="/en/results/hyundai-ioniq5-rwd-2024-ete/">Hyundai Ioniq5 RWD 2024</a></th><td class="num">3</td><td class="num">26</td><td class="num">21.7</td><td class="num plus">+19.8%</td></tr>
-<tr><th scope="row"><a href="/en/results/hyundai-ioniq6-rwd-2024-18-ete/">Hyundai Ioniq6 RWD 2024 (18&quot;)</a></th><td class="num">3</td><td class="num">20.2</td><td class="num">16.2</td><td class="num plus">+24.7%</td></tr>
-<tr><th scope="row"><a href="/en/results/kia-ev9-gt-line-2024-ete/">Kia EV9 GT-Line 2024</a></th><td class="num">7</td><td class="num">25.6</td><td class="num">29.2</td><td class="num moins">−12.3%</td></tr>
-<tr><th scope="row"><a href="/en/results/chevrolet-silverado-ev-4wt-2024-ete/">Chevrolet Silverado EV 4WT 2024</a></th><td class="num">8</td><td class="num">34.5</td><td class="num">35.7</td><td class="num moins">−3.4%</td></tr>
-<tr><th scope="row"><a href="/en/results/cadillac-optiq-sport-2025-ete/">Cadillac Optiq Sport 2025</a></th><td class="num">8</td><td class="num">24.4</td><td class="num">22.3</td><td class="num plus">+9.4%</td></tr>
-<tr><th scope="row"><a href="/en/results/ford-mach-e-lr-awd-2024-ete/">Ford Mach-e LR AWD 2024</a></th><td class="num">9</td><td class="num">24</td><td class="num">22.3</td><td class="num plus">+7.6%</td></tr>
-<tr><th scope="row"><a href="/en/results/kia-ev4-gt-line-2026-ete/">Kia EV4 GT-Line 2026</a></th><td class="num">10</td><td class="num">17.4</td><td class="num">20.5</td><td class="num moins">−15.1%</td></tr>
-<tr><th scope="row"><a href="/en/results/tesla-model-3-rwd-2023-ete/">Tesla Model 3 RWD 2023</a></th><td class="num">13</td><td class="num">16</td><td class="num">16.6</td><td class="num moins">−3.6%</td></tr>
-<tr><th scope="row"><a href="/en/results/chevrolet-bolt-euv-2023-ete/">Chevrolet Bolt EUV 2023</a></th><td class="num">15</td><td class="num">19.6</td><td class="num">20.1</td><td class="num moins">−2.5%</td></tr>
-<tr><th scope="row"><a href="/en/results/vw-id4-pro-s-awd-2024-ete/">VW ID4 Pro S AWD 2024</a></th><td class="num">20</td><td class="num">21</td><td class="num">21.9</td><td class="num moins">−4.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/bmw-i4-edrive40-2025-hiver/">BMW i4 eDrive40 2025</a></th><td class="num">−20</td><td class="num">25</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-y-lr-2020-hiver/">Tesla Model Y LR 2020</a></th><td class="num">−17</td><td class="num">23.7</td><td class="num plus">18.3</td><td class="num plus">+29.5%</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev9-land-awd-2025-hiver/">Kia EV9 Land AWD 2025</a></th><td class="num">−17</td><td class="num">33.7</td><td class="num plus">28</td><td class="num plus">+20.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/nissan-leaf-sv-2026-hiver/">Nissan LEAF SV+ 2026</a></th><td class="num">−15</td><td class="num">22.1</td><td class="num plus">19.9</td><td class="num plus">+11.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/mercedes-benz-eqe500-suv-hiver/">Mercedes-Benz EQE500 SUV</a></th><td class="num">−13</td><td class="num">31.6</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/toyota-bz-xle-awd-2026-hiver/">Toyota bZ XLE AWD 2026</a></th><td class="num">−12</td><td class="num">26.3</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/vw-id4-pro-s-awd-2023-hiver/">VW ID4 Pro S AWD 2023</a></th><td class="num">−11</td><td class="num">28.5</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/fiat-500e-2025-hiver/">Fiat 500e 2025</a></th><td class="num">−10</td><td class="num">≈19</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/nissan-ariya-p-e-4force-2023-hiver/">Nissan Ariya P+ e-4force 2023</a></th><td class="num">−10</td><td class="num">28.3</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/toyota-bz4x-le-2rm-2023-hiver/">Toyota bZ4X LE 2RM 2023</a></th><td class="num">−10</td><td class="num">28.9</td><td class="num plus">19.5</td><td class="num plus">+48.2%</td></tr>
+<tr><th scope="row"><a href="/en/results/bmw-ix3-50-drive-21po-2027-ete/">BMW iX3 50 Drive 21po 2027</a></th><td class="num">−6</td><td class="num">21.4</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-kona-ev-2025-hiver/">Hyundai Kona EV 2025</a></th><td class="num">−5</td><td class="num">21.6</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/polestar-2-single-motor-2022-hiver/">Polestar 2 Single Motor 2022</a></th><td class="num">−2</td><td class="num">24.5</td><td class="num plus">20.9</td><td class="num plus">+17.2%</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-blazer-ev-rs-2024-hiver/">Chevrolet Blazer EV RS 2024</a></th><td class="num">0</td><td class="num">27.7</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/ford-f150-lightning-plat-2024-hiver/">Ford F150 Lightning Plat. 2024</a></th><td class="num">0</td><td class="num">41.2</td><td class="num plus">35</td><td class="num plus">+17.7%</td></tr>
+<tr><th scope="row"><a href="/en/results/volvo-ex30-rwd-2025-hiver/">Volvo EX30 RWD 2025</a></th><td class="num">2</td><td class="num">23.7</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/volvo-c40-rwd-2024-hiver/">Volvo C40 RWD 2024</a></th><td class="num">2</td><td class="num">26.8</td><td class="num plus">21.8</td><td class="num plus">+22.9%</td></tr>
+<tr><th scope="row"><a href="/en/results/cadillac-vistiq-sport-2026-hiver/">Cadillac Vistiq Sport 2026</a></th><td class="num">2</td><td class="num">29.4</td><td class="num plus">26.9</td><td class="num plus">+9.3%</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq6-rwd-2024-18-ete/">Hyundai Ioniq6 RWD 2024 (18&quot;)</a></th><td class="num">3</td><td class="num">20.2</td><td class="num plus">16.2</td><td class="num plus">+24.7%</td></tr>
+<tr><th scope="row"><a href="/en/results/polestar-4-dual-motor-lr-2026-hiver/">Polestar 4 Dual Motor LR 2026</a></th><td class="num">3</td><td class="num">24.9</td><td class="num moins">26.1</td><td class="num moins">−4.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/honda-prologue-touring-2024-hiver/">Honda Prologue Touring 2024</a></th><td class="num">3</td><td class="num">25.6</td><td class="num plus">25</td><td class="num plus">+2.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq5-rwd-2024-ete/">Hyundai Ioniq5 RWD 2024</a></th><td class="num">3</td><td class="num">26</td><td class="num plus">21.7</td><td class="num plus">+19.8%</td></tr>
+<tr><th scope="row"><a href="/en/results/rivian-r1t-dual-max-pack-2025-ete/">Rivian R1T Dual Max Pack 2025</a></th><td class="num">5</td><td class="num">25.6</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-3-rwd-2024-ete/">Tesla Model 3 RWD 2024</a></th><td class="num">6</td><td class="num">18.2</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-bolt-rs-2027-ete/">Chevrolet Bolt RS 2027</a></th><td class="num">6</td><td class="num">20.4</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev9-gt-line-2024-ete/">Kia EV9 GT-Line 2024</a></th><td class="num">7</td><td class="num">25.6</td><td class="num moins">29.2</td><td class="num moins">−12.3%</td></tr>
+<tr><th scope="row"><a href="/en/results/cadillac-optiq-sport-2025-ete/">Cadillac Optiq Sport 2025</a></th><td class="num">8</td><td class="num">24.4</td><td class="num plus">22.3</td><td class="num plus">+9.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-silverado-ev-4wt-2024-ete/">Chevrolet Silverado EV 4WT 2024</a></th><td class="num">8</td><td class="num">34.5</td><td class="num moins">35.7</td><td class="num moins">−3.4%</td></tr>
+<tr><th scope="row"><a href="/en/results/ford-mach-e-lr-awd-2024-ete/">Ford Mach-e LR AWD 2024</a></th><td class="num">9</td><td class="num">24</td><td class="num plus">22.3</td><td class="num plus">+7.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev4-gt-line-2026-ete/">Kia EV4 GT-Line 2026</a></th><td class="num">10</td><td class="num">17.4</td><td class="num moins">20.5</td><td class="num moins">−15.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-3-rwd-2023-ete/">Tesla Model 3 RWD 2023</a></th><td class="num">13</td><td class="num">16</td><td class="num moins">16.6</td><td class="num moins">−3.6%</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-bolt-euv-2023-ete/">Chevrolet Bolt EUV 2023</a></th><td class="num">15</td><td class="num">19.6</td><td class="num moins">20.1</td><td class="num moins">−2.5%</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev6-land-awd-2025-ete/">Kia EV6 Land AWD 2025</a></th><td class="num">15</td><td class="num">20.2</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/kia-ev5-gt-line-2rm-2027-ete/">Kia EV5 GT-Line 2RM 2027</a></th><td class="num">15</td><td class="num">20.8</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/mini-countryman-se-2025-ete/">Mini Countryman SE 2025</a></th><td class="num">18</td><td class="num">18.5</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/vw-id4-pro-s-awd-2024-ete/">VW ID4 Pro S AWD 2024</a></th><td class="num">20</td><td class="num">21</td><td class="num moins">21.9</td><td class="num moins">−4.1%</td></tr>
+<tr><th scope="row"><a href="/en/results/porsche-macan-electrique-rwd-2025-ete/">Porsche Macan Électrique RWD 2025</a></th><td class="num">22</td><td class="num">18.5</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq5-awd-2025-ete/">Hyundai IONIQ5 AWD 2025</a></th><td class="num">22</td><td class="num">19.5</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/tesla-model-3-lr-2023-ete/">Tesla Model 3 LR 2023</a></th><td class="num">24</td><td class="num">17.6</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/polestar-3-dual-motor-2025-ete/">Polestar 3 Dual Motor 2025</a></th><td class="num">24</td><td class="num">22.1</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/chevrolet-equinox-ev-2rs-fwd-ete/">Chevrolet Equinox EV 2RS FWD</a></th><td class="num">24</td><td class="num">23.3</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/hyundai-ioniq9-awd-21po-2026-ete/">Hyundai IONIQ9 AWD 21po 2026</a></th><td class="num">25</td><td class="num">23.5</td><td class="num vide">—</td><td class="num vide">—</td></tr>
+<tr><th scope="row"><a href="/en/results/cadillac-lyriq-awd-2025-ete/">Cadillac Lyriq AWD 2025</a></th><td class="num">25</td><td class="num">24.4</td><td class="num vide">—</td><td class="num vide">—</td></tr>
 </tbody>
 </table>
 </div>
-    <p class="petit">Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. Each run is a single trip, in the conditions of the day. Only runs whose model, year and trim match a row of the NRCan guide are kept here: 20 of 43 runs. The 2025 Fiat 500e, outside the series, is not part of it.</p>
+    <p class="petit">Gap = (measured consumption − highway rating) ÷ highway rating. A positive gap means we used more than the rating. Each run is a single trip, in the conditions of the day. The figures and the dot chart only count runs whose model, year and trim match a row of the NRCan guide: 20 of 43 runs. The others are in the table, without a gap. The 2025 Fiat 500e is outside the series: its consumption is approximate.</p>
     <p class="petit">Ratings: <a href="https://ouvert.canada.ca/data/fr/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Natural Resources Canada</a>, Véhicules électriques à batterie 2012-2026 (2026-09-29), “Route (kWh/100 km)” column, reused under the Open Government Licence. NRCan's highway rating blends highway and rural driving.</p>
     <div class="liens">
       <a class="btn btn-yellow" href="/en/results/">All results</a>
