@@ -20,6 +20,7 @@ import csv
 import io
 import json
 import re
+import unicodedata
 import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
@@ -749,16 +750,21 @@ def graphique(lignes, lang):
     return "\n".join(out)
 
 
+def _sans_accent(texte):
+    return "".join(c for c in unicodedata.normalize("NFD", texte) if unicodedata.category(c) != "Mn")
+
+
 def tableau(lignes, lang):
     if lang == "fr":
         titres = ["Véhicule", "Temp.", "Mesuré", "Cote RNCan", "Écart", "Autonomie validée PDM"]
-        legende = "Du plus froid au plus doux. Température en °C, consommation et cote Route en kWh/100 km, autonomie en km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
+        legende = "<span class=\"ordre-b\">Du plus froid au plus doux. </span><span class=\"ordre-m\">Par ordre alphabétique. </span>Température en °C, consommation et cote Route en kWh/100 km, autonomie en km. Le tiret veut dire : pas de cote Route correspondante au guide de RNCan."
     else:
         titres = ["Vehicle", "Temp.", "Measured", "NRCan rating", "Gap", "PDM validated range"]
-        legende = "Coldest first. Temperature in °C, consumption and highway rating in kWh/100 km, range in km. A dash means no matching highway rating in the NRCan guide."
+        legende = "<span class=\"ordre-b\">Coldest first. </span><span class=\"ordre-m\">In alphabetical order. </span>Temperature in °C, consumption and highway rating in kWh/100 km, range in km. A dash means no matching highway rating in the NRCan guide."
     entete = "".join('<th scope="col"%s>%s</th>' % ("" if i == 0 else ' class="num"', esc(t)) for i, t in enumerate(titres))
     corps = []
     tous = sorted(lignes, key=lambda r: (r["temp_d"] is None, r["temp_d"] if r["temp_d"] is not None else 0, r["conso_d"] or 0))
+    alpha = {id(r): i for i, r in enumerate(sorted(lignes, key=lambda r: _sans_accent((r["constructeur"] + " " + r["modele"]).casefold())))}
     for r in tous:
         nom = _veh(r)
         if r["lien_fiche"]:
@@ -773,8 +779,8 @@ def tableau(lignes, lang):
         conso = _fmt_lang(r["conso_d"], lang) if r["conso_d"] is not None else r["conso"]
         pdm = _fmt_lang(r["autonomie_pdm_d"], lang) if r["autonomie_pdm_d"] is not None else "\u2014"
         temp = _moins(_fmt_lang(r["temp_d"], lang)) if r["temp_d"] is not None else ""
-        corps.append('<tr><th scope="row">%s</th><td class="num" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num %s" data-l="%s">%s</td><td class="num %s ec" data-l="%s">%s</td><td class="num pdm" data-l="%s">%s</td></tr>' % (
-            nom, esc(titres[1]), esc(temp), esc(titres[2]), esc(conso), "vide" if classe == "vide" else "", esc(titres[3]), esc(cote),
+        corps.append('<tr style="--o:%d"><th scope="row">%s</th><td class="num" data-l="%s">%s</td><td class="num" data-l="%s">%s</td><td class="num %s" data-l="%s">%s</td><td class="num %s ec" data-l="%s">%s</td><td class="num pdm" data-l="%s">%s</td></tr>' % (
+            alpha[id(r)], nom, esc(titres[1]), esc(temp), esc(titres[2]), esc(conso), "vide" if classe == "vide" else "", esc(titres[3]), esc(cote),
             classe, esc(titres[4]), esc(ecart), esc(titres[5]), esc(pdm)))
     return """<div class="scroll" tabindex="0">
 <table class="essais">
@@ -784,7 +790,7 @@ def tableau(lignes, lang):
 %s
 </tbody>
 </table>
-</div>""" % (esc(legende), entete, "\n".join(corps))
+</div>""" % (legende, entete, "\n".join(corps))
 
 
 CSS = """
@@ -819,12 +825,17 @@ CSS = """
 .article.donnees table.essais td.plus{color:var(--accent-text)}
 .article.donnees table.essais td.vide{color:var(--muted)}
 .article.donnees table.essais tbody th{min-width:12em;font-weight:600}
+.article.donnees .ordre-m{display:none}
 .article.donnees .petit{font-size:15px;color:var(--muted);line-height:1.6}
 .article.donnees .liens{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
 @media(max-width:640px){
 .article.donnees .trio{grid-template-columns:1fr}
 .article.donnees .scroll{overflow:visible;border:0;border-radius:0}
-.article.donnees table.essais,.article.donnees table.essais tbody{display:block;width:100%;min-width:0}
+.article.donnees table.essais{display:block;width:100%;min-width:0}
+.article.donnees table.essais tbody{display:flex;flex-direction:column;width:100%}
+.article.donnees table.essais tr{order:var(--o)}
+.article.donnees .ordre-b{display:none}
+.article.donnees .ordre-m{display:inline}
 .article.donnees table.essais caption{display:block;padding:0 0 10px}
 .article.donnees table.essais thead{display:none}
 .article.donnees table.essais tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;border:1px solid var(--line);background:var(--bg-2);border-radius:16px;padding:14px 16px;margin:0 0 12px}
