@@ -50,6 +50,8 @@ SITE = "https://plusdemillage.com"
 DATE_METHODE = date(2026, 12, 3)
 # Date de publication de la page À propos.
 DATE_APROPOS = date(2026, 12, 10)
+# Date de publication de la page de mesures du Défi 500 km.
+DATE_DONNEES = date(2026, 12, 10)
 
 # Textes de l'interface par langue (le contenu de l'accueil anglais vient de i18n/accueil_en.json)
 UI = {
@@ -278,13 +280,16 @@ def alternates_paire(chemin_fr, chemin_en):
 
 
 def nav_blogue(lang, articles):
-    """Lien du blogue et lien vers la méthodologie, dans l'en-tête."""
+    """Lien du blogue, de la méthodologie et des mesures, dans l'en-tête."""
     liens = []
     if articles:
         liens.append('<a href="blog/">%s</a>' % UI[lang]["blog"])
     href = "/en/methodology/" if lang == "en" else "/methodologie/"
     libelle = "Methodology" if lang == "en" else "Méthodologie"
     liens.append('<a href="%s">%s</a>' % (href, libelle))
+    href_d = "/en/data/" if lang == "en" else "/donnees/"
+    lib_d = "Data" if lang == "en" else "Données"
+    liens.append('<a href="%s">%s</a>' % (href_d, lib_d))
     return "".join(liens)
 
 
@@ -606,6 +611,8 @@ def ecrire_sitemap(articles, essais=None):
         (SITE + "/en/about/", DATE_APROPOS.isoformat()),
         (SITE + "/methodologie/", DATE_METHODE.isoformat()),
         (SITE + "/en/methodology/", DATE_METHODE.isoformat()),
+        (SITE + "/donnees/", DATE_DONNEES.isoformat()),
+        (SITE + "/en/data/", DATE_DONNEES.isoformat()),
         (SITE + "/confidentialite/", None),
         (SITE + "/en/privacy/", None),
     ]
@@ -674,6 +681,8 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.
 - [Méthodologie du Défi 500 km](%s/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 %% et un écart absolu moyen de 5,2 %%.
 - [500 km Challenge methodology](%s/en/methodology/)
+- [Mesures du Défi 500 km](%s/donnees/) : les essais du fichier, avec le trajet, la température, la consommation et l'écart avec la cote Route de RNCan. CSV téléchargeable.
+- [500 km Challenge measurements](%s/en/data/)
 
 ## Pages
 
@@ -714,7 +723,7 @@ One page per run in the results table. The figures are those of the results file
 %s
 """ % (EMAIL, SAME_AS_ALEX[0], SAME_AS_ALEX[1], SAME_AS_ALEX[2], SAME_AS_ALEX[3],
        SITE, SITE, SIMULATEUR, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE,
-       SITE, SITE, SITE, SITE, SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
+       SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, TABLEAU_BORD, SAME_AS[0], BALADO, fr, en, fiches_fr, fiches_en)
     (ROOT / "llms.txt").write_text(texte, encoding="utf-8")
 
 
@@ -795,6 +804,7 @@ TEXTES_METHODE = {
         "tableau_1": "Chaque véhicule testé est inscrit dans les %s, avec les mesures prises par Alex sur la route. Le tableau se met à jour à partir du fichier de résultats. Il est classé par temps total, du plus rapide au plus lent.",
         "lien_resultats": "résultats du Défi 500 km",
         "liste_resultats": "Résultats du Défi 500 km",
+        "liste_donnees": "Mesures du Défi 500 km",
         "tableau_2": "Les colonnes affichées sont le véhicule (constructeur et modèle), la saison des pneus, le temps total, les recharges, le temps de recharge, la consommation (kWh/100 km), la température (°C), la vitesse moyenne (km/h), la vitesse moyenne avec recharge (km/h), la batterie (kWh), la puissance maximale de recharge (kW), le trajet et une note.",
         "tableau_3": "La température, la saison et le trajet varient d'un essai à l'autre : comparez avec prudence. S/O signifie non applicable, lorsqu'aucune recharge n'a été nécessaire.",
         "h_sim": "Le Simulateur Défi 500 km",
@@ -859,6 +869,7 @@ TEXTES_METHODE = {
         "sim_sources": "The model's sources are the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026.",
         "sim_valid": "The simulator was validated against Plus de Millage's 500 km Challenge table: 23 tests, an average consumption deviation of +0.4% and a mean absolute deviation of 5.2%.",
         "h_suite": "Where to go next",
+        "liste_donnees": "500 km Challenge measurements",
         "lien_blog": "Blog",
         "h_faq": "Frequently asked questions",
         "faq": [
@@ -897,6 +908,7 @@ def contenu_methodologie(lang, articles_lang):
     t = TEXTES_METHODE[lang]
     accueil = "/en/" if lang == "en" else "/"
     resultats_href = "/en/results/" if lang == "en" else "/resultats/"
+    donnees_href = "/en/data/" if lang == "en" else "/donnees/"
     blog_href = "/en/blog/" if lang == "en" else "/blog/"
     origine = lien_article(lang, articles_lang, SLUG_ORIGINE, t["lien_origine"])
     article_sim = lien_article(lang, articles_lang, SLUG_SIMULATEUR, t["lien_sim"])
@@ -934,6 +946,7 @@ def contenu_methodologie(lang, articles_lang):
       <li><a href="%s">%s</a></li>
       <li><a href="%s">%s</a></li>
       <li><a href="%s">%s</a></li>
+      <li><a href="%s">%s</a></li>
     </ul>
     <h2 id="faq">%s</h2>
     %s
@@ -950,7 +963,8 @@ def contenu_methodologie(lang, articles_lang):
         esc(t["h_sim"]), t["sim_1"] % (outil, article_sim),
         esc(t["sim_vehicule"]), esc(t["sim_trajet"]), esc(t["sim_meteo"]), esc(t["sim_prive"]),
         esc(t["sim_sources"]), esc(t["sim_valid"]),
-        esc(t["h_suite"]), resultats_href, esc(t["liste_resultats"]), blog_href, esc(t["lien_blog"]),
+        esc(t["h_suite"]), resultats_href, esc(t["liste_resultats"]), donnees_href, esc(t["liste_donnees"]),
+        blog_href, esc(t["lien_blog"]),
         esc(SIMULATEUR), esc(t["lien_sim_outil"]),
         esc(t["h_faq"]), faq,
     )
@@ -1278,29 +1292,35 @@ def _nettoyer_fiches(dossier, slugs):
 
 
 def construire_resultats(index_par_langue, articles):
-    lignes = resultats.charger_resultats()
-    if not lignes:
+    tout = resultats.charger_tableau()
+    if not tout:
         print("AVERTISSEMENT : aucune donnée de résultats ; page non générée")
         return []
-    resultats.attribuer_slugs(lignes)
-    liens = {lang: resultats.articles_pour(lignes, articles[lang], lang) for lang in ("fr", "en")}
-    lies = {d["slug"]: resultats.essais_lies(d, lignes) for d in lignes}
+    resultats.attribuer_slugs(tout)
+    lignes = [d for d in tout if not d.get("hors_serie")]
+    hors = [d for d in tout if d.get("hors_serie")]
+    lignes.sort(key=lambda d: (d.get("minutes") is None, d.get("minutes") or 0))
+    liens = {}
+    for lang in ("fr", "en"):
+        trouves = resultats.articles_pour(tout, articles[lang], lang)
+        liens[lang] = resultats.completer_articles(tout, trouves, articles[lang], lang)
+    lies = {d["slug"]: resultats.essais_lies(d, tout) for d in tout}
     for lang, sortie, jumelle in (("fr", "resultats", "/en/results/"), ("en", "en/results", "/resultats/")):
         t = resultats.TEXTES[lang]
         moi = "/" + sortie + "/"
         alt = alternates_paire(moi, jumelle) if lang == "fr" else alternates_paire(jumelle, moi)
         url = SITE + moi
         page = gabarit_page(index_par_langue[lang], t["titre"] + " | Plus de Millage", t["desc"], lang, 1,
-                            resultats.contenu_page(lang, lignes), jumelle, alt,
+                            resultats.contenu_page(lang, lignes, hors), jumelle, alt,
                             url, graph_resultats(lang, url, lignes))
         dossier = ROOT / sortie
         dossier.mkdir(parents=True, exist_ok=True)
         (dossier / "index.html").write_text(page, encoding="utf-8")
-    slugs = {d["slug"] for d in lignes}
+    slugs = {d["slug"] for d in tout}
     for lang, sortie in (("fr", "resultats"), ("en", "en/results")):
         dossier = ROOT / sortie
         _nettoyer_fiches(dossier, slugs)
-        for d in lignes:
+        for d in tout:
             slug = d["slug"]
             chemin_fr = "/resultats/%s/" % slug
             chemin_en = "/en/results/%s/" % slug
@@ -1319,9 +1339,9 @@ def construire_resultats(index_par_langue, articles):
             cible = dossier / slug
             cible.mkdir(parents=True, exist_ok=True)
             (cible / "index.html").write_text(page, encoding="utf-8")
-    n_articles = sum(1 for d in lignes if liens["fr"].get(d["slug"]))
-    print("Fiches : %d essai(s), %d avec un article de blogue correspondant" % (len(lignes), n_articles))
-    return lignes
+    n_articles = sum(1 for d in tout if liens["fr"].get(d["slug"]))
+    print("Fiches : %d essai(s), %d avec un article de blogue correspondant" % (len(tout), n_articles))
+    return tout
 
 
 # ---------------------------------------------------------------- accueil anglais
@@ -1496,6 +1516,41 @@ def lier_simulateur_anglais():
             f.write_text(n, encoding="utf-8")
 
 
+def construire_donnees(index_par_langue, articles):
+    """Page citable des mesures du Défi 500 km, en français et en anglais."""
+    import donnees_defi
+    paquet = donnees_defi.preparer(articles)
+    lignes = paquet["lignes"]
+    for lang, sortie, jumelle, csv_nom in (
+        ("fr", "donnees", "/en/data/", "defi-500-km.csv"),
+        ("en", "en/data", "/donnees/", "500-km-challenge.csv"),
+    ):
+        moi = "/" + sortie + "/"
+        url = SITE + moi
+        csv_url = SITE + moi + csv_nom
+        profondeur = 1 + sortie.count("/") - (1 if lang == "en" else 0)
+        graph = [
+            donnees_defi.noeud_dataset(lang, url, csv_url, ID_ORG),
+            organisation(lang),
+            *personnes(lang),
+            fil_ariane([(nom_accueil(lang), url_accueil(lang)), (donnees_defi.titre(lang), url)]),
+        ]
+        page = gabarit_page(
+            index_par_langue[lang],
+            donnees_defi.titre(lang) + " | Plus de Millage",
+            donnees_defi.description(lang),
+            lang, profondeur,
+            donnees_defi.contenu(lignes, lang),
+            jumelle, alternates_paire("/donnees/", "/en/data/"),
+            url, graph, "website", IMAGE_EMBLEME[lang])
+        dossier = ROOT / sortie
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / "index.html").write_text(page, encoding="utf-8")
+        (dossier / csv_nom).write_text(donnees_defi.csv_texte(lignes, lang), encoding="utf-8-sig")
+    print("Données : %d essai(s), source %s" % (len(lignes), paquet["origine"]))
+    return lignes
+
+
 def verifier_jsonld():
     """Chaque JSON-LD doit s'analyser, et la page À propos doit nommer les deux cofondateurs."""
     motif = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
@@ -1527,7 +1582,14 @@ def verifier_jsonld():
     for attendu in (ID_ORG, ID_ALEX, ID_GABRIEL):
         if attendu not in presents:
             sys.exit("L'article %s ne contient pas %s" % (article.name, attendu))
-    print("JSON-LD : %d bloc(s) lisible(s) ; À propos et les articles relient les deux cofondateurs" % n)
+    page_donnees = (ROOT / "donnees" / "index.html").read_text(encoding="utf-8")
+    graphe_donnees = json.loads(motif.search(page_donnees).group(1))["@graph"]
+    jeu = next(x for x in graphe_donnees if x.get("@type") == "Dataset")
+    if jeu.get("creator", {}).get("@id") != ID_ORG:
+        sys.exit("Le jeu de données ne pointe pas vers l'organisation")
+    if not jeu.get("variableMeasured"):
+        sys.exit("Le jeu de données n'a pas de variableMeasured")
+    print("JSON-LD : %d bloc(s) lisible(s) ; À propos, les articles et le jeu de données sont liés" % n)
 
 
 def main():
@@ -1561,6 +1623,7 @@ def main():
     construire_pages_fixes({"fr": texte, "en": accueil_en})
     essais = construire_resultats({"fr": texte, "en": accueil_en}, articles)
     construire_methodologie({"fr": texte, "en": accueil_en}, articles)
+    construire_donnees({"fr": texte, "en": accueil_en}, articles)
     ecrire_flux(articles)
     ecrire_robots()
     ecrire_sitemap(articles, essais)

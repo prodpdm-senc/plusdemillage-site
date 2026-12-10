@@ -1,18 +1,14 @@
 """Page « Résultats du Défi 500 km » et fiches d'essai.
 
-Le tableau est en lecture seule, alimenté par le Google Sheet d'Alex.
-
-Au moment de la construction, on lit le fichier (public, lecture seule; les lignes masquées par Alex, résultats d'anciens trajets, sont ignorées) et on en fait un tableau HTML
-complet : la page fonctionne sans JavaScript. Dans le navigateur, un petit script ajoute le tri, les
-filtres et va relire le fichier en direct, pour que les nouveaux résultats apparaissent sans reconstruction.
-Si Google est injoignable à la construction, on retombe sur data/resultats.json (dernière copie réussie).
+Le tableau officiel est data/tableau-defi-500km.csv (liste fournie par Alex,
+Tableau_defi_500km). Il remplace le Google Sheet. La Fiat 500e 2025 est hors
+série : elle a une fiche, mais elle n'entre pas dans le classement.
 """
 import csv
 import io
 import json
 import re
 import unicodedata
-import urllib.request
 from html import escape as esc
 from pathlib import Path
 
@@ -21,6 +17,8 @@ SHEET_ID = "1vO2s7QtLIV5pxcJDFrbUe3bgFumtiEtT"
 URL_CSV = "https://docs.google.com/spreadsheets/d/%s/gviz/tq?tqx=out:csv" % SHEET_ID
 URL_VUE = "https://docs.google.com/spreadsheets/d/%s/edit" % SHEET_ID
 COPIE = ROOT / "data" / "resultats.json"
+OFFICIEL = ROOT / "data" / "tableau-defi-500km.csv"
+NOTE_ETOILE = "marqué * dans le tableau source"
 
 # clé interne -> (titre de colonne dans le fichier, ...) ; l'ordre ici = l'ordre d'affichage du tableau
 COLONNES = ["constructeur", "modele", "saison", "temps_total", "recharges", "temps_recharge", "conso",
@@ -37,7 +35,7 @@ TEXTES = {
     "fr": {
         "titre": "Résultats du Défi 500 km",
         "desc": "Tous les véhicules testés au Défi 500 km de Plus de Millage : temps total, recharges, consommation et conditions de chaque essai.",
-        "lead": "Chaque véhicule testé au Défi 500 km, avec les mesures prises par Alex sur la route. Le tableau se met à jour à partir de notre fichier de résultats.",
+        "lead": "Chaque véhicule du tableau officiel du Défi 500 km, avec les mesures prises par Alex sur la route. La Fiat 500e 2025 est hors série : elle est sous le classement et n'entre dans aucune moyenne.",
         "tous": "Tous", "ete": "Été", "hiver": "Hiver", "cherche": "Chercher un véhicule…",
         "compte": "%d véhicules", "aucun": "Aucun véhicule ne correspond.",
         "vehicule": "Véhicule", "saison": "Saison pneus", "temps_total": "Temps total", "recharges": "Recharges",
@@ -47,9 +45,14 @@ TEXTES = {
         "notes_titre": "Pour bien lire le tableau",
         "notes": ["Le temps total comprend la conduite et les recharges.",
                   "La température, la saison et le trajet varient d’un essai à l’autre : comparez avec prudence.",
-                  "S/O : non applicable (aucune recharge nécessaire)."],
-        "source": "Ouvrir le fichier source", "retour": "← Tous nos outils", "mis_a_jour": "Données en lecture seule.",
+                  "S/O : non applicable (aucune recharge nécessaire).",
+                  "Un astérisque sur le trajet est marqué * dans le tableau source. Il est conservé tel quel, sans autre interprétation.",
+                  "La Fiat 500e 2025 est hors série. Sa consommation est approximative. Elle n'entre pas dans le classement."],
+        "source": "Mesures et CSV", "retour": "← Tous nos outils", "mis_a_jour": "Données en lecture seule.",
+        "hors_titre": "Hors série",
+        "hors_texte": "La Fiat 500e 2025 est affichée à part. Elle n'entre pas dans le classement. Sa consommation, notée ≈19 kWh/100 km, est approximative.",
         "methode": "Méthodologie du Défi 500 km", "methode_href": "/methodologie/",
+        "donnees": "Mesures détaillées", "donnees_href": "/donnees/",
         "so": "S/O", "defi": "Défi 500 km", "classement": "Classé par temps total, du plus rapide au plus lent.",
         "ete_val": "Été", "hiver_val": "Hiver",
         "constructeur": "Constructeur", "modele": "Modèle",
@@ -63,7 +66,7 @@ TEXTES = {
     "en": {
         "titre": "500 km Challenge results",
         "desc": "Every vehicle tested in the Plus de Millage 500 km Challenge: total time, charging stops, consumption and the conditions of each run.",
-        "lead": "Every vehicle tested in the 500 km Challenge, with the readings Alex took on the road. The table updates from our results file.",
+        "lead": "Every vehicle in the official 500 km Challenge table, with the readings Alex took on the road. The 2025 Fiat 500e is outside the series: it sits below the ranking and is left out of every average.",
         "tous": "All", "ete": "Summer", "hiver": "Winter", "cherche": "Search a vehicle…",
         "compte": "%d vehicles", "aucun": "No vehicle matches.",
         "vehicule": "Vehicle", "saison": "Tire season", "temps_total": "Total time", "recharges": "Charging stops",
@@ -73,9 +76,14 @@ TEXTES = {
         "notes_titre": "How to read the table",
         "notes": ["Total time includes driving and charging.",
                   "Temperature, season and route differ from one run to the next: compare with care.",
-                  "N/A: not applicable (no charging stop needed)."],
-        "source": "Open the source file", "retour": "← All our tools", "mis_a_jour": "Read-only data.",
+                  "N/A: not applicable (no charging stop needed).",
+                  "An asterisk on the route is marked * in the source table. It is kept as written, with no further reading.",
+                  "The 2025 Fiat 500e is outside the series. Its consumption is approximate. It is not in the ranking."],
+        "source": "Measurements and CSV", "retour": "← All our tools", "mis_a_jour": "Read-only data.",
+        "hors_titre": "Outside the series",
+        "hors_texte": "The 2025 Fiat 500e is shown apart. It is not in the ranking. Its consumption, written ≈19 kWh/100 km, is approximate.",
         "methode": "500 km Challenge methodology", "methode_href": "/en/methodology/",
+        "donnees": "Detailed measurements", "donnees_href": "/en/data/",
         "so": "N/A", "defi": "500 km Challenge", "classement": "Ranked by total time, fastest to slowest.",
         "ete_val": "Summer", "hiver_val": "Winter",
         "constructeur": "Make", "modele": "Model",
@@ -87,12 +95,6 @@ TEXTES = {
         "lien_sim": "500 km Challenge Simulator", "lien_video": "YouTube video",
     },
 }
-
-
-def _telecharger():
-    req = urllib.request.Request(URL_CSV, headers={"User-Agent": "Mozilla/5.0 (build plusdemillage.com)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
 
 
 def _minutes(t):
@@ -109,38 +111,75 @@ def _heure(t):
     return "%sh%02d" % (m.group(1), int(m.group(2))) if m else t
 
 
-def lire_lignes(texte_csv):
-    rows = list(csv.reader(io.StringIO(texte_csv)))
-    # première ligne contenant « Constructeur » = entêtes
-    i = next(k for k, r in enumerate(rows) if any(c.strip() == "Constructeur" for c in r))
-    idx = {ENTETES_SOURCE[c.strip()]: j for j, c in enumerate(rows[i]) if c.strip() in ENTETES_SOURCE}
-    manquantes = set(COLONNES) - set(idx)
-    if manquantes:
-        raise ValueError("colonnes introuvables dans le fichier : %s" % sorted(manquantes))
+def _separer_marque(nom):
+    """Polestar2, Polestar3 et Polestar4 sont écrits sans espace dans le tableau officiel."""
+    if nom.startswith("Polestar") and len(nom) > 8 and nom[8].isdigit():
+        return "Polestar", nom[8:].strip()
+    marque, _, reste = nom.partition(" ")
+    return marque, reste
+
+
+def charger_tableau():
+    """Les 43 lignes du tableau officiel, dans l'ordre du fichier."""
+    if not OFFICIEL.exists():
+        raise FileNotFoundError(OFFICIEL)
     sortie = []
-    for r in rows[i + 1:]:
-        d = {k: (r[j].strip() if j < len(r) else "") for k, j in idx.items()}
-        if not d["modele"]:
-            continue
-        d["temps_total"] = _heure(d["temps_total"])
-        d["temps_recharge"] = _heure(d["temps_recharge"])
-        d["minutes"] = _minutes(d["temps_total"])
-        sortie.append(d)
-    sortie.sort(key=lambda d: (d["minutes"] is None, d["minutes"] or 0))
+    with OFFICIEL.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            nom = row["Vehicule"].strip()
+            constructeur, modele = _separer_marque(nom)
+            trajet = row["Route"].strip()
+            bloc = row["Bloc"].strip()
+            d = {
+                "vehicule": nom,
+                "constructeur": constructeur,
+                "modele": modele,
+                "saison": row["Saison pneus"].strip(),
+                "batterie": row["Capacite batterie kWh"].strip(),
+                "pmax": row["Pmax kW"].strip(),
+                "recharges": row["Nb recharges"].strip(),
+                "temps_recharge": row["Temps recharge"].strip(),
+                "vmoy": row["Vitesse moy"].strip(),
+                "vmoy_recharge": row["Vmoy+recharge"].strip(),
+                "conso": row["Conso kWh/100km"].strip(),
+                "temps_total": row["Temps total"].strip(),
+                "temp": row["Temp ext"].strip(),
+                "trajet": trajet,
+                "bloc": bloc,
+                "note": NOTE_ETOILE if trajet.endswith("*") else "",
+                "hors_serie": bloc.startswith("hors serie"),
+            }
+            d["minutes"] = _minutes(d["temps_total"])
+            sortie.append(d)
+    if len(sortie) != 43:
+        raise ValueError("le tableau officiel doit contenir 43 lignes, pas %d" % len(sortie))
+    COPIE.parent.mkdir(exist_ok=True)
+    COPIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return sortie
 
 
 def charger_resultats():
-    try:
-        lignes = lire_lignes(_telecharger())
-        if len(lignes) < 5:
-            raise ValueError("fichier suspect : %d lignes" % len(lignes))
-        COPIE.parent.mkdir(exist_ok=True)
-        COPIE.write_text(json.dumps(lignes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        return lignes
-    except Exception as e:  # noqa: BLE001 - on veut toujours construire le site
-        print("AVERTISSEMENT : Google Sheet injoignable ou illisible (%s) ; copie locale utilisée" % e)
-        return json.loads(COPIE.read_text(encoding="utf-8")) if COPIE.exists() else []
+    """Essais du classement. La Fiat hors série n'y est pas."""
+    return [d for d in charger_tableau() if not d["hors_serie"]]
+
+
+def completer_articles(essais, trouves, articles, lang):
+    """Le récit du Kia EV5 porte les mêmes chiffres, sans répéter le nom de finition dans le titre."""
+    base = "/en/blog/" if lang == "en" else "/blog/"
+    for d in essais:
+        if not d.get("modele", "").startswith("EV5"):
+            continue
+        if trouves.get(d.get("slug")):
+            continue
+        for a in articles:
+            if a["slug"] != "defi-500-km-le-kia-ev5-boucle-le-trajet-en-5-h-05":
+                continue
+            trouves[d["slug"]].append({
+                "slug": a["slug"],
+                "titre": a["meta"]["titre"],
+                "href": "%s%s/" % (base, a["slug"]),
+            })
+    return trouves
 
 
 def _cellule_valeur(cle, d, t):
@@ -294,43 +333,13 @@ JS = r"""
       render();
     });
   });
-  /* --- lecture en direct du fichier : les nouveaux résultats s'affichent sans reconstruction --- */
-  function csv(t){
-    var rows=[],r=[],c="",q=false,i=0;
-    for(;i<t.length;i++){var ch=t[i];
-      if(q){ if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++} else q=false } else c+=ch }
-      else if(ch==='"') q=true; else if(ch===","){r.push(c);c=""}
-      else if(ch==="\n"){r.push(c);rows.push(r);r=[];c=""} else if(ch!=="\r") c+=ch;
-    }
-    if(c||r.length){r.push(c);rows.push(r)} return rows;
-  }
-  function heure(t){t=(t||"").trim(); if(t==="0")return "0h00"; var m=/^(\d+)h(\d+)$/.exec(t); return m?m[1]+"h"+("0"+m[2]).slice(-2):t}
-  function mins(t){var m=/^(\d+)h(\d+)$/.exec(t||"");return m?(+m[1])*60+(+m[2]):null}
-  fetch(CFG.url, {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
-    var rows = csv(t), h = -1, i;
-    for(i=0;i<rows.length;i++){ if(rows[i].some(function(c){return c.trim()==="Constructeur"})){h=i;break} }
-    if(h<0) return;
-    var idx = {}; rows[h].forEach(function(c,j){ var k = CFG.heads[c.trim()]; if(k) idx[k]=j; });
-    if(Object.keys(idx).length < CFG.cols) return;
-    var out = [];
-    rows.slice(h+1).forEach(function(r){
-      var d = {}; Object.keys(idx).forEach(function(k){ d[k] = (r[idx[k]]||"").trim(); });
-      if(!d.modele) return;
-      d.temps_total = heure(d.temps_total); d.temps_recharge = heure(d.temps_recharge); d.minutes = mins(d.temps_total);
-      out.push(d);
-    });
-    if(out.length >= 5){
-      out.forEach(function(d){ var s = slugs[cle(d)]; if (s) d.slug = s; });
-      data = out; render();
-    }
-  }).catch(function(){ /* on garde la copie intégrée à la page */ });
   render();
 })();
 </script>
 """
 
 
-def contenu_page(lang, lignes):
+def contenu_page(lang, lignes, hors=None):
     t = TEXTES[lang]
     th = lambda cle, libelle, cls="", direction="": '<th scope="col" class="%s" data-k="%s"%s>%s</th>' % (
         cls, cle, (' data-dir="%s"' % direction) if direction else "", esc(libelle))
@@ -352,6 +361,7 @@ def contenu_page(lang, lignes):
     <div class="wrap">
       <a class="back" href="%(accueil)s#outils">%(retour)s</a>
       <a class="back" href="%(methode_href)s">%(methode)s</a>
+      <a class="back" href="%(donnees_href)s">%(donnees)s</a>
       <span class="eyebrow">%(defi)s</span>
       <h1>%(titre)s</h1>
       <p class="lead">%(lead)s</p>
@@ -374,22 +384,41 @@ def contenu_page(lang, lignes):
         </table>
         <p class="vide" hidden>%(aucun)s</p>
       </div>
+      %(hors)s
       <div class="notes">
         <h2>%(notes_titre)s</h2>
         <ul>%(notes)s</ul>
       </div>
-      <p class="src"><a class="btn btn-line" href="%(url_vue)s" rel="noopener">%(source)s ↗</a></p>
+      <p class="src"><a class="btn btn-line" href="%(url_vue)s">%(source)s</a></p>
     </div>
   </section>
 </main>
 <script type="application/json" id="res-cfg">%(cfg)s</script>
 %(js)s""" % {
         "accueil": accueil, "retour": esc(t["retour"]), "methode": esc(t["methode"]), "methode_href": esc(t["methode_href"]),
+        "donnees": esc(t["donnees"]), "donnees_href": esc(t["donnees_href"]),
         "defi": esc(t["defi"]), "titre": esc(t["titre"]), "lead": esc(t["lead"]),
         "saison": esc(t["saison"]), "tous": esc(t["tous"]), "ete": esc(t["ete"]), "hiver": esc(t["hiver"]),
         "cherche": esc(t["cherche"]), "compte": esc(t["compte"] % len(lignes)), "classement": esc(t["classement"]),
         "entetes": entetes, "corps": corps, "aucun": esc(t["aucun"]), "notes_titre": esc(t["notes_titre"]),
-        "notes": notes, "url_vue": URL_VUE, "source": esc(t["source"]), "cfg": cfg_json, "js": JS}
+        "notes": notes, "url_vue": t["donnees_href"], "source": esc(t["source"]),
+        "hors": _bloc_hors(lang, hors or [], base), "cfg": cfg_json, "js": JS}
+
+
+def _bloc_hors(lang, hors, base):
+    if not hors:
+        return ""
+    t = TEXTES[lang]
+    corps = "\n".join(_ligne_html(i + 1, d, t, base) for i, d in enumerate(hors))
+    return """<h2>%s</h2>
+      <p class="hint">%s</p>
+      <div class="scroll" tabindex="0">
+        <table>
+          <tbody>
+%s
+          </tbody>
+        </table>
+      </div>""" % (esc(t["hors_titre"]), esc(t["hors_texte"]), corps)
 
 
 # ---------------------------------------------------------------- fiches d'essai

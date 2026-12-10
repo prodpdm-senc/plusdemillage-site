@@ -1,0 +1,44 @@
+Vehicule,Saison pneus,Capacite batterie kWh,Pmax kW,Nb recharges,Temps recharge,Vitesse moy,Vmoy+recharge,Conso kWh/100km,Temps total,Temp ext,Route,Bloc
+Tesla Model 3 LR 2023,Été,75,222,1,0h11,112,110,17.6,4h34,24,401 Ontario,autres trajets
+"Hyundai Ioniq6 RWD 2024 (18"")",Été,77,180,1,0h12,112,108,20.2,4h37,3,401 Ont A30 QC,autres trajets
+VW ID4 Pro S AWD 2024,Été,77,135,1,0h20,113,106,21,4h43,20,401 Ontario,autres trajets
+Chevrolet Equinox EV 2RS FWD,Été,89,104,1,0h22,113,104,23.3,4h47,24,401 Ontario,autres trajets
+Tesla Model 3 RWD 2023,Été,60,144,2,0h19,110,102,16,4h54,13,401 Ontario,autres trajets
+Ford Mach-e LR AWD 2024,Été,91,138,1,0h17,110,102,24,4h54,9,401 Ont A30 QC,autres trajets
+Tesla Model 3 RWD 2024,Été,60,170,1,0h24,108,100,18.2,5h00,6,401 Ont A30 QC,autres trajets
+Kia EV9 GT-Line 2024,Été,98.4,204,1,0h20,107,100,25.6,5h01,7,403 Ont-QEW,autres trajets
+Volvo C40 RWD 2024,Hiver,79,145,2,0h32,109,98,26.8,5h05,2,401 Ontario,autres trajets
+Hyundai Ioniq5 RWD 2024,Été,77,150,2,0h33,107,97,26,5h11,3,401 Ontario,autres trajets
+VW ID4 Pro S AWD 2023,Hiver,77,150,2,0h44,109,96,28.5,5h16,-11,401 Ont A30 QC,autres trajets
+Tesla Model Y LR 2020,Hiver,79,235,2,0h35,101,90,23.7,5h32,-17,A-10 A-20 Québec,autres trajets
+Polestar2 Single Motor 2022,Hiver,74,143,2,0h40,101,90,24.5,5h33,-2,401 Ont A30 QC,autres trajets
+Chevrolet Bolt EUV 2023,Été,64,52,2,0h53,105,89,19.6,5h37,15,401 Ontario,autres trajets
+Mercedes-Benz EQE500 SUV,Hiver,90,120,2,0h50,104,89,31.6,5h37,-13,401 Ontario,autres trajets
+Nissan Ariya P+ e-4force 2023,Hiver,87,100,2,1h00,105,85,28.3,5h51,-10,401 Ontario,autres trajets
+Toyota bZ4X LE 2RM 2023,Hiver,71,80,2,1h23,108,83,28.9,6h00,-10,401 Ont A30 QC,autres trajets
+Chevrolet Silverado EV 4WT 2024,Été,214,S/O,0,0,105,105,34.5,4h47,8,A20 MTL-QC*,A20 MTL-QC
+Rivian R1T Dual Max Pack 2025,Été,141,S/O,0,0,104,104,25.6,4h48,5,A20 MTL-QC,A20 MTL-QC
+Hyundai IONIQ5 AWD 2025,Été,84,255,1,0h08,106,104,19.5,4h49,22,A20 MTL-QC,A20 MTL-QC
+Porsche Macan Électrique RWD 2025,Été,100,S/O,0,0,103,103,18.5,4h52,22,A20 MTL-QC,A20 MTL-QC
+Polestar3 Dual Motor 2025,Été,111,192,1,0h06,103,101,22.1,4h52,24,A20 MTL-QC,A20 MTL-QC
+Hyundai IONIQ9 AWD 21po 2026,Été,110.4,230,1,0h07,103,101,23.5,4h56,25,A20 MTL-QC,A20 MTL-QC
+Cadillac Lyriq AWD 2025,Été,108,182,1,0h10,104,101,24.4,4h56,25,A20 MTL-QC,A20 MTL-QC
+Kia EV4 GT-Line 2026,Été,81.4,120,1,0h07,101,103,17.4,4h58,10,A20 MTL-QC,A20 MTL-QC
+Kia EV6 Land AWD 2025,Été,84,260,1,0h09,103,100,20.2,4h59,15,A20 MTL-QC*,A20 MTL-QC
+Cadillac Optiq Sport 2025,Été,94,147,1,0h21,107,100,24.4,5h00,8,A20 MTL-QC*,A20 MTL-QC
+BMW iX3 50 Drive 21po 2027,Été,112,S/O,0,0,100,100,21.4,5h01,-6,A20 MTL-QC,A20 MTL-QC
+Polestar4 Dual Motor LR 2026,Hiver,94,200,1,0h17,107,100,24.9,5h02,3,A20 MTL-QC,A20 MTL-QC
+Kia EV5 GT-Line 2RM 2027,Été,81.4,151,1,0h16,107,98,20.8,5h05,15,A20 MTL-QC,A20 MTL-QC
+Cadillac Vistiq Sport 2026,Hiver,108,180,1,0h19,107,98,29.4,5h06,2,A20 MTL-QC,A20 MTL-QC
+Honda Prologue Touring 2024,Hiver,94,155,1,0h24,106,97,25.6,5h08,3,A20 MTL-QC,A20 MTL-QC
+Chevrolet Bolt RS 2027,Été,65,150,2,0h21,104,96,20.4,5h11,6,A20 MTL-QC,A20 MTL-QC
+Mini Countryman SE 2025,Été,64.6,113,2,0h22,103,96,18.5,5h16,18,A20 MTL-QC,A20 MTL-QC
+BMW i4 eDrive40 2025,Hiver,81.4,205,2,0h25,109,96,25,5h18,-20,A20 MTL-QC,A20 MTL-QC
+Nissan LEAF SV+ 2026,Hiver,75,150,2,0h26,103,94,22.1,5h20,-15,A20 MTL-QC,A20 MTL-QC
+Volvo EX30 RWD 2025,Hiver,64,155,2,0h32,103,93,23.7,5h20,2,A20 MTL-QC,A20 MTL-QC
+Kia EV9 Land AWD 2025,Hiver,98.4,205,2,0h30,103,93,33.7,5h21,-17,A20 MTL-QC,A20 MTL-QC
+Chevrolet Blazer EV RS 2024,Hiver,94,155,2,0h31,102,92,27.7,5h24,0,A20 MTL-QC,A20 MTL-QC
+Ford F150 Lightning Plat. 2024,Hiver,131,175,2,0h38,104,92,41.2,5h26,0,A20 MTL-QC,A20 MTL-QC
+Toyota bZ XLE AWD 2026,Hiver,77,150,2,0h53,101,87,26.3,5h45,-12,A20 MTL-QC,A20 MTL-QC
+Hyundai Kona EV 2025,Hiver,64.8,92,2,0h58,100,84,21.6,5h57,-5,A20 MTL-QC,A20 MTL-QC
+Fiat 500e 2025,Hiver,37.4,80,2,33,91,78,≈19,3h51,-10,A20 MTL-QC*,hors serie (Fiat 500e)
