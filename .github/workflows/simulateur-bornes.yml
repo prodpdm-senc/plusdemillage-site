@@ -1,4 +1,4 @@
-name: Simulateur : bornes de recharge (hebdomadaire)
+name: "Simulateur : bornes de recharge (hebdomadaire)"
 
 on:
   schedule:
