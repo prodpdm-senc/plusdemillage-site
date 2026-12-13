@@ -308,12 +308,11 @@ IMAGE_EQUIPE_H = 524
 ID_ORG = SITE + "/#organization"
 ID_ALEX = SITE + "/#alexandre-gosselin"
 ID_GABRIEL = SITE + "/#gabriel-cyr"
-# Chaîne YouTube, site, simulateur, et les autres profils déjà liés dans le site.
+# Chaîne YouTube, site et les autres profils déjà liés dans le site (le simulateur est maintenant dans /simulateur/).
 # Aucun Q-id Wikidata de l'organisation n'est donné dans les sources : on n'en invente pas.
 SAME_AS = [
     "https://www.youtube.com/@plusdemillage",
     SITE + "/",
-    "https://simulateur.plusdemillage.com",
     "https://www.instagram.com/plusdemillage/",
     "https://x.com/charlesalexg",
 ]
@@ -370,7 +369,7 @@ DESC_ORG = {
     ),
 }
 EMAIL = "info@plusdemillage.com"
-SIMULATEUR = "https://simulateur.plusdemillage.com"
+SIMULATEUR = SITE + "/simulateur/"
 TABLEAU_BORD = "https://prodpdm-senc.github.io/Hydro_quebec_dashboard/"
 BALADO = "https://www.youtube.com/playlist?list=PLGt8UUiVi4yVIH0jVKUwIOBLZZPzzdh5Z"
 
@@ -615,6 +614,8 @@ def ecrire_sitemap(articles, essais=None):
         (SITE + "/en/data/", DATE_DONNEES.isoformat()),
         (SITE + "/confidentialite/", None),
         (SITE + "/en/privacy/", None),
+        (SITE + "/simulateur/", None),
+        (SITE + "/simulateur/en/", None),
     ]
     en_par_slug = {a["slug"]: a for a in articles["en"]}
     fr_slugs = {a["slug"] for a in articles["fr"]}
@@ -842,7 +843,7 @@ TEXTES_METHODE = {
             ("Qu'est-ce qui peut changer d'un essai à l'autre ?",
              "La méthode reste la même. La température, la saison et le trajet varient d'un essai à l'autre : comparez avec prudence. S/O signifie non applicable, lorsqu'aucune recharge n'a été nécessaire."),
             ("Comment le simulateur a-t-il été validé ?",
-             "Le Simulateur Défi 500 km reprend la formule du Défi 500 km pour estimer le trajet du véhicule choisi. Il est en ligne à https://simulateur.plusdemillage.com. " + SIM_CALIBRE["fr"]),
+             "Le Simulateur Défi 500 km reprend la formule du Défi 500 km pour estimer le trajet du véhicule choisi. Il est en ligne à https://plusdemillage.com/simulateur/. " + SIM_CALIBRE["fr"]),
         ],
     },
     "en": {
@@ -894,7 +895,7 @@ TEXTES_METHODE = {
             ("What can differ from one run to the next?",
              "The method stays the same. Temperature, season and route differ from one run to the next: compare with care. N/A means not applicable (no charging stop needed)."),
             ("How was the simulator checked?",
-             "The 500 km Challenge Simulator reuses the formula of the 500 km Challenge to estimate the trip for the vehicle you choose. It is online at https://simulateur.plusdemillage.com. " + SIM_CALIBRE["en"]),
+             "The 500 km Challenge Simulator reuses the formula of the 500 km Challenge to estimate the trip for the vehicle you choose. It is online at https://plusdemillage.com/simulateur/. " + SIM_CALIBRE["en"]),
         ],
     },
 }
@@ -1521,11 +1522,11 @@ def preparer_styles(html_index):
 
 
 def lier_simulateur_anglais():
-    """Sur les pages anglaises, les liens vers le simulateur ouvrent sa version anglaise (/en/)."""
-    motif = re.compile(r'href="https://simulateur\.plusdemillage\.com/?"')
+    """Sur les pages anglaises, les liens vers le simulateur ouvrent sa version anglaise (/simulateur/en/)."""
+    motif = re.compile(r'href="https://plusdemillage\.com/simulateur/?"')
     for f in (ROOT / "en").rglob("*.html"):
         t = f.read_text(encoding="utf-8")
-        n = motif.sub('href="https://simulateur.plusdemillage.com/en/"', t)
+        n = motif.sub('href="https://plusdemillage.com/simulateur/en/"', t)
         if n != t:
             f.write_text(n, encoding="utf-8")
 

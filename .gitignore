@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 post_path.txt
 pr_body.md
+simulateur/data/afdc_qc_dcfc.json
+simulateur/data/.overpass_cache.json

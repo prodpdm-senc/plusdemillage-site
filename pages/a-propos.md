@@ -35,7 +35,7 @@ La méthode complète est sur la page [Méthodologie du Défi 500 km](/methodolo
 
 ## Le simulateur
 
-Le [Simulateur Défi 500 km](https://simulateur.plusdemillage.com) reprend ce trajet pour estimer le parcours d'un véhicule. Il est calibré sur les essais réels du Défi 500 km.
+Le [Simulateur Défi 500 km](https://plusdemillage.com/simulateur/) reprend ce trajet pour estimer le parcours d'un véhicule. Il est calibré sur les essais réels du Défi 500 km.
 
 ## Repères
 

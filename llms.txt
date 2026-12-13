@@ -24,7 +24,7 @@ Gabriel Cyr est cofondateur, ingénieur mécanique (ing.) et coanimateur. Il coa
 
 Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 km Challenge de Bjørn Nyland. Une seule question : votre véhicule y arrive-t-il?
 
-- [Simulateur Défi 500 km](https://simulateur.plusdemillage.com)
+- [Simulateur Défi 500 km](https://plusdemillage.com/simulateur/)
 - [Résultats du Défi 500 km](https://plusdemillage.com/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](https://plusdemillage.com/en/results/)
 - Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.

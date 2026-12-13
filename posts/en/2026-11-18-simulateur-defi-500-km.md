@@ -6,7 +6,7 @@ image: img/simulateur-defi-500km.jpg
 resume: We are putting the 500 km Challenge Simulator online.
 ---
 
-The 500 km Challenge Simulator is online: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com). It reuses the formula of the 500 km Challenge, our Quebec adaptation of the Norwegian Bjørn Nyland’s 1000 km Challenge: a round trip between LaSalle and Lévis at 110 km/h on the highway. You pick a vehicle, and it estimates the trip.
+The 500 km Challenge Simulator is online: [https://plusdemillage.com/simulateur/](https://plusdemillage.com/simulateur/). It reuses the formula of the 500 km Challenge, our Quebec adaptation of the Norwegian Bjørn Nyland’s 1000 km Challenge: a round trip between LaSalle and Lévis at 110 km/h on the highway. You pick a vehicle, and it estimates the trip.
 
 The vehicle first: the year, the make, the model according to the NRCan trim, the NRCan range, the usable battery, the maximum DC charging power, whether it has a heat pump, an 800 V architecture and winter tires.
 
@@ -16,4 +16,4 @@ For the weather, the simulator can follow the Open-Meteo forecasts, up to 16 day
 
 The model draws on the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026. We calibrated it on the real trials in Plus de Millage's 500 km Challenge table.
 
-Your turn to try it: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)
+Your turn to try it: [https://plusdemillage.com/simulateur/](https://plusdemillage.com/simulateur/)

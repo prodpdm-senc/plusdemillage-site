@@ -28,6 +28,6 @@ InsideEVs a rapporté, entre autres, une [Audi e-tron GT](https://insideevs.com/
 
 ## Notre version québécoise
 
-Notre Défi 500 km reprend cette idée à l'échelle du Québec : un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, avec nos bornes et notre climat. C'est aussi la base du [Simulateur Défi 500 km](https://simulateur.plusdemillage.com), qui estime le trajet du véhicule de votre choix.
+Notre Défi 500 km reprend cette idée à l'échelle du Québec : un aller-retour entre LaSalle et Lévis à 110 km/h sur l'autoroute, avec nos bornes et notre climat. C'est aussi la base du [Simulateur Défi 500 km](https://plusdemillage.com/simulateur/), qui estime le trajet du véhicule de votre choix.
 
 Pour voir le test en action, rendez-vous sur la chaîne YouTube de Bjørn Nyland.

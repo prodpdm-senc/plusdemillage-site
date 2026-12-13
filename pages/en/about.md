@@ -35,7 +35,7 @@ The full method is on the [500 km Challenge methodology](/en/methodology/) page.
 
 ## The simulator
 
-The [500 km Challenge Simulator](https://simulateur.plusdemillage.com) reuses this route to estimate a trip for a chosen vehicle. It is calibrated on the real 500 km Challenge trials.
+The [500 km Challenge Simulator](https://plusdemillage.com/simulateur/) reuses this route to estimate a trip for a chosen vehicle. It is calibrated on the real 500 km Challenge trials.
 
 ## Landmarks
 
