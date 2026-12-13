@@ -785,13 +785,16 @@ IMAGE_EMBLEME = {
 # Le modèle du simulateur n'est pas dans ce dépôt. L'écart autrefois publié
 # (+0,4 % sur 23 essais, écart absolu moyen de 5,2 %) n'a pas été recalculé
 # sur les 25 essais de la grille A20 : on ne le répète pas.
+# Validation du simulateur (2026-12-13) : les 25 essais du tableau faits sur le trajet A-20 (sans la Fiat 500e hors série),
+# relancés dans simulateur/sim.js avec la température notée, sans vent. Script : EV Range Magic/tests/defi500.js (local).
+# Consommation : écart moyen +0,4 %, écart absolu moyen 5,2 %, médiane 3,2 %, 20 essais sur 25 à moins de 10 %. Temps total : 9 min d'écart absolu moyen.
 SIM_CALIBRE = {
-    "fr": "Le simulateur est calibré sur les essais réels du Défi 500 km de Plus de Millage.",
-    "en": "The simulator is calibrated on the real trials in Plus de Millage's 500 km Challenge.",
+    "fr": "Le simulateur est calibré sur les essais réels du Défi 500 km. Relancé sur les 25 essais faits sur le trajet A-20, il prévoit la consommation avec un écart moyen de +0,4 % et un écart absolu moyen de 5,2 % (20 essais sur 25 à moins de 10 %), et le temps total à 9 minutes près en moyenne.",
+    "en": "The simulator is calibrated on the real trials in Plus de Millage's 500 km Challenge. Rerun on the 25 trials driven on the Highway 20 route, it predicts consumption with an average deviation of +0.4% and a mean absolute deviation of 5.2% (20 trials out of 25 within 10%), and the total time within 9 minutes on average.",
 }
 SIM_CALIBRE_COURT = {
-    "fr": "Calibré sur les essais réels du Défi 500 km",
-    "en": "Calibrated on the real 500 km Challenge trials",
+    "fr": "25 essais réels ; consommation : écart moyen +0,4 %, écart absolu moyen 5,2 % ; temps total : 9 min d'écart en moyenne",
+    "en": "25 real trials; consumption: average deviation +0.4%, mean absolute deviation 5.2%; total time: 9 min off on average",
 }
 TEXTES_METHODE = {
     "fr": {
