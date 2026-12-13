@@ -35,7 +35,7 @@ If you choose the light or dark theme with the button in the header, or if you a
 
 ## The simulator
 
-The 500 km Challenge Simulator (simulateur.plusdemillage.com) asks for no personal information. To estimate the trip, it requests the weather from Open-Meteo using the coordinates of the LaSalle–Lévis route, not yours.
+The 500 km Challenge Simulator (plusdemillage.com/simulateur) asks for no personal information. To estimate the trip, it requests the weather from Open-Meteo using the coordinates of the LaSalle–Lévis route, not yours.
 
 ## Contacting us
 

@@ -37,4 +37,4 @@ Deux de ces essais ont leur récit en ligne : la [Nissan LEAF 2026 en plein hive
 
 Ces onze essais suivent la même [méthodologie](https://plusdemillage.com/methodologie/), inspirée du [1000 km Challenge de Bjørn Nyland](https://plusdemillage.com/blog/1000-km-challenge-bjorn-nyland/). Le temps total comprend la conduite et les recharges. Comme la température et la météo changent d'un essai à l'autre, on compare avec prudence. Nous n'affichons pas de pourcentage de perte entre l'été et l'hiver, faute d'un couple d'essais sur un même modèle.
 
-Pour estimer un trajet à une date et dans une météo précises, essayez le [Simulateur Défi 500 km](https://simulateur.plusdemillage.com).
+Pour estimer un trajet à une date et dans une météo précises, essayez le [Simulateur Défi 500 km](https://plusdemillage.com/simulateur/).

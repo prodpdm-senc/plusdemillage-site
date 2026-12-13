@@ -28,6 +28,6 @@ InsideEVs reported, among others, an [Audi e-tron GT](https://insideevs.com/news
 
 ## Our Quebec version
 
-Our 500 km Challenge takes this idea and scales it to Quebec: a round trip between LaSalle and Lévis at 110 km/h on the highway, with our chargers and our climate. It is also the basis of the [500 km Challenge Simulator](https://simulateur.plusdemillage.com), which estimates the trip for the vehicle of your choice.
+Our 500 km Challenge takes this idea and scales it to Quebec: a round trip between LaSalle and Lévis at 110 km/h on the highway, with our chargers and our climate. It is also the basis of the [500 km Challenge Simulator](https://plusdemillage.com/simulateur/), which estimates the trip for the vehicle of your choice.
 
 To see the test in action, head to Bjørn Nyland's YouTube channel.

@@ -35,7 +35,7 @@ Si vous choisissez le thème clair ou sombre avec le bouton de l'en-tête, ou si
 
 ## Le simulateur
 
-Le Simulateur Défi 500 km (simulateur.plusdemillage.com) ne demande aucun renseignement personnel. Pour estimer le trajet, il demande la météo à Open-Meteo à partir des coordonnées de l'itinéraire LaSalle–Lévis, pas des vôtres.
+Le Simulateur Défi 500 km (plusdemillage.com/simulateur) ne demande aucun renseignement personnel. Pour estimer le trajet, il demande la météo à Open-Meteo à partir des coordonnées de l'itinéraire LaSalle–Lévis, pas des vôtres.
 
 ## Nous écrire
 
