@@ -1,5 +1,13 @@
 [
  [
+  "✓ Comparé à 25 essais réels du Défi 500 km : en moyenne, la consommation prévue est à 0,4 % de la mesure réelle (environ 5 % d'écart par essai), et le temps total à 9 minutes près. ",
+  "✓ Checked against 25 real 500 km Challenge trials: on average, predicted consumption is within 0.4% of the measured value (about 5% off per trial), and total time within 9 minutes. "
+ ],
+ [
+  "<a href=\"/methodologie/\">Voir la méthodologie</a></p>",
+  "<a href=\"/en/methodology/\">See the methodology</a></p>"
+ ],
+ [
   "<html lang=\"fr-CA\">",
   "<html lang=\"en\">"
  ],
