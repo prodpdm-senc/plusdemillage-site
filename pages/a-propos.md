@@ -35,7 +35,7 @@ La méthode complète est sur la page [Méthodologie du Défi 500 km](/methodolo
 
 ## Le simulateur
 
-Le [Simulateur Défi 500 km](https://simulateur.plusdemillage.com) reprend ce trajet pour estimer le parcours d'un véhicule. Il a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 %.
+Le [Simulateur Défi 500 km](https://simulateur.plusdemillage.com) reprend ce trajet pour estimer le parcours d'un véhicule. Il est calibré sur les essais réels du Défi 500 km.
 
 ## Repères
 

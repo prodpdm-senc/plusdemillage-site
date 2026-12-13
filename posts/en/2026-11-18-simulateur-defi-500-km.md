@@ -14,6 +14,6 @@ The trip next: the departure date and time, the speed, the battery percentage at
 
 For the weather, the simulator can follow the Open-Meteo forecasts, up to 16 days ahead or for a past date. You can also enter it by hand.
 
-The model draws on the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026. We validated it against Plus de Millage's 500 km Challenge table: across 23 tests, the average consumption deviation is +0.4% and the mean absolute deviation is 5.2%.
+The model draws on the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026. We calibrated it on the real trials in Plus de Millage's 500 km Challenge table.
 
 Your turn to try it: [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)

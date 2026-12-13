@@ -790,7 +790,10 @@ def graphique(lignes, lang):
         (gauche + W - droite) / 2, H - 8, "Température (°C)" if lang == "fr" else "Temperature (°C)"))
     for r in comp:
         cls = "pt froid" if r["temp_d"] <= 0 else ("pt frais" if r["temp_d"] <= 10 else "pt doux")
-        nom = "%s %s, %s °C : %s %%" % (r["constructeur"], r["modele"], _fmt_lang(r["temp_d"], lang), _signe(r["ecart_route_d"], lang))
+        if lang == "en":
+            nom = "%s %s, %s °C: %s%%" % (r["constructeur"], r["modele"], _fmt_lang(r["temp_d"], lang), _signe(r["ecart_route_d"], lang))
+        else:
+            nom = "%s %s, %s °C : %s %%" % (r["constructeur"], r["modele"], _fmt_lang(r["temp_d"], lang), _signe(r["ecart_route_d"], lang))
         out.append('<circle class="%s" cx="%.1f" cy="%.1f" r="7"><title>%s</title></circle>' % (cls, X(r["temp_d"]), Y(r["ecart_route_d"]), esc(_moins(nom))))
     out.append("</svg>")
     return "\n".join(out)
@@ -956,10 +959,14 @@ def contenu(lignes, lang):
                 "The 2023 Nissan Ariya is compared with the guide's 2024 Ariya. "
                 "The 2025 Fiat 500e is outside the series: its consumption is approximate, and it has no gap or range. "
                 "PDM validated range = usable battery capacity ÷ measured consumption × 100, minus a 2%% margin.") % (n, len(lignes))
+        titre_rncan = NRCAN_TITRE.replace(
+            "Véhicules électriques à batterie 2012-2026",
+            "Véhicules électriques à batterie 2012-2026 (Battery electric vehicles, 2012-2026)",
+            1)
         source = ('Ratings: <a href="%s">Natural Resources Canada</a>, %s, “Route (kWh/100 km)” column, '
                   "reused under the Open Government Licence. "
                   "The 2027 ratings (BMW iX3, Kia EV5, Chevrolet Bolt) come from NRCan's <a href=\"https://fcr-ccc.nrcan-rncan.gc.ca/en/Search\">fuel consumption ratings search tool</a>, consulted on December 9, 2026. "
-                  "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(NRCAN_TITRE))
+                  "NRCan's highway rating blends highway and rural driving.") % (esc(NRCAN_URL), esc(titre_rncan))
         b_res, href_res = "All results", "/en/results/"
         b_meth, href_meth = "Our method", "/en/methodology/"
         b_csv = "Download the CSV"
