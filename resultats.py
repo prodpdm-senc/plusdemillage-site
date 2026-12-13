@@ -62,6 +62,7 @@ TEXTES = {
         "h_autres": "Autres essais", "h_marque": "Même constructeur", "h_saison": "Même saison",
         "voir_tous": "Voir tous les résultats", "lien_tous": "Tous les résultats",
         "lien_sim": "Simulateur Défi 500 km", "lien_video": "Vidéo YouTube",
+        "note_etoile": NOTE_ETOILE,
     },
     "en": {
         "titre": "500 km Challenge results",
@@ -93,6 +94,7 @@ TEXTES = {
         "h_autres": "Other runs", "h_marque": "Same make", "h_saison": "Same season",
         "voir_tous": "See all results", "lien_tous": "All results",
         "lien_sim": "500 km Challenge Simulator", "lien_video": "YouTube video",
+        "note_etoile": "marked * in the source table",
     },
 }
 
@@ -182,6 +184,29 @@ def completer_articles(essais, trouves, articles, lang):
     return trouves
 
 
+def note_affichee(d, t):
+    """La note d'astérisque est stockée en français ; la page anglaise la traduit."""
+    note = d.get("note") or ""
+    if note == NOTE_ETOILE:
+        return t["note_etoile"]
+    return note
+
+
+def _lignes_note(lignes, t):
+    """Copie les lignes dont la note change de langue, pour le tableau réaffiché en JS."""
+    if t["note_etoile"] == NOTE_ETOILE:
+        return lignes
+    sortie = []
+    for d in lignes:
+        if d.get("note") == NOTE_ETOILE:
+            copie = dict(d)
+            copie["note"] = t["note_etoile"]
+            sortie.append(copie)
+        else:
+            sortie.append(d)
+    return sortie
+
+
 def _cellule_valeur(cle, d, t):
     v = d.get(cle, "")
     if cle in ("pmax", "temps_recharge") and v.upper() in ("S/O", ""):
@@ -204,7 +229,7 @@ def _ligne_html(rang, d, t, base):
     for cle in ("temps_total", "recharges", "temps_recharge", "conso", "temp", "vmoy", "vmoy_recharge", "batterie", "pmax"):
         cellules.append('<td class="num%s">%s</td>' % (" tt" if cle == "temps_total" else "", esc(_cellule_valeur(cle, d, t))))
     cellules.append('<td class="txt">%s</td>' % esc(d["trajet"]))
-    cellules.append('<td class="txt note">%s</td>' % esc(d["note"]))
+    cellules.append('<td class="txt note">%s</td>' % esc(note_affichee(d, t)))
     return '<tr data-s="%s" data-q="%s">%s</tr>' % (
         saison, esc((d["constructeur"] + " " + d["modele"]).lower()), "".join(cellules))
 
@@ -352,7 +377,7 @@ def contenu_page(lang, lignes, hors=None):
     base = base_fiches(lang)
     corps = "\n".join(_ligne_html(i + 1, d, t, base) for i, d in enumerate(lignes))
     cfg = {"url": URL_CSV, "base": base, "t": {k: t[k] for k in ("tous", "ete", "hiver", "compte", "so")},
-           "rows": lignes, "heads": ENTETES_SOURCE, "cols": len(COLONNES)}
+           "rows": _lignes_note(lignes, t), "heads": ENTETES_SOURCE, "cols": len(COLONNES)}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
     accueil = "/en/" if lang == "en" else "/"
     notes = "".join("<li>%s</li>" % esc(n) for n in t["notes"])
@@ -510,9 +535,11 @@ def description_fiche(d, lang):
     detail = ", ".join(details)
     if lang == "en":
         phrase = "%s in the 500 km Challenge (%s)" % (nom_vehicule(d), saison)
+        sep = ": "
     else:
         phrase = "%s au Défi 500 km (%s)" % (nom_vehicule(d), saison)
-    return ("%s : %s." % (phrase, detail)) if detail else (phrase + ".")
+        sep = " : "
+    return ("%s%s%s." % (phrase, sep, detail)) if detail else (phrase + ".")
 
 
 def url_video(d):
@@ -538,7 +565,9 @@ def mesures_affichees(d, lang, avec_identite=True):
         brut = d.get(cle, "")
         if brut is None or str(brut).strip() == "":
             continue
-        if cle in ("saison", "pmax", "temps_recharge"):
+        if cle == "note":
+            valeur = note_affichee(d, t)
+        elif cle in ("saison", "pmax", "temps_recharge"):
             valeur = _cellule_valeur(cle, d, t)
         else:
             valeur = str(brut)

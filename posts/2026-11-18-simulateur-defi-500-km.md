@@ -14,6 +14,6 @@ Le trajet ensuite : la date et l'heure de départ, la vitesse, le pourcentage de
 
 Pour la météo, le simulateur peut suivre les prévisions Open-Meteo, jusqu'à 16 jours à l'avance ou pour une date passée. Vous pouvez aussi la saisir à la main.
 
-Le modèle s'appuie sur les cotes RNCan, un itinéraire établi avec OSRM et OpenStreetMap, les bornes rapides de RNCan, de l'AFDC et d'OpenStreetMap, ainsi que les coefficients Road Load de l'EPA pour les années 2012 à 2026. Nous l'avons validé sur le tableau du Défi 500 km de Plus de Millage : sur 23 essais, l'écart moyen de consommation est de +0,4 % et l'écart absolu moyen de 5,2 %.
+Le modèle s'appuie sur les cotes RNCan, un itinéraire établi avec OSRM et OpenStreetMap, les bornes rapides de RNCan, de l'AFDC et d'OpenStreetMap, ainsi que les coefficients Road Load de l'EPA pour les années 2012 à 2026. Nous l'avons calibré sur les essais réels du tableau du Défi 500 km de Plus de Millage.
 
 À votre tour d'essayer : [https://simulateur.plusdemillage.com](https://simulateur.plusdemillage.com)

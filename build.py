@@ -639,14 +639,17 @@ def ecrire_sitemap(articles, essais=None):
 
 
 def ecrire_llms(articles, essais=None):
-    def ligne(a, prefixe):
-        return "- [%s](%s%s/) (%s) : %s" % (
-            a["meta"]["titre"], SITE, prefixe + a["slug"], a["date"].isoformat(), a["meta"].get("resume", ""))
+    def ligne(a, prefixe, lang):
+        # Espace avant le deux-points en français seulement.
+        sep = ": " if lang == "en" else " : "
+        return "- [%s](%s%s/) (%s)%s%s" % (
+            a["meta"]["titre"], SITE, prefixe + a["slug"], a["date"].isoformat(), sep, a["meta"].get("resume", ""))
     def ligne_fiche(d, lang, prefixe):
-        return "- [%s](%s%s%s/) : %s" % (
-            resultats.titre_fiche(d, lang), SITE, prefixe, d["slug"], resultats.description_fiche(d, lang))
-    fr = "\n".join(ligne(a, "/blog/") for a in articles["fr"])
-    en = "\n".join(ligne(a, "/en/blog/") for a in articles["en"])
+        sep = ": " if lang == "en" else " : "
+        return "- [%s](%s%s%s/)%s%s" % (
+            resultats.titre_fiche(d, lang), SITE, prefixe, d["slug"], sep, resultats.description_fiche(d, lang))
+    fr = "\n".join(ligne(a, "/blog/", "fr") for a in articles["fr"])
+    en = "\n".join(ligne(a, "/en/blog/", "en") for a in articles["en"])
     fiches_fr = "\n".join(ligne_fiche(d, "fr", "/resultats/") for d in (essais or []))
     fiches_en = "\n".join(ligne_fiche(d, "en", "/en/results/") for d in (essais or []))
     texte = """# Plus de Millage
@@ -679,7 +682,7 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 - [Résultats du Défi 500 km](%s/resultats/) : tous les véhicules testés, avec le temps total, les recharges, la consommation et les conditions de chaque essai.
 - [500 km Challenge results](%s/en/results/)
 - Fiches d'essai : une page par essai du tableau, sous /resultats/<slug>/ et /en/results/<slug>/. Le slug est formé du constructeur, du modèle et de la saison. Les chiffres sont ceux du fichier de résultats.
-- [Méthodologie du Défi 500 km](%s/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur a été validé sur 23 essais Plus de Millage, avec un écart moyen de consommation de +0,4 %% et un écart absolu moyen de 5,2 %%.
+- [Méthodologie du Défi 500 km](%s/methodologie/) : aller-retour LaSalle–Lévis au Québec, dans des conditions réelles. Le simulateur est calibré sur les essais réels du Défi 500 km de Plus de Millage.
 - [500 km Challenge methodology](%s/en/methodology/)
 - [Mesures du Défi 500 km](%s/donnees/) : les essais du fichier, avec le trajet, la température, la consommation et l'écart avec la cote Route de RNCan. CSV téléchargeable.
 - [500 km Challenge measurements](%s/en/data/)
@@ -687,9 +690,9 @@ Un aller-retour LaSalle ⇄ Lévis. Un défi et un simulateur adaptés du 1000 k
 ## Pages
 
 - [Accueil](%s/)
-- [English home](%s/en/) : Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
+- [English home](%s/en/): Electric vehicle tests in Quebec: real-world consumption, charging and winter range.
 - [À propos](%s/a-propos/) : Alexandre Gosselin et Gabriel Cyr, ingénieurs mécaniques, cofondateurs.
-- [About](%s/en/about/) : Alexandre Gosselin and Gabriel Cyr, mechanical engineers and co-founders.
+- [About](%s/en/about/): Alexandre Gosselin and Gabriel Cyr, mechanical engineers and co-founders.
 - [Blogue](%s/blog/) : articles sur les véhicules électriques au Québec.
 - [Blog](%s/en/blog/)
 - [Flux RSS du blogue](%s/feed.xml)
@@ -778,10 +781,21 @@ IMAGE_EMBLEME = {
 }
 # Chaque phrase reprend un fait déjà publié (articles, résultats, confidentialité)
 # ou un fait vérifié fourni pour cette page. Aucun chiffre ajouté en dehors de ces sources.
+# Le modèle du simulateur n'est pas dans ce dépôt. L'écart autrefois publié
+# (+0,4 % sur 23 essais, écart absolu moyen de 5,2 %) n'a pas été recalculé
+# sur les 25 essais de la grille A20 : on ne le répète pas.
+SIM_CALIBRE = {
+    "fr": "Le simulateur est calibré sur les essais réels du Défi 500 km de Plus de Millage.",
+    "en": "The simulator is calibrated on the real trials in Plus de Millage's 500 km Challenge.",
+}
+SIM_CALIBRE_COURT = {
+    "fr": "Calibré sur les essais réels du Défi 500 km",
+    "en": "Calibrated on the real 500 km Challenge trials",
+}
 TEXTES_METHODE = {
     "fr": {
         "h1": "Méthodologie du Défi 500 km",
-        "desc": "Comment Plus de Millage réalise le Défi 500 km : aller-retour LaSalle–Lévis, temps total, et validation du simulateur sur 23 essais.",
+        "desc": "Comment Plus de Millage réalise le Défi 500 km : aller-retour LaSalle–Lévis, temps total, et un simulateur calibré sur les essais réels.",
         "ouverture": "Le Défi 500 km est l'essai routier que Plus de Millage réalise toujours de la même façon. Cette page rassemble ce que le site documente déjà : le trajet, la façon de compter le temps, le tableau des résultats et le Simulateur Défi 500 km.",
         "h_trajet": "Le trajet",
         "trajet_1": "Le départ se fait tôt le matin à LaSalle. On emprunte l'autoroute 20 jusqu'à la tête des ponts, à Lévis, avant de revenir vers Montréal. C'est un aller-retour au Québec, dans des conditions réelles.",
@@ -794,7 +808,7 @@ TEXTES_METHODE = {
             ("Vitesse du format publié", "110 km/h sur l'autoroute"),
             ("Fin du chronomètre", "Jalon des 500 km"),
             ("Temps total", "Conduite et recharges ; les pauses sont retranchées"),
-            ("Validation du simulateur", "23 essais ; écart moyen de consommation de +0,4 % ; écart absolu moyen de 5,2 %"),
+            ("Validation du simulateur", SIM_CALIBRE_COURT["fr"]),
         ],
         "h_origine": "D'où vient ce format",
         "origine_1": "Le Défi 500 km est une adaptation québécoise du 1000 km Challenge du Norvégien Bjørn Nyland. Dans son test, un véhicule doit parcourir 1 000 km le plus vite possible. Le résultat additionne le temps de conduite et le temps passé aux bornes de recharge. Un seul chiffre réunit donc l'autonomie réelle, la vitesse de recharge et l'efficacité sur la route.",
@@ -816,7 +830,7 @@ TEXTES_METHODE = {
         "sim_meteo": "La météo peut suivre les prévisions Open-Meteo, jusqu'à 16 jours à l'avance ou pour une date passée, ou être saisie à la main.",
         "sim_prive": "Le simulateur ne demande aucun renseignement personnel. Pour estimer le trajet, il demande la météo à Open-Meteo à partir des coordonnées de l'itinéraire LaSalle–Lévis, pas des vôtres.",
         "sim_sources": "Les sources du modèle sont les cotes RNCan, un itinéraire établi avec OSRM et OpenStreetMap, les bornes rapides de RNCan et de l'AFDC ainsi que d'OpenStreetMap, et les coefficients Road Load de l'EPA pour les années 2012 à 2026.",
-        "sim_valid": "Le simulateur a été validé sur le tableau Défi 500 km de Plus de Millage : 23 essais, un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %.",
+        "sim_valid": SIM_CALIBRE["fr"],
         "h_suite": "Pour aller plus loin",
         "lien_blog": "Blogue",
         "h_faq": "Questions fréquentes",
@@ -828,12 +842,12 @@ TEXTES_METHODE = {
             ("Qu'est-ce qui peut changer d'un essai à l'autre ?",
              "La méthode reste la même. La température, la saison et le trajet varient d'un essai à l'autre : comparez avec prudence. S/O signifie non applicable, lorsqu'aucune recharge n'a été nécessaire."),
             ("Comment le simulateur a-t-il été validé ?",
-             "Le Simulateur Défi 500 km reprend la formule du Défi 500 km pour estimer le trajet du véhicule choisi. Il est en ligne à https://simulateur.plusdemillage.com. Il a été validé sur le tableau Défi 500 km de Plus de Millage : 23 essais, un écart moyen de consommation de +0,4 % et un écart absolu moyen de 5,2 %."),
+             "Le Simulateur Défi 500 km reprend la formule du Défi 500 km pour estimer le trajet du véhicule choisi. Il est en ligne à https://simulateur.plusdemillage.com. " + SIM_CALIBRE["fr"]),
         ],
     },
     "en": {
         "h1": "500 km Challenge methodology",
-        "desc": "How Plus de Millage runs the 500 km Challenge: a LaSalle–Lévis round trip, total time, and simulator checks on 23 runs.",
+        "desc": "How Plus de Millage runs the 500 km Challenge: a LaSalle–Lévis round trip, total time, and a simulator calibrated on the real trials.",
         "ouverture": "The 500 km Challenge is a road test we always run the same way. This page gathers what the site already documents: the route, how time is counted, the results table and the 500 km Challenge Simulator.",
         "h_trajet": "The route",
         "trajet_1": "We leave early in the morning from LaSalle, then take Highway 20 to the bridgehead in Lévis before heading back to Montreal. It is a round trip in Quebec, in real-world conditions.",
@@ -846,7 +860,7 @@ TEXTES_METHODE = {
             ("Published format speed", "110 km/h on the highway"),
             ("When the clock stops", "The 500 km mark"),
             ("Total time", "Driving and charging; breaks are subtracted"),
-            ("Simulator check", "23 tests; average consumption deviation of +0.4%; mean absolute deviation of 5.2%"),
+            ("Simulator check", SIM_CALIBRE_COURT["en"]),
         ],
         "h_origine": "Where this format comes from",
         "origine_1": "The 500 km Challenge is a Quebec adaptation of Norwegian Bjørn Nyland's 1000 km Challenge. In his test, a vehicle must cover 1,000 km as quickly as possible. The result is the sum of the time spent driving and the time spent at charging stations. A single number therefore combines real-world range, charging speed and efficiency on the road.",
@@ -867,7 +881,7 @@ TEXTES_METHODE = {
         "sim_meteo": "The weather can follow the Open-Meteo forecasts, up to 16 days ahead or for a past date, or be entered by hand.",
         "sim_prive": "The simulator asks for no personal information. To estimate the trip, it requests the weather from Open-Meteo using the coordinates of the LaSalle–Lévis route, not yours.",
         "sim_sources": "The model's sources are the NRCan ratings, a route built with OSRM and OpenStreetMap, the fast chargers from NRCan, the AFDC and OpenStreetMap, and the EPA's Road Load coefficients for the years 2012 to 2026.",
-        "sim_valid": "The simulator was validated against Plus de Millage's 500 km Challenge table: 23 tests, an average consumption deviation of +0.4% and a mean absolute deviation of 5.2%.",
+        "sim_valid": SIM_CALIBRE["en"],
         "h_suite": "Where to go next",
         "liste_donnees": "500 km Challenge measurements",
         "lien_blog": "Blog",
@@ -880,7 +894,7 @@ TEXTES_METHODE = {
             ("What can differ from one run to the next?",
              "The method stays the same. Temperature, season and route differ from one run to the next: compare with care. N/A means not applicable (no charging stop needed)."),
             ("How was the simulator checked?",
-             "The 500 km Challenge Simulator reuses the formula of the 500 km Challenge to estimate the trip for the vehicle you choose. It is online at https://simulateur.plusdemillage.com. It was validated against Plus de Millage's 500 km Challenge table: 23 tests, an average consumption deviation of +0.4% and a mean absolute deviation of 5.2%."),
+             "The 500 km Challenge Simulator reuses the formula of the 500 km Challenge to estimate the trip for the vehicle you choose. It is online at https://simulateur.plusdemillage.com. " + SIM_CALIBRE["en"]),
         ],
     },
 }
