@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Met à jour les actions GitHub des workflows (checkout, setup-python…).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Dépendances"
