@@ -25,7 +25,6 @@ Le site est hébergé par GitHub Pages (GitHub, Inc.). Comme pour tout hébergeu
 
 Certaines pages chargent du contenu qui vient d'ailleurs. Ces services reçoivent alors votre adresse IP et peuvent appliquer leurs propres règles :
 
-- **Google Fonts** : les polices du site.
 - **YouTube (Google)** : les miniatures des vidéos et les vidéos intégrées aux articles. Nous utilisons le mode à confidentialité renforcée (youtube-nocookie.com), mais YouTube peut tout de même déposer des témoins quand vous lisez une vidéo.
 - **Spotify** : le lecteur du balado intégré à certains articles.
 
