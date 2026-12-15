@@ -1,0 +1,52 @@
+name: Vérifier la pull request
+
+# Reconstruit le site sans rien publier ni enregistrer : rouge = ne pas fusionner.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer la dépendance
+        run: pip install markdown
+
+      - name: Reconstruire le site (sans publier)
+        run: python build.py
+
+      - name: Pages clés présentes
+        run: |
+          for f in index.html en/index.html donnees/index.html en/data/index.html resultats/index.html simulateur/index.html simulateur/en/index.html confidentialite/index.html; do
+            test -s "$f" || { echo "Page manquante ou vide : $f"; exit 1; }
+          done
+
+      - name: Simulateur anglais synchronisé avec le français
+        run: |
+          python simulateur/scripts/build_en.py
+          git diff --exit-code -- simulateur/en/index.html simulateur/pdm-fonts.css \
+            || { echo "simulateur/en/index.html n'est pas à jour : lancer python3 simulateur/scripts/build_en.py"; exit 1; }
+
+      - name: Fichiers de données du simulateur lisibles
+        run: |
+          python - <<'PY'
+          import json
+          for f in ("simulateur/data/rncan.js", "simulateur/data/route.js"):
+              t = open(f, encoding="utf-8").read()
+              json.loads(t[t.index("{"):t.rindex("}") + 1])
+              print("OK", f)
+          PY
