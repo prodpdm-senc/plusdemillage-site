@@ -12,7 +12,7 @@ on:
       - "build.py"
       - "assets/**"
   schedule:
-    - cron: "5 12 * * *"   # 7 h 05 à Montréal en hiver (8 h 30 en été) : va chercher les nouvelles vidéos YouTube
+    - cron: "5 12 * * *"   # 7 h 05 à Montréal en hiver (8 h 05 en été) : va chercher les nouvelles vidéos YouTube
   workflow_dispatch:
 
 permissions:
