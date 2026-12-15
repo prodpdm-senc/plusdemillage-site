@@ -25,7 +25,6 @@ The site is hosted by GitHub Pages (GitHub, Inc.). As with any host, GitHub may 
 
 Some pages load content from elsewhere. These services then receive your IP address and may apply their own rules:
 
-- **Google Fonts**: the site's fonts.
 - **YouTube (Google)**: video thumbnails and the videos embedded in articles. We use the enhanced privacy mode (youtube-nocookie.com), but YouTube may still set cookies when you play a video.
 - **Spotify**: the podcast player embedded in some articles.
 
