@@ -1,0 +1,44 @@
+name: "RNCan : guide de consommation (mensuel)"
+
+on:
+  schedule:
+    - cron: "17 13 1 * *"   # le 1er de chaque mois, 8 h 17 à Montréal en hiver
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rncan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Télécharger le guide de RNCan
+        id: rncan
+        run: |
+          python3 scripts/maj_rncan.py | tee sortie.txt
+          if tail -1 sortie.txt | grep -qx "CHANGEMENT"; then
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ouvrir une pull request si le guide a changé
+        if: steps.rncan.outputs.change == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branche="rncan-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branche"
+          git add data/nrcan-vehicules-electriques-a-batterie-2012-2026.csv data/nrcan-source.json
+          git commit -m "RNCan : nouveau guide de consommation"
+          git push --force origin "$branche"
+          gh pr create --base main --head "$branche" \
+            --title "RNCan : nouveau guide de consommation" \
+            --body "RNCan a publié une nouvelle version du guide (voir data/nrcan-source.json). À faire avant de fusionner : mettre à jour NRCAN_TITRE et NRCAN_DATE dans donnees_defi.py, relancer le build, vérifier les écarts de la page Données, et régénérer simulateur/data/rncan.js." || echo "PR déjà ouverte."
