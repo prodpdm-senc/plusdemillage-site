@@ -31,4 +31,4 @@ Dongfeng n'a pas précisé quels modèles seront exposés à Montréal. La marqu
 
 ## On sera là
 
-On sera au Salon de pied ferme pour vous présenter ces véhicules chinois, les voir de près et vous dire ce qu'ils valent vraiment. Suivez Plus de Millage pour ne rien manquer.
+On sera au Salon de Montréal de pied ferme pour vous présenter ces véhicules chinois, les voir de près et vous dire ce qu'ils valent vraiment. Alexandre sera aussi au Salon de Toronto pour couvrir les nouveautés, dont le Jaecoo ET. Suivez Plus de Millage pour ne rien manquer.
