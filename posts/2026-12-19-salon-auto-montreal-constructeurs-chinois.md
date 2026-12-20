@@ -21,7 +21,7 @@ Geely a été fondé en 1986 et son siège social est à Hangzhou, en Chine. Le 
 
 Jaecoo est une marque du constructeur chinois Chery, fondé en 1997 à Wuhu, dans la province d'Anhui. Au Canada, elle arrive sous le nom Omoda et Jaecoo.
 
-Le « ET » dont on parle est le Jaecoo ET 2027, un VUS électrique à traction intégrale. C'est le premier modèle confirmé de la marque pour le Canada. Par contre, selon Le Guide de l'auto, RPM et AutoHebdo, Omoda et Jaecoo ne seront pas au Salon de Montréal. La marque a plutôt choisi le Salon de l'auto de Toronto, du 12 au 21 février 2027, pour sa première canadienne avec le Jaecoo ET.
+Le « ET » dont on parle est le Jaecoo ET 2027, un VUS électrique à traction intégrale. C'est le premier modèle confirmé de la marque pour le Canada. Par contre, Omoda et Jaecoo ne seront pas au Salon de Montréal. La marque a plutôt choisi le Salon de l'auto de Toronto, du 12 au 21 février 2027, pour sa première canadienne avec le Jaecoo ET.
 
 ## Dongfeng
 
