@@ -1129,11 +1129,11 @@ def page_article(a, index_html, lang, autre_existe):
     contenu = (
         '<main>\n  <article class="wrap article">\n'
         '    <span class="eyebrow">%s · %s</span>\n'
-        '    <h1>%s</h1>\n    %s\n    %s\n'
-        '    <p><a class="btn btn-line" href="../">%s</a></p>\n'
+        '    <h1>%s</h1>\n    %s\n'
+        '    <p><a class="btn btn-line" href="../">%s</a></p>\n    %s\n'
         '  </article>\n</main>' % (
             date_lang(a["date"], lang), esc(a["meta"].get("auteur", "Plus de Millage")),
-            esc(a["meta"]["titre"]), notes, corps, u["back"]))
+            esc(a["meta"]["titre"]), corps, u["back"], notes))
     chemin_fr, chemin_en = "/blog/%s/" % a["slug"], "/en/blog/%s/" % a["slug"]
     if autre_existe:
         href_autre = chemin_fr if lang == "en" else chemin_en
