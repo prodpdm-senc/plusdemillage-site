@@ -1,13 +1,13 @@
 ---
-titre: "Salon de l'auto de Montréal 2027 : Geely, Dongfeng et le Jaecoo ET"
+titre: "Salons de Montréal et Toronto 2027 : Geely, Dongfeng et le Jaecoo ET"
 date: 2026-12-19
 auteur: Plus de Millage
 image: img/blog/mosaique-salon-montreal-2027.jpg
-resume: "Geely et Dongfeng seront au Salon de l'auto de Montréal 2027. Omoda et Jaecoo, avec le Jaecoo ET, ont plutôt choisi Toronto."
+resume: "Aux Salons de l'auto de Montréal et de Toronto 2027, Geely et Dongfeng débuteront à Montréal, et Geely et Omoda et Jaecoo, avec le Jaecoo ET, à Toronto."
 ia: true
 ---
 
-Le Salon de l'auto de Montréal revient au Palais des congrès du 15 au 24 janvier 2027, pour sa 82e édition. Cette année, les constructeurs chinois attirent l'attention. Geely et Dongfeng y seront pour la première fois. Le Jaecoo ET, lui, mérite une précision, qu'on vous donne plus bas.
+Les Salons de l'auto de Montréal, du 15 au 24 janvier 2027, et de Toronto, du 12 au 21 février 2027, accueilleront cette année trois constructeurs chinois. Geely et Dongfeng feront leurs débuts à Montréal, tandis que Geely et Omoda et Jaecoo, avec le Jaecoo ET, seront à Toronto. On vous présente chacun d'eux.
 
 ![Geely E5, Jaecoo ET, Dongfeng Nammi Box, Dongfeng Vigo, Voyah Free et M-Hero M817](/img/blog/mosaique-salon-montreal-2027.jpg)
 
