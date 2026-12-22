@@ -1,5 +1,9 @@
 [
  [
+  "        <a class=\"tool\" href=\"/guides/vus-electriques-compacts-2027/\">\n          <span class=\"n\">05</span><h3>Guide VUS compacts 2027</h3>\n          <p>Huit VUS électriques compacts à la même échelle : dimensions, habitacle, coffre, batterie et recharge.</p>\n          <span class=\"go\">Ouvrir →</span>\n        </a>\n",
+  ""
+ ],
+ [
   "✓ Comparé à 25 essais réels du Défi 500 km : en moyenne, la consommation prévue est à 0,4 % de la mesure réelle (environ 5 % d'écart par essai), et le temps total à 9 minutes près. ",
   "✓ Checked against 25 real 500 km Challenge trials: on average, predicted consumption is within 0.4% of the measured value (about 5% off per trial), and total time within 9 minutes. "
  ],
@@ -82,10 +86,6 @@
  [
   "aria-label=\"Trajet aller-retour de LaSalle à Lévis\"",
   "aria-label=\"Round trip from LaSalle to Lévis\""
- ],
- [
-  "Un aller-retour, une seule question : votre véhicule y arrive-t-il? Entrez-le dans le simulateur pour estimer le trajet.",
-  "One round trip, one question: can your vehicle make it? Enter it in the simulator to estimate the trip."
  ],
  [
   "Ouvrir le simulateur →",
@@ -214,5 +214,29 @@
  [
   "<p>Plus de Millage est produit en français à Québec et Montréal par Production Plus de Millage SENC.</p>",
   ""
+ ],
+ [
+  "<a class=\"tool\" href=\"/donnees/\">",
+  "<a class=\"tool\" href=\"/en/data/\">"
+ ],
+ [
+  "<h3>Données du Défi 500 km</h3>",
+  "<h3>500 km Challenge data</h3>"
+ ],
+ [
+  "<p>Nos mesures comparées à la cote autoroute de Ressources naturelles Canada, selon la température. Fichier CSV à télécharger.</p>",
+  "<p>Our measurements compared with the Natural Resources Canada highway rating, by temperature. CSV file to download.</p>"
+ ],
+ [
+  "<a class=\"tool\" href=\"/methodologie/\">",
+  "<a class=\"tool\" href=\"/en/methodology/\">"
+ ],
+ [
+  "<h3>Méthodologie</h3>",
+  "<h3>Methodology</h3>"
+ ],
+ [
+  "<p>Le trajet, la façon de compter le temps et la validation du simulateur.</p>",
+  "<p>The route, how we count time, and how the simulator is validated.</p>"
  ]
 ]

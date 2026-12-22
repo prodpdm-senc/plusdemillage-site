@@ -280,19 +280,10 @@ def alternates_paire(chemin_fr, chemin_en):
 
 
 def nav_blogue(lang, articles):
-    """Lien du blogue, de la méthodologie et des mesures, dans l'en-tête."""
-    liens = []
-    if articles:
-        liens.append('<a href="blog/">%s</a>' % UI[lang]["blog"])
-    href = "/en/methodology/" if lang == "en" else "/methodologie/"
-    libelle = "Methodology" if lang == "en" else "Méthodologie"
-    liens.append('<a href="%s">%s</a>' % (href, libelle))
-    href_d = "/en/data/" if lang == "en" else "/donnees/"
-    lib_d = "Data" if lang == "en" else "Données"
-    liens.append('<a href="%s">%s</a>' % (href_d, lib_d))
-    if lang == "fr":  # le guide n'a pas encore de version anglaise
-        liens.append('<a href="/guides/vus-electriques-compacts-2027/">Guide VUS 2027</a>')
-    return "".join(liens)
+    """Lien du blogue dans l'en-tête. Méthodologie, Données et le guide sont des cartes de la section Outils."""
+    if not articles:
+        return ""
+    return '<a href="blog/">%s</a>' % UI[lang]["blog"]
 
 
 def date_rfc822(d):
