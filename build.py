@@ -290,6 +290,8 @@ def nav_blogue(lang, articles):
     href_d = "/en/data/" if lang == "en" else "/donnees/"
     lib_d = "Data" if lang == "en" else "Données"
     liens.append('<a href="%s">%s</a>' % (href_d, lib_d))
+    if lang == "fr":  # le guide n'a pas encore de version anglaise
+        liens.append('<a href="/guides/vus-electriques-compacts-2027/">Guide VUS 2027</a>')
     return "".join(liens)
 
 
