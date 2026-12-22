@@ -610,6 +610,7 @@ def ecrire_sitemap(articles, essais=None):
         (SITE + "/simulateur/", None),
         (SITE + "/simulateur/en/", None),
         (SITE + "/guides/vus-electriques-compacts-2027/", None),
+        (SITE + "/en/guides/compact-electric-suvs-2027/", None),
     ]
     en_par_slug = {a["slug"]: a for a in articles["en"]}
     fr_slugs = {a["slug"] for a in articles["fr"]}
