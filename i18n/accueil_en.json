@@ -1,7 +1,7 @@
 [
  [
-  "        <a class=\"tool\" href=\"/guides/vus-electriques-compacts-2027/\">\n          <span class=\"n\">04</span><h3>Guide VUS compacts 2027</h3>\n          <p>Huit VUS électriques compacts à la même échelle : dimensions, habitacle, coffre, batterie et recharge.</p>\n          <span class=\"go\">Ouvrir →</span>\n        </a>\n",
-  "        <a class=\"tool\" href=\"/en/guides/compact-electric-suvs-2027/\">\n          <span class=\"n\">04</span><h3>Compact electric SUV guide 2027</h3>\n          <p>Eight compact electric SUVs at the same scale: dimensions, cabin, cargo, battery and charging.</p>\n          <span class=\"go\">Open →</span>\n        </a>\n"
+  "        <a class=\"tool\" href=\"/guides/vus-electriques-compacts-2027/\">\n          <span class=\"n\">03</span><h3>Guide VUS compacts 2027</h3>\n          <p>Huit VUS électriques compacts à la même échelle : dimensions, habitacle, coffre, batterie et recharge.</p>\n          <span class=\"go\">Ouvrir →</span>\n        </a>\n",
+  "        <a class=\"tool\" href=\"/en/guides/compact-electric-suvs-2027/\">\n          <span class=\"n\">03</span><h3>Compact electric SUV guide 2027</h3>\n          <p>Eight compact electric SUVs at the same scale: dimensions, cabin, cargo, battery and charging.</p>\n          <span class=\"go\">Open →</span>\n        </a>\n"
  ],
  [
   "✓ Comparé à 25 essais réels du Défi 500 km : en moyenne, la consommation prévue est à 0,4 % de la mesure réelle (environ 5 % d'écart par essai), et le temps total à 9 minutes près. ",
@@ -204,8 +204,8 @@
   "<h3>500 km Challenge results</h3>"
  ],
  [
-  "<p>Tous les véhicules testés : temps total, recharges, consommation et conditions de chaque essai.</p>",
-  "<p>Every vehicle tested: total time, charging stops, consumption and the conditions of each run.</p>"
+  "<p>Tous les véhicules testés : temps total, recharges, consommation et écart à la cote de RNCan selon la température.</p>",
+  "<p>Every vehicle tested: total time, charging stops, consumption and the gap to the Natural Resources Canada rating by temperature.</p>"
  ],
  [
   "<span class=\"go\">Voir le tableau →</span>",
@@ -214,18 +214,6 @@
  [
   "<p>Plus de Millage est produit en français à Québec et Montréal par Production Plus de Millage SENC.</p>",
   ""
- ],
- [
-  "<a class=\"tool\" href=\"/donnees/\">",
-  "<a class=\"tool\" href=\"/en/data/\">"
- ],
- [
-  "<h3>Données du Défi 500 km</h3>",
-  "<h3>500 km Challenge data</h3>"
- ],
- [
-  "<p>Nos mesures comparées à la cote autoroute de Ressources naturelles Canada, selon la température. Fichier CSV à télécharger.</p>",
-  "<p>Our measurements compared with the Natural Resources Canada highway rating, by temperature. CSV file to download.</p>"
  ],
  [
   "<a class=\"tool\" href=\"/methodologie/\">",
