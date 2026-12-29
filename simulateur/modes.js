@@ -63,7 +63,7 @@
   }
   const basis = () => (cond === 'reel' ? L('Départ à 9 h, météo prévue sur le trajet', 'Departure at 9:00, forecast weather along the route')
     : cond === 'hiver' ? L("Pneus d'hiver, route sèche, sans vent", 'Winter tires, dry road, no wind') : L("Pneus d'été, route sèche, sans vent", 'Summer tires, dry road, no wind'))
-    + L(' · 110 km/h, départ à 100 %, 10 % de réserve. Superchargeurs comptés pour les Tesla seulement.', ' · 110 km/h, 100% at departure, 10% reserve. Superchargers counted for Teslas only.');
+    + L(' · 110 km/h, départ à 100 %, 10 % de réserve. Superchargeurs compris s\'ils aident (adaptateur requis pour certaines marques).', ' · 110 km/h, 100% at departure, 10% reserve. Superchargers included when they help (some makes need an adapter).');
   const trust = () => L(`Temps à environ ${MARGE_MIN} minutes près en moyenne, comparé à 25 essais réels. <a href="/methodologie/">Méthodologie</a>`,
     `Time within about ${MARGE_MIN} minutes on average, compared with 25 real tests. <a href="/en/methodology/">Methodology</a>`);
   // affiche le résultat le plus récent seulement, avec un état d'attente et d'erreur

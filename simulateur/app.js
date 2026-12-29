@@ -122,7 +122,7 @@
     const cls = S.CLASS_DEFAULTS[row.cls] || S.CLASS_DEFAULTS['Sport utility vehicle: Small'], rl = row.rl, dc = dcLookup(row);
     return { batteryKwh: +(row.range * row.comb / 100 * S.H.CHARGE_EFF).toFixed(1), dcPeakKw: dc.kw, dcSrc: dc.src,
       heatPump: row.year >= 2021, v800: S.is800V(row), mass: rl ? Math.round(rl.etw * 0.453592) : cls.mass,
-      cda: rl ? +(2 * rl.C * 4.44822 * 2.23694 ** 2 / 1.204).toFixed(2) : cls.cda, tesla: /tesla/i.test(row.make) };
+      cda: rl ? +(2 * rl.C * 4.44822 * 2.23694 ** 2 / 1.204).toFixed(2) : cls.cda, tesla: !S.isChademo(row) };
   }
 
   // ---------- Véhicules RNCan ----------
@@ -574,7 +574,7 @@
     const line = r.socTrace.map((p, i) => `${i ? 'L' : 'M'}${X(p.km).toFixed(1)},${Y(Math.max(0, p.soc)).toFixed(1)}`).join('');
     const grid = [0, .2, .4, .6, .8, 1].map(s => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(s)}" y2="${Y(s)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(s) + 4}" text-anchor="end">${s * 100}%</text>`).join('');
     const xt = [0, 100, 200, 300, 400, 500].filter(k => k <= r.totalKm).map(k => `<text x="${X(k)}" y="${Hh - 8}" text-anchor="middle">${k} km</text>`).join('');
-    const avail = ROUTE.chargers.filter(c => c.kw >= opts.minChargerKw && (!c.tesla_only || opts.teslaAccess));
+    const avail = ROUTE.chargers.filter(c => S.canUse(r.row, c, opts));
     const ticks = avail.map(c => `<line x1="${X(c.km)}" x2="${X(c.km)}" y1="${Hh - m.b}" y2="${Hh - m.b + 5}" stroke="var(--muted)" stroke-width="2"><title>${esc(c.name)} · ${c.kw} kW</title></line>`).join('');
     const stops = r.stops.map(s => `<line x1="${X(s.km)}" x2="${X(s.km)}" y1="${Y(s.depSoc)}" y2="${Y(s.arrSoc)}" stroke="var(--brand)" stroke-width="6" stroke-linecap="round"><title>${esc(s.node.name)} : ${Math.round(s.arrSoc * 100)} → ${Math.round(s.depSoc * 100)} %</title></line>`).join('');
     const res = `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(opts.reserveCharger)}" y2="${Y(opts.reserveCharger)}" stroke="var(--bad)" stroke-dasharray="4 4" opacity=".6"/>`;
@@ -597,7 +597,7 @@
     const seen = new Set(); let ch = '';
     for (const c of ROUTE.chargers) {
       const key = c.lat + ',' + c.lon; if (seen.has(key)) continue; seen.add(key);
-      const ok = c.kw >= opts.minChargerKw && (!c.tesla_only || opts.teslaAccess);
+      const ok = S.canUse(r.row, c, opts);
       ch += `<circle cx="${X(c.lon).toFixed(1)}" cy="${Y(c.lat).toFixed(1)}" r="${6 * k}" fill="#fff" stroke="${ok ? '#1d2330' : '#9aa3b0'}" stroke-width="${2.5 * k}"><title>${esc(c.name)} · ${c.kw} kW${c.kw_known ? '' : ' (supposé)'}${ok ? '' : ' · exclue'}</title></circle>`;
     }
     const stops = r.stops.map((s, i) => `<g><circle cx="${X(s.node.lon)}" cy="${Y(s.node.lat)}" r="${17 * k}" fill="var(--brand)" stroke="#111" stroke-width="${3 * k}"/><text x="${X(s.node.lon)}" y="${Y(s.node.lat) + 7 * k}" text-anchor="middle" font-size="${20 * k}" font-weight="800" style="fill:#111">${i + 1}</text><title>Arrêt ${i + 1} : ${esc(s.node.name)} · ${Math.round(s.arrSoc * 100)} → ${Math.round(s.depSoc * 100)} %</title></g>`).join('');
@@ -624,7 +624,7 @@
     const seen = new Set();
     for (const c of ROUTE.chargers) {
       const k = c.lat + ',' + c.lon; if (seen.has(k)) continue; seen.add(k);
-      const ok = c.kw >= opts.minChargerKw && (!c.tesla_only || opts.teslaAccess);
+      const ok = S.canUse(r.row, c, opts);
       L.circleMarker([c.lat, c.lon], { radius: 5, color: ok ? '#555' : '#aaa', fillColor: ok ? '#fff' : '#ddd', fillOpacity: 1, weight: 2 })
         .bindTooltip(`${esc(c.name)}<br>${esc(c.operator || '')} · ${c.kw} kW${c.kw_known ? '' : ' (supposé)'}${ok ? '' : ' · exclue'}`).addTo(map);
     }
