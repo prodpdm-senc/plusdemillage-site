@@ -399,8 +399,9 @@
   // ---------- Rendu ----------
   const f1 = x => x.toLocaleString(LOC, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   const f0 = x => Math.round(x).toLocaleString(LOC);
-  const hm = min => `${Math.floor(min / 60)} h ${pad(Math.round(min % 60))}`;
-  const hmShort = min => `${Math.floor(min / 60)}h${pad(Math.round(min % 60))}`;
+  // Arrondir à la minute AVANT de séparer heures et minutes (sinon 299,7 min donne « 4 h 60 »)
+  const hm = min => { const m = Math.round(min); return `${Math.floor(m / 60)} h ${pad(m % 60)}`; };
+  const hmShort = min => { const m = Math.round(min); return `${Math.floor(m / 60)}h${pad(m % 60)}`; };
   const clock = ms => { const d = new Date(ms); return EN ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : `${pad(d.getHours())} h ${pad(d.getMinutes())}`; };
   const compass = deg => (EN ? ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] : ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'])[Math.round(deg / 45) % 8];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
