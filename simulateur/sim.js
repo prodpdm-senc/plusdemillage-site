@@ -165,12 +165,21 @@
 
   // ---------- Recharge ----------
   // Architecture 800 V (liste à jour en 2026-2027; modifiable dans l'app)
-  const V800 = [['Hyundai', /IONIQ (5|6|9)/i], ['Kia', /EV6|EV9/i], ['Genesis', /GV60|GV70|G80|Electrified/i], ['Porsche', /Taycan|Macan/i],
-    ['Audi', /e-tron GT|Q6|SQ6|A6 e-tron|S6 e-tron|RS e-tron/i], ['Lucid', /./], ['Lotus', /./], ['Chevrolet', /Silverado/i],
+  const V800 = [['Hyundai', /IONIQ (5|6|9)/i], ['Kia', /EV6|EV9/i], ['Genesis', /GV60|GV70|G80|Electrified/i], ['Porsche', /Taycan|Macan|Cayenne/i],
+    ['Audi', /e-tron GT|Q6|SQ6|[AS]6 .*e-tron|RS e-tron/i], ['Lucid', /./], ['Lotus', /./], ['Chevrolet', /Silverado/i],
     ['GMC', /Sierra|Hummer/i], ['Cadillac', /Escalade IQ|ESCALADE IQ/i], ['Tesla', /Cybertruck/i], ['BMW', /iX3 50/i],
     ['Mercedes-Benz', /CLA .*Electric/i]];
   function isPreferred(c) { return H.PREFERRED_NETWORKS.test((c.operator || '') + ' ' + (c.name || '')); }
   function is800V(row) { return V800.some(([mk, re]) => row.make.toLowerCase() === mk.toLowerCase() && re.test(row.model)); }
+
+  // Superchargeurs : ouverts à toutes les marques, sauf les V2 (150 kW, Tesla seulement) et les autos à prise CHAdeMO
+  function isChademo(row) {
+    return (/nissan/i.test(row.make) && /leaf/i.test(row.model) && row.year < 2026) || (/kia/i.test(row.make) && /soul/i.test(row.model) && row.year < 2020) || /i-miev/i.test(row.model);
+  }
+  function canUse(row, c, opts) {
+    if (c.kw < opts.minChargerKw) return false;
+    return !c.tesla_only || (opts.teslaAccess && (/tesla/i.test(row.make) || (c.kw >= 200 && !isChademo(row))));
+  }
 
   // Puissance que la borne peut réellement fournir à ce véhicule
   function chargerKw(veh, c) {
@@ -227,9 +236,9 @@
     // bornes utilisables; à une même sortie (± 1,5 km), on garde la meilleure de chaque catégorie (accélère le calcul)
     const groups = new Map();
     for (const c of route.chargers) {
-      if (!(c.kw >= opts.minChargerKw && (!c.tesla_only || opts.teslaAccess))) continue;
+      if (!canUse(veh.row, c, opts)) continue;
       const key = `${c.leg}|${Math.round(c.km / 1.5)}|${isPreferred(c)}`;
-      const g = groups.get(key), kw = chargerKw({ v800: veh.v800 }, c);
+      const g = groups.get(key), kw = Math.min(veh.dcPeakKw, chargerKw(veh, c));   // puissance utile à cette auto : à égalité, le plus petit détour
       if (!g || kw > g.kwEff + 1 || (Math.abs(kw - g.kwEff) <= 1 && (c.detour_km || 0) < (g.c.detour_km || 0))) groups.set(key, { c, kwEff: kw });
     }
     const chargers = [...groups.values()].map(g => g.c).sort((a, b) => a.km - b.km);
@@ -349,7 +358,7 @@
         capUsable: cap, Tavg, Tmin, Tmax, driveH, stopMin, totalH: driveH + stopMin / 60, kmDefi, challengeDriveH, challengeH,
         rangeHwy: cap / (hwyPer100 + warm / totalKm * 100) * 100,      // 100 → 0 %
         rangeHwy100to10: cap * 0.9 / (hwyPer100 + warm / totalKm * 100) * 100,
-        rangeRncan: veh.row.range, seg, departMs: opts.departMs, arrivalMs: opts.departMs + (driveH * 60 + stopMin) * 60000,
+        row: veh.row, rangeRncan: veh.row.range, seg, departMs: opts.departMs, arrivalMs: opts.departMs + (driveH * 60 + stopMin) * 60000,
         socTrace: buildTrace(seg, stops, cap, opts.socStart, E),
       };
       const newDelay = stops.map(s => ({ km: s.km, minutes: s.minutes }));
@@ -374,6 +383,6 @@
     return pts;
   }
 
-  const api = { isPreferred, is800V, chargerKw, H, CLASS_DEFAULTS, CURVE, curveFrac, airDensity, segmentEnergy, vehicleFromRncan, calibrate, chargeMinutes, simulate, prepareSegments, hvacKw };
+  const api = { isPreferred, is800V, isChademo, canUse, chargerKw, H, CLASS_DEFAULTS, CURVE, curveFrac, airDensity, segmentEnergy, vehicleFromRncan, calibrate, chargeMinutes, simulate, prepareSegments, hvacKw };
   if (typeof module !== 'undefined') module.exports = api; else root.EVSim = api;
 })(typeof window !== 'undefined' ? window : globalThis);
