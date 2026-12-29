@@ -117,6 +117,14 @@
     return { kw: 150, src: 'estimation (à vérifier)' };
   }
 
+  // Réglages de base d'un véhicule (batterie, puissance DC, masse…) : les mêmes dans les trois modes
+  function vehDefaults(row) {
+    const cls = S.CLASS_DEFAULTS[row.cls] || S.CLASS_DEFAULTS['Sport utility vehicle: Small'], rl = row.rl, dc = dcLookup(row);
+    return { batteryKwh: +(row.range * row.comb / 100 * S.H.CHARGE_EFF).toFixed(1), dcPeakKw: dc.kw, dcSrc: dc.src,
+      heatPump: row.year >= 2021, v800: S.is800V(row), mass: rl ? Math.round(rl.etw * 0.453592) : cls.mass,
+      cda: rl ? +(2 * rl.C * 4.44822 * 2.23694 ** 2 / 1.204).toFixed(2) : cls.cda, tesla: /tesla/i.test(row.make) };
+  }
+
   // ---------- Véhicules RNCan ----------
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9.]+/g, ' ').trim();
   const label = r => `${r.year} ${r.make} ${r.model}`;
@@ -199,17 +207,15 @@
     box.querySelectorAll('a[data-i]').forEach(a => a.onclick = e => { e.preventDefault(); autoRange = true; setRow(RN[+a.dataset.i]); });
     if (selected !== pick) {
       selected = pick;
-      const cls = S.CLASS_DEFAULTS[pick.cls] || S.CLASS_DEFAULTS['Sport utility vehicle: Small'];
-      $('bat').value = (pick.range * pick.comb / 100 * S.H.CHARGE_EFF).toFixed(1);
-      const dc = dcLookup(pick); $('dc').value = dc.kw;
-      $('dcsrc').textContent = `Batterie estimée d'après RNCan (autonomie × conso combinée × 90 %). Puissance DC : ${dc.src}. Ajuste au besoin.`;
-      $('hp').checked = pick.year >= 2021; $('v800').checked = S.is800V(pick);
-      $('mass').value = rl ? Math.round(rl.etw * 0.453592) : cls.mass;
-      $('cda').value = rl ? (2 * rl.C * 4.44822 * 2.23694 ** 2 / 1.204).toFixed(2) : cls.cda;
+      const d = vehDefaults(pick);
+      $('bat').value = d.batteryKwh.toFixed(1); $('dc').value = d.dcPeakKw;
+      $('dcsrc').textContent = `Batterie estimée d'après RNCan (autonomie × conso combinée × 90 %). Puissance DC : ${d.dcSrc}. Ajuste au besoin.`;
+      $('hp').checked = d.heatPump; $('v800').checked = d.v800;
+      $('mass').value = d.mass; $('cda').value = d.cda;
       $('cda').disabled = !!rl;
       $('cdahint').textContent = rl ? 'Aéro et pertes de roulement tirées des coefficients A/B/C de l\'EPA (CdA équivalent affiché à titre indicatif). La masse sert aux pentes.'
         : 'Valeurs typiques de la catégorie RNCan. Le modèle est recalé sur la cote autoroute RNCan, donc un CdA approximatif change surtout la sensibilité au vent et à la vitesse.';
-      $('tesla').checked = /tesla/i.test(pick.make);
+      $('tesla').checked = d.tesla;
     }
   }
 
@@ -659,17 +665,19 @@
   $('nch').textContent = new Set(ROUTE.chargers.map(c => c.lat + ',' + c.lon)).size;
   const now = new Date(); now.setDate(now.getDate() + (now.getHours() >= 9 ? 1 : 0));
   $('date').value = ymd(now);
-  const setTires = () => { const d = new Date($('date').value + 'T12:00'); const md = (d.getMonth() + 1) * 100 + d.getDate(); $('winter').checked = md >= 1115 || md <= 415; };
+  const winterOn = d => { const md = (d.getMonth() + 1) * 100 + d.getDate(); return md >= 1115 || md <= 415; };
+  const setTires = () => { $('winter').checked = winterOn(new Date($('date').value + 'T12:00')); };
   setTires(); $('date').addEventListener('change', setTires);
   $('selYear').onchange = () => { const mk = $('selMake').value, md = chosen && chosen.model; fillMakes(mk); const i = fillVersions(md); choose(i ? RN[+i] : null); };
   $('selMake').onchange = () => { const md = chosen && chosen.model; const i = fillVersions(md); choose(i ? RN[+i] : null); };
   $('selModel').onchange = () => { const i = $('selModel').value; choose(i ? RN[+i] : null); };
   $('clearModel').onclick = () => { $('selYear').value = ''; fillMakes(); fillVersions(); autoRange = true; choose(null); $('selYear').focus(); };
   $('rangeIn').addEventListener('input', () => { autoRange = !$('rangeIn').value; validate(); });
-  $('wxmode').querySelectorAll('button').forEach(b => b.onclick = () => {
-    wxMode = b.dataset.m; $('wxmode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    $('wxauto').style.display = wxMode === 'auto' ? '' : 'none'; $('wxmanual').style.display = wxMode === 'manual' ? '' : 'none';
-  });
+  function setWxMode(m) {
+    wxMode = m; $('wxmode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+    $('wxauto').style.display = m === 'auto' ? '' : 'none'; $('wxmanual').style.display = m === 'manual' ? '' : 'none';
+  }
+  $('wxmode').querySelectorAll('button').forEach(b => b.onclick = () => setWxMode(b.dataset.m));
   if (window.EVRM_ARTIFACT && window.WX_SNAPSHOT) {
     const T = window.WX_SNAPSHOT.st[0].h.time, f = ms => new Date(ms).toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
     $('wxauto').textContent = `Instantané Open-Meteo pris le ${window.WX_SNAPSHOT.fetched} (modèles GEM d'Environnement Canada, GFS, ECMWF) : température, vent à 10 m, pression, humidité et précipitations à l'heure de passage, en 10 points du trajet. Dates possibles : du ${f(T[0] * 1000)} au ${f(T[T.length - 1] * 1000 - 8 * 3600e3)}.`;
@@ -691,10 +699,9 @@
   // textes d'aide sur une ligne au téléphone : toucher pour lire au complet
   document.addEventListener('click', e => { const h = e.target.closest('.hint, .valid .specs'); if (h && mobile() && !e.target.closest('a,button,input,select')) h.classList.toggle('open'); });
   $('run').onclick = async () => { await run(); if (mobile() && !$('runerr').textContent) setView('out'); };
-  // exemple au premier affichage (remplacé dès qu'on entre un autre véhicule)
-  if (!$('model').value) {
-    const ex = RN.find(r => label(r) === '2025 Hyundai IONIQ 5 Long Range AWD (19" Wheels)') || RN[0];
-    setRow(ex); run();
-  }
+  // aucun véhicule choisi d'avance : les menus sont vides au chargement (demande d'Alex)
   syncClear();
+  // accès pour les modes Simple et Comparer (modes.js), qui lancent la simulation du mode Avancé quand un véhicule y a déjà été choisi
+  window.EVApp = { $, S, ROUTE, EN, LOC, get rows() { return RN; }, get chosen() { return chosen; }, label, byLabel, opts, esc, f0, f1, hm,
+    vehDefaults, winterOn, fetchWeather, makeWxAt, setRow, setWxMode, setView, run };
 })();

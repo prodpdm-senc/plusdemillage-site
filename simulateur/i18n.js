@@ -12,6 +12,8 @@
     // En-tête
     'Simulateur Défi 500 km': '500 km Challenge Simulator',
     'Défi 500 km': '500 km Challenge',
+    // Modes (le reste des textes des modes est dans modes.js)
+    'Comparer': 'Compare', 'Avancé': 'Advanced', "Mode d'affichage": 'Display mode',
     "2600 rue Léger (LaSalle) → A-20 Est sortie 314 (Lévis) → retour · 110 km/h sur l'autoroute": '2600 Léger Street (LaSalle) → Hwy 20 East, exit 314 (Lévis) → return · 110 km/h on the highway',
     'Ordre des cartes par défaut': 'Default card order',
     "Remettre les cartes dans leur ordre d'origine": 'Put the cards back in their original order',
