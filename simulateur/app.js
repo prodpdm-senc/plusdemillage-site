@@ -101,7 +101,7 @@
     ['Tesla', /Model Y/i, 235, 'Défi 500 km PDM'], ['Hyundai', /IONIQ 5/i, 255, 'Défi 500 km PDM', 2025], ['Hyundai', /IONIQ 5/i, 150, 'Défi 500 km PDM'],
     ['Hyundai', /IONIQ 6/i, 180, 'Défi 500 km PDM'], ['Hyundai', /IONIQ 9/i, 230, 'Défi 500 km PDM'], ['Hyundai', /Kona/i, 92, 'Défi 500 km PDM'],
     ['Kia', /EV4/i, 120, 'Défi 500 km PDM'], ['Kia', /EV5/i, 151, 'Défi 500 km PDM'], ['Kia', /EV6/i, 260, 'Défi 500 km PDM'], ['Kia', /EV9/i, 205, 'Défi 500 km PDM'],
-    ['Kia', /Niro/i, 77, 'Défi 500 km PDM'], ['Volkswagen', /ID\.?\s?4/i, 135, 'Défi 500 km PDM'], ['Chevrolet', /Equinox/i, 104, 'Défi 500 km PDM'],
+    ['Kia', /Niro/i, 77, 'Défi 500 km PDM'], ['Volkswagen', /ID\.?\s?4/i, 135, 'Défi 500 km PDM'], ['Chevrolet', /Equinox/i, 151, 'Défi 500 km PDM', 2027], ['Chevrolet', /Equinox/i, 104, 'Défi 500 km PDM'],
     ['Chevrolet', /Blazer/i, 155, 'Défi 500 km PDM'], ['Chevrolet', /Bolt/i, 150, 'Défi 500 km PDM', 2027], ['Chevrolet', /Bolt/i, 52, 'Défi 500 km PDM'],
     ['Ford', /Mach-E/i, 138, 'Défi 500 km PDM'], ['Ford', /Lightning/i, 175, 'Défi 500 km PDM'], ['Polestar', /^2/i, 143, 'Défi 500 km PDM'],
     ['Polestar', /^3/i, 192, 'Défi 500 km PDM'], ['Polestar', /^4/i, 200, 'Défi 500 km PDM'], ['Cadillac', /LYRIQ/i, 182, 'Défi 500 km PDM'],
@@ -270,19 +270,19 @@
     }
     if (!rows.length) { box.innerHTML = '<h2>Les 10 prochains jours</h2><p class="note">Aucune prévision disponible pour les prochains jours.</p>'; return; }
     const ok = rows.filter(x => x.r.feasible);
-    const best = ok.length ? ok.reduce((a, b) => b.r.totalH < a.r.totalH - 1 / 60 || (Math.abs(b.r.totalH - a.r.totalH) <= 1 / 60 && b.r.per100Trip < a.r.per100Trip) ? b : a) : null;
-    const tMin = Math.min(...ok.map(x => x.r.totalH)), tMax = Math.max(...ok.map(x => x.r.totalH));
+    const best = ok.length ? ok.reduce((a, b) => b.r.challengeH < a.r.challengeH - 1 / 60 || (Math.abs(b.r.challengeH - a.r.challengeH) <= 1 / 60 && b.r.per100Trip < a.r.per100Trip) ? b : a) : null;
+    const tMin = Math.min(...ok.map(x => x.r.challengeH)), tMax = Math.max(...ok.map(x => x.r.challengeH));
     const dayFmt = ms => new Date(ms).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' });
     const bar = h => { const w = tMax > tMin ? 25 + 75 * (h - tMin) / (tMax - tMin) : 60; return `<div style="height:8px;border-radius:4px;background:var(--c-aero);opacity:.55;width:${w}%"></div>`; };
     box.innerHTML = `<h2>Les 10 prochains jours · départ à ${pad(hh)} h ${pad(mm)}</h2>
-      <div class="tw"><table><thead><tr><th>Jour</th><th>Temp.</th><th>Vent</th><th>Conso</th><th>Autonomie ${opts.speedHwy} km/h</th><th>Recharges</th><th>Temps total</th><th style="width:18%"></th><th></th></tr></thead><tbody>
+      <div class="tw"><table><thead><tr><th>Jour</th><th>Temp.</th><th>Vent</th><th>Conso</th><th>Autonomie ${opts.speedHwy} km/h</th><th>Recharges</th><th>Temps du Défi</th><th style="width:18%"></th><th></th></tr></thead><tbody>
       ${rows.map(x => { const r = x.r, isBest = best && x === best, chMin = r.stops.reduce((a, s) => a + s.chargeMin, 0);
         return `<tr${isBest ? ' style="background:var(--ok-bg)"' : ''}><td><b>${dayFmt(x.ms)}</b>${isBest ? ' <span class="pill" style="background:var(--ok);color:var(--panel)">meilleur</span>' : ''}</td>
         <td>${f0(r.Tmin)} à ${f0(r.Tmax)} °C</td>
         <td><span class="arrow" style="transform:rotate(${(x.mid.wd + 180) % 360}deg)">↑</span> ${f0(x.mid.ws)} km/h ${compass(x.mid.wd)}</td>
         <td>${f1(r.per100Trip)} kWh/100 km</td><td>${f0(r.rangeHwy)} km</td>
         <td>${r.feasible ? `${r.stops.length} · ${f0(chMin)} min` : '—'}</td>
-        <td>${r.feasible ? hm(r.totalH * 60) : 'impossible'}</td><td>${r.feasible ? bar(r.totalH) : ''}</td>
+        <td>${r.feasible ? hm(r.challengeH * 60) : 'impossible'}</td><td>${r.feasible ? bar(r.challengeH) : ''}</td>
         <td><button class="small" data-day="${x.ms}">Choisir</button></td></tr>`; }).join('')}
       </tbody></table></div>
       <p class="note">Calcul automatique avec tes réglages actuels et les prévisions ${esc(W.source)}, pour chaque jour à la même heure de départ. Vent : à 10 m, vers Drummondville, au passage à l'aller. Les prévisions au-delà de 5 à 7 jours restent indicatives.</p>`;
@@ -404,22 +404,22 @@
     const turnKm = ROUTE.points.find(p => p.leg === 1).km;
     const dRange = (r.rangeHwy - r.rangeRncan) / r.rangeRncan * 100;
     const chMin = r.stops.reduce((a, s) => a + s.chargeMin, 0);
-    const avgV = r.totalKm / r.driveH, avgVall = r.totalKm / r.totalH;
+    const avgV = r.kmDefi / r.challengeDriveH, avgVall = r.kmDefi / r.challengeH;
     const tires = veh.winterTires ? 'Hiver' : 'Été';
     const Ttxt = Math.round(r.Tmin) === Math.round(r.Tmax) ? `${Math.round(r.Tavg)}` : `${Math.round(r.Tmin)} à ${Math.round(r.Tmax)}`;
-    const defiCells = [veh.name, tires, f1(veh.batteryKwh), Math.round(veh.dcPeakKw), r.stops.length, hmShort(chMin), Math.round(avgV), Math.round(avgVall), f1(r.per100Trip), hmShort(r.totalH * 60), Ttxt, 'A20 MTL-QC (simulé)'];
+    const defiCells = [veh.name, tires, f1(veh.batteryKwh), Math.round(veh.dcPeakKw), r.stops.length, hmShort(chMin), Math.round(avgV), Math.round(avgVall), f1(r.per100Trip), hmShort(r.challengeH * 60), Ttxt, 'A20 MTL-QC (simulé)'];
     const B = r.breakdown, parts = [
       ['Aérodynamisme', B.aero, 'var(--c-aero)'], ['Roulement', B.roll, 'var(--c-roll)'], ['Pentes (net)', B.climb, 'var(--c-climb)'],
       ['Chauffage / clim', B.hvac, 'var(--c-hvac)'], ['Accessoires', B.aux, 'var(--c-aux)'], ['Batterie froide + préchauffage', B.batt + B.precond, 'var(--c-batt)']];
     const ptot = parts.reduce((a, p) => a + Math.max(0, p[1]), 0);
 
-    const ms = $('msum'); if (ms) ms.textContent = r.feasible ? `${f0(r.rangeHwy)} km · ${hm(r.totalH * 60)} · ${r.stops.length} arrêt${r.stops.length > 1 ? 's' : ''}` : 'trajet impossible';
+    const ms = $('msum'); if (ms) ms.textContent = r.feasible ? `${f0(r.rangeHwy)} km · ${hm(r.challengeH * 60)} · ${r.stops.length} arrêt${r.stops.length > 1 ? 's' : ''}` : 'trajet impossible';
     out.innerHTML = `
       ${r.feasible ? '' : `<div class="card err"><b>Trajet impossible avec ces réglages.</b> Aucune combinaison de bornes ne permet de boucler le trajet en gardant les réserves demandées. Essaie d'abaisser la puissance minimale des bornes, d'activer les Superchargeurs ou de réduire les réserves.</div>`}
       <div class="blk" data-k="kpis"><h2 class="kh">Résumé</h2><div class="kpis">
         <div class="kpi hero"><div class="lbl">Autonomie à ${opts.speedHwy} km/h (100 → 0 %)</div><div class="val">${f0(r.rangeHwy)}<small>km</small></div>
           <div class="foot">RNCan ${f0(r.rangeRncan)} km · <span class="delta ${dRange < 0 ? 'neg' : 'pos'}">${dRange >= 0 ? '+' : ''}${f0(dRange)} %</span> · 100 → 10 % : ${f0(r.rangeHwy100to10)} km</div></div>
-        <div class="kpi"><div class="lbl">Temps total du trajet</div><div class="val">${r.feasible ? hm(r.totalH * 60) : '—'}</div>
+        <div class="kpi"><div class="lbl">Temps du Défi (500 km)</div><div class="val">${r.feasible ? hm(r.challengeH * 60) : '—'}</div>
           <div class="foot">Départ ${clock(r.departMs)} · retour ${clock(r.arrivalMs)} · ${f0(r.totalKm)} km</div></div>
         <div class="kpi"><div class="lbl">Arrêts de recharge</div><div class="val">${r.feasible ? r.stops.length : '—'}<small>${r.stops.length > 1 ? 'arrêts' : 'arrêt'}</small></div>
           <div class="foot">${f0(chMin)} min branché · ${f0(r.stopMin)} min d'arrêt au total</div></div>
@@ -471,9 +471,9 @@
           <li>Calibrage : la cote RNCan autoroute (${veh.row.hwy} kWh/100 km à la prise × 90 % de rendement de recharge) correspond à la conso batterie à ${S.H.V_REF_KMH} km/h stables, à 20 °C et sans vent. ${veh.rl ? `Avec les coefficients EPA, le facteur appliqué (${f1(veh.k * 100)} %) est la moyenne entre la physique EPA pure (100 %) et ce recalage RNCan (${f1(veh.kRncan * 100)} %).` : `Facteur de calibrage : ${f1(veh.k * 100)} %.`}</li>
           <li>Physique par tronçon de 400 m : aéro (densité de l'air selon température, pression et humidité ; vent de face, arrière et de travers), roulement (pneus d'hiver +15 %, froid, chaussée mouillée +15 %, enneigée +45 %), pentes (régénération à 65 %), chauffage (${veh.heatPump ? 'thermopompe' : 'résistif'}), climatisation et accessoires.</li>
           <li>Froid : réchauffage de l'habitacle et de la batterie au départ, préchauffage avant chaque recharge rapide, capacité utilisable réduite sous 10 °C.</li>
-          <li>Recharge : courbe générique (pleine puissance de 10 à 35 %, puis décroissante), limitée par la borne. Puissance des bornes selon la base RNCan/AFDC, sinon OpenStreetMap (50 kW si inconnue). Véhicule ${veh.v800 ? '800 V : Superchargeurs plafonnés à environ 130 kW, vieilles bornes 50 kW à 85 %' : '400 V : bornes de plus de 200 kW plafonnées à environ 200 kW (Recharge Sprint : 140 kW)'}. Puissance partagée et files d'attente non simulées.</li>
+          <li>Recharge : courbe générique (pleine puissance de 10 à 35 %, puis décroissante), limitée par la borne, avec 10 % de pertes. Puissance des bornes selon la base RNCan/AFDC, sinon OpenStreetMap (50 kW si inconnue). Véhicule ${veh.v800 ? '800 V : Superchargeurs plafonnés à environ 130 kW, vieilles bornes 50 kW à 85 %' : '400 V : bornes de plus de 200 kW plafonnées à environ 200 kW (Recharge Sprint : 140 kW)'}. Puissance partagée et files d'attente non simulées.</li>
           <li>Vitesses : ${opts.speedHwy} km/h sur l'A-30 et l'A-20, 105 km/h sur l'A-10, 90 km/h sur l'A-15 et le pont Samuel-De Champlain, vitesse OSRM en ville. Sans trafic.</li>
-          <li>Validation sur 23 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 (température seulement, sans vent) : conso +0,4 % en moyenne, écart absolu moyen 5,2 % (6,4 % sans les coefficients EPA), temps total +10 min en moyenne.</li>
+          <li>Validation sur 25 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 (température seulement, sans vent) : conso +1,1 % en moyenne, écart absolu moyen 5,8 % (6,1 % sans les coefficients EPA), temps du Défi à environ 6 min près en moyenne.</li>
         </ul>
       </div></div>`;
     Order.apply(out);
