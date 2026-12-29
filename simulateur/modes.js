@@ -38,6 +38,7 @@
   const nStops = n => EN ? `${n} stop${n === 1 ? '' : 's'}` : `${n} arrêt${n > 1 ? 's' : ''}`;
 
   // ---------- Éléments partagés ----------
+  const BOLT = '<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.8h-6z"/></svg>';   // une recharge
   function picker(box, i, onChange) {
     box.className = 'pick';
     box.innerHTML = [L('Année', 'Year'), L('Marque', 'Make'), L('Modèle', 'Model')].map((t, k) => { const id = `${box.id}-${k}`; return `<div><label for="${id}">${t}</label><select id="${id}"></select></div>`; }).join('');
@@ -94,9 +95,9 @@
         ${range}
         <div><div class="l">${L('Recharge', 'Charging')}</div><div class="v">${r.stops.length ? `${f0(plugged(r))}<small>min</small>` : '0'}</div><div class="f">${r.stops.length ? nStops(r.stops.length) : L('Aucun arrêt', 'No stop')}</div></div>
       </div>
-      <div class="track" aria-hidden="true"><i style="left:0"></i><i style="left:${turn}%"></i><i style="left:100%"></i>${r.stops.map((s, i) => `<b style="left:${s.km / total * 100}%">${i + 1}</b>`).join('')}</div>
+      <div class="track" aria-hidden="true"><i style="left:0"></i><i style="left:${turn}%"></i><i style="left:100%"></i>${r.stops.map(s => `<b style="left:${s.km / total * 100}%">${BOLT}</b>`).join('')}</div>
       <div class="ends"><span>LaSalle</span><span>Lévis</span><span>LaSalle</span></div>
-      ${r.stops.length ? `<ol class="stops">${r.stops.map((s, i) => `<li><b>${i + 1}. ${esc(s.node.name)}</b> <span>${f0(s.chargeMin)} min, ${L('de', 'from')} ${f0(s.arrSoc * 100)} ${L('à', 'to')} ${f0(s.depSoc * 100)} %</span></li>`).join('')}</ol>` : ''}
+      ${r.stops.length ? `<ol class="stops">${r.stops.map(s => `<li>${BOLT}<b>${esc(s.node.name)}</b> <span>${f0(s.chargeMin)} min, ${L('de', 'from')} ${f0(s.arrSoc * 100)} ${L('à', 'to')} ${f0(s.depSoc * 100)} %</span></li>`).join('')}</ol>` : ''}
       <p class="fine">${basis()}<br>${trust()}</p></div>`;
   });
   const drawPick = picker($('s-pick'), 0, () => showSimple()), drawCond = conditions($('s-cond'), () => showSimple());
