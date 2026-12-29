@@ -54,8 +54,8 @@
       'Fast chargers: official NRCan/AFDC database (power per connector), OpenStreetMap and verified additions (Recharge Sprint):',
     'sites à moins de 2,5 km du trajet': 'sites within 2.5 km of the route',
     "Résistance à l'avancement : coefficients Road Load (A/B/C) des « Test Car List » de l'EPA, 2012-2026": 'Rolling resistance: Road Load coefficients (A/B/C) from the EPA “Test Car Lists”, 2012-2026',
-    'Validation : tableau Défi 500 km de PDM (23 essais : écart moyen de conso +0,4 %, écart absolu moyen 5,2 %)':
-      'Validation: PDM 500 km Challenge table (23 tests: average consumption deviation +0.4%, mean absolute deviation 5.2%)',
+    'Validation : tableau Défi 500 km de PDM (25 essais : écart moyen de conso +1,1 %, écart absolu moyen 5,8 %)':
+      'Validation: PDM 500 km Challenge table (25 tests: average consumption deviation +1.1%, mean absolute deviation 5.8%)',
     // Onglets téléphone et contrôles des cartes
     'Affichage sur téléphone': 'Phone view', 'Réglages': 'Settings', 'véhicule, trajet, météo': 'vehicle, trip, weather', 'Résultats': 'Results',
     'Monter': 'Move up', 'Monter la carte': 'Move card up', 'Descendre': 'Move down', 'Descendre la carte': 'Move card down', 'Glisser pour déplacer': 'Drag to move',
@@ -184,8 +184,8 @@
         '. Shared power and queues are not simulated.'],
     [/^Vitesses : (\S+) km\/h sur l'A-30 et l'A-20, 105 km\/h sur l'A-10, 90 km\/h sur l'A-15 et le pont Samuel-De Champlain, vitesse OSRM en ville\. Sans trafic\.$/,
       'Speeds: $1 km/h on Hwy 30 and Hwy 20, 105 km/h on Hwy 10, 90 km/h on Hwy 15 and the Samuel-De Champlain Bridge, OSRM speed in town. No traffic.'],
-    [/^Validation sur 23 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 \(température seulement, sans vent\) : conso \+0,4 % en moyenne, écart absolu moyen 5,2 % \(6,4 % sans les coefficients EPA\), temps total \+10 min en moyenne\.$/,
-      'Validation on 23 real 500 km Challenge tests, including the EV5 and the 2027 Bolt (temperature only, no wind): consumption +0.4% on average, mean absolute deviation 5.2% (6.4% without the EPA coefficients), total time +10 min on average.'],
+    [/^Validation sur 25 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 \(température seulement, sans vent\) : conso \+1,1 % en moyenne, écart absolu moyen 5,8 % \(6,1 % sans les coefficients EPA\), temps total \+7 min en moyenne\.$/,
+      'Validation on 25 real 500 km Challenge tests, including the EV5 and the 2027 Bolt (temperature only, no wind): consumption +1.1% on average, mean absolute deviation 5.8% (6.1% without the EPA coefficients), total time +7 min on average.'],
     // Trajet sans arrêt
     [/^Impossible sans arrêt avec ces conditions, même à 70 km\/h\.$/, 'Not possible without stopping in these conditions, even at 70 km/h.'],
     [/^Il manquerait environ (\S+) points de % à l'arrivée \(réserve (\S+) % incluse\)\. Le plan avec recharge ci-dessus est le plus rapide ; un seul arrêt court à mi-parcours suffit souvent\.$/,

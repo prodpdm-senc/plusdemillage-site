@@ -473,7 +473,7 @@
           <li>Froid : réchauffage de l'habitacle et de la batterie au départ, préchauffage avant chaque recharge rapide, capacité utilisable réduite sous 10 °C.</li>
           <li>Recharge : courbe générique (pleine puissance de 10 à 35 %, puis décroissante), limitée par la borne. Puissance des bornes selon la base RNCan/AFDC, sinon OpenStreetMap (50 kW si inconnue). Véhicule ${veh.v800 ? '800 V : Superchargeurs plafonnés à environ 130 kW, vieilles bornes 50 kW à 85 %' : '400 V : bornes de plus de 200 kW plafonnées à environ 200 kW (Recharge Sprint : 140 kW)'}. Puissance partagée et files d'attente non simulées.</li>
           <li>Vitesses : ${opts.speedHwy} km/h sur l'A-30 et l'A-20, 105 km/h sur l'A-10, 90 km/h sur l'A-15 et le pont Samuel-De Champlain, vitesse OSRM en ville. Sans trafic.</li>
-          <li>Validation sur 23 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 (température seulement, sans vent) : conso +0,4 % en moyenne, écart absolu moyen 5,2 % (6,4 % sans les coefficients EPA), temps total +10 min en moyenne.</li>
+          <li>Validation sur 25 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 (température seulement, sans vent) : conso +1,1 % en moyenne, écart absolu moyen 5,8 % (6,1 % sans les coefficients EPA), temps total +7 min en moyenne.</li>
         </ul>
       </div></div>`;
     Order.apply(out);
