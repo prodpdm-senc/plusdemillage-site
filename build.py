@@ -781,14 +781,14 @@ IMAGE_EMBLEME = {
 # relancés dans simulateur/sim.js avec la version RNCan, la batterie et la température du tableau officiel, sans vent.
 # Script : EV Range Magic/tests/defi500.js (local). À relancer si le modèle ou les données de véhicules changent.
 # Consommation : écart moyen +1,1 %, écart absolu moyen 5,8 %, médiane 3,5 %, 19 essais sur 25 à moins de 10 %, pire cas +20 % (LEAF SV+ 2026).
-# Temps total : 9,5 min d'écart absolu moyen. Le +0,4 % publié avant venait de versions RNCan mal associées dans le test.
+# Temps total : 5,7 min d'écart absolu moyen, chronomètre arrêté à 500 km comme au Défi (9,5 min avant, quand le simulateur comptait les 509 km). Le +0,4 % publié avant venait de versions RNCan mal associées dans le test.
 SIM_CALIBRE = {
-    "fr": "Le simulateur est calibré sur les essais réels du Défi 500 km. Relancé sur les 25 essais faits sur le trajet A-20, il prévoit la consommation avec un écart moyen de +1,1 % et un écart absolu moyen de 5,8 % (19 essais sur 25 à moins de 10 %), et le temps total à environ 10 minutes près en moyenne.",
-    "en": "The simulator is calibrated on the real trials in Plus de Millage's 500 km Challenge. Rerun on the 25 trials driven on the Highway 20 route, it predicts consumption with an average deviation of +1.1% and a mean absolute deviation of 5.8% (19 trials out of 25 within 10%), and the total time within about 10 minutes on average.",
+    "fr": "Le simulateur est calibré sur les essais réels du Défi 500 km. Relancé sur les 25 essais faits sur le trajet A-20, il prévoit la consommation avec un écart moyen de +1,1 % et un écart absolu moyen de 5,8 % (19 essais sur 25 à moins de 10 %), et le temps total à environ 6 minutes près en moyenne.",
+    "en": "The simulator is calibrated on the real trials in Plus de Millage's 500 km Challenge. Rerun on the 25 trials driven on the Highway 20 route, it predicts consumption with an average deviation of +1.1% and a mean absolute deviation of 5.8% (19 trials out of 25 within 10%), and the total time within about 6 minutes on average.",
 }
 SIM_CALIBRE_COURT = {
-    "fr": "25 essais réels ; consommation : écart moyen +1,1 %, écart absolu moyen 5,8 % ; temps total : environ 10 min d'écart en moyenne",
-    "en": "25 real trials; consumption: average deviation +1.1%, mean absolute deviation 5.8%; total time: about 10 min off on average",
+    "fr": "25 essais réels ; consommation : écart moyen +1,1 %, écart absolu moyen 5,8 % ; temps total : environ 6 min d'écart en moyenne",
+    "en": "25 real trials; consumption: average deviation +1.1%, mean absolute deviation 5.8%; total time: about 6 min off on average",
 }
 TEXTES_METHODE = {
     "fr": {

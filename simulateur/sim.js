@@ -14,6 +14,8 @@
     V_REF_KMH: 108,          // la cote RNCan autoroute (× rendement de recharge) ≈ conso batterie à 105 km/h stables, 20 °C, sans vent (calé sur Défi 500 km)
     T_REF: 20,
     CHARGE_EFF: 0.90,        // prise -> batterie (RNCan mesure à la prise)
+    DC_CHARGE_EFF: 0.90,     // recharge rapide : énergie livrée à la batterie -> énergie redonnée en roulant (Equinox EV 2027, relevés du 2026-12-27 : environ 91 / 101 kWh)
+    CHALLENGE_KM: 500,       // le chronomètre du Défi s'arrête au jalon des 500 km, pas au retour à LaSalle (509 km)
     DRIVETRAIN_EFF: 0.88,
     REGEN_EFF: 0.65,
     AUX_KW: 0.30,            // électronique, phares, etc.
@@ -188,7 +190,7 @@
     let cold = 1;
     if (precond) cold = T < -20 ? 0.85 : 1;
     else cold = clamp(0.35 + 0.65 * (T + 15) / 30, 0.35, 1);
-    const cap = veh.capUsable;
+    const cap = veh.capUsable / H.DC_CHARGE_EFF;   // il faut livrer plus d'énergie que la batterie n'en redonnera
     let min = 0;
     const step = 0.005;
     for (let s = socFrom; s < socTo - 1e-9; s += step) {
@@ -338,9 +340,13 @@
       const per100Trip = usedKwh / totalKm * 100;
       const hwyPer100 = hwyKwh / hwyKm * 100;
       const stopMin = stops.reduce((s, x) => s + x.minutes, 0);
+      // temps du Défi : conduite et arrêts jusqu'au jalon des 500 km
+      const kmDefi = Math.min(H.CHALLENGE_KM, totalKm);
+      const challengeDriveH = seg.reduce((a, s) => a + clamp((kmDefi - s.km0) / s.d, 0, 1) * s.d / s.vUsed, 0);
+      const challengeH = challengeDriveH + stops.reduce((a, x) => a + (x.km <= kmDefi ? x.minutes : 0), 0) / 60;
       result = {
         feasible, stops, finalSoc, totalKm, usedKwh, per100Trip, hwyPer100, legStats, breakdown: tot, warmKwh: warm,
-        capUsable: cap, Tavg, Tmin, Tmax, driveH, stopMin, totalH: driveH + stopMin / 60,
+        capUsable: cap, Tavg, Tmin, Tmax, driveH, stopMin, totalH: driveH + stopMin / 60, kmDefi, challengeDriveH, challengeH,
         rangeHwy: cap / (hwyPer100 + warm / totalKm * 100) * 100,      // 100 → 0 %
         rangeHwy100to10: cap * 0.9 / (hwyPer100 + warm / totalKm * 100) * 100,
         rangeRncan: veh.row.range, seg, departMs: opts.departMs, arrivalMs: opts.departMs + (driveH * 60 + stopMin) * 60000,

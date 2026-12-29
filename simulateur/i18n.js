@@ -78,7 +78,7 @@
     'Colonnes RNCan non reconnues (fichier « Battery Electric Vehicles » attendu).': 'NRCan columns not recognized (a “Battery Electric Vehicles” file is expected).',
     // Résultats
     'Résumé': 'Summary', 'Hiver': 'Winter', 'Été': 'Summer',
-    'Temps total du trajet': 'Total trip time', 'Arrêts de recharge': 'Charging stops', 'arrêts': 'stops', 'arrêt': 'stop',
+    'Temps du Défi (500 km)': 'Challenge time (500 km)', 'Temps du Défi': 'Challenge time', 'Arrêts de recharge': 'Charging stops', 'arrêts': 'stops', 'arrêt': 'stop',
     'Consommation moyenne': 'Average consumption', 'trajet impossible': 'trip not possible',
     'Trajet impossible avec ces réglages.': 'Trip not possible with these settings.',
     "Aucune combinaison de bornes ne permet de boucler le trajet en gardant les réserves demandées. Essaie d'abaisser la puissance minimale des bornes, d'activer les Superchargeurs ou de réduire les réserves.":
@@ -177,15 +177,15 @@
     [/Facteur de calibrage : (\S+) %\./, 'Calibration factor: $1%.'],
     [/^Physique par tronçon de 400 m : aéro \(densité de l'air selon température, pression et humidité ; vent de face, arrière et de travers\), roulement \(pneus d'hiver \+15 %, froid, chaussée mouillée \+15 %, enneigée \+45 %\), pentes \(régénération à 65 %\), chauffage \((thermopompe|résistif)\), climatisation et accessoires\.$/,
       (m, h) => 'Physics per 400 m segment: aero (air density from temperature, pressure and humidity; head, tail and cross winds), rolling resistance (winter tires +15%, cold, wet road +15%, snowy +45%), grades (65% regeneration), heating (' + (h === 'résistif' ? 'resistive' : 'heat pump') + '), A/C and accessories.'],
-    [/^Recharge : courbe générique \(pleine puissance de 10 à 35 %, puis décroissante\), limitée par la borne\. Puissance des bornes selon la base RNCan\/AFDC, sinon OpenStreetMap \(50 kW si inconnue\)\. Véhicule (.*)\. Puissance partagée et files d'attente non simulées\.$/,
-      (m, v) => 'Charging: generic curve (full power from 10 to 35%, then tapering), limited by the charger. Charger power from the NRCan/AFDC database, otherwise OpenStreetMap (50 kW if unknown). Vehicle ' +
+    [/^Recharge : courbe générique \(pleine puissance de 10 à 35 %, puis décroissante\), limitée par la borne, avec 10 % de pertes\. Puissance des bornes selon la base RNCan\/AFDC, sinon OpenStreetMap \(50 kW si inconnue\)\. Véhicule (.*)\. Puissance partagée et files d'attente non simulées\.$/,
+      (m, v) => 'Charging: generic curve (full power from 10 to 35%, then tapering), limited by the charger, with 10% losses. Charger power from the NRCan/AFDC database, otherwise OpenStreetMap (50 kW if unknown). Vehicle ' +
         v.replace(/^800 V : Superchargeurs plafonnés à environ 130 kW, vieilles bornes 50 kW à 85 %$/, '800 V: Superchargers capped at about 130 kW, old 50 kW chargers at 85%')
          .replace(/^400 V : bornes de plus de 200 kW plafonnées à environ 200 kW \(Recharge Sprint : 140 kW\)$/, '400 V: chargers above 200 kW capped at about 200 kW (Recharge Sprint: 140 kW)') +
         '. Shared power and queues are not simulated.'],
     [/^Vitesses : (\S+) km\/h sur l'A-30 et l'A-20, 105 km\/h sur l'A-10, 90 km\/h sur l'A-15 et le pont Samuel-De Champlain, vitesse OSRM en ville\. Sans trafic\.$/,
       'Speeds: $1 km/h on Hwy 30 and Hwy 20, 105 km/h on Hwy 10, 90 km/h on Hwy 15 and the Samuel-De Champlain Bridge, OSRM speed in town. No traffic.'],
-    [/^Validation sur 25 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 \(température seulement, sans vent\) : conso \+1,1 % en moyenne, écart absolu moyen 5,8 % \(6,1 % sans les coefficients EPA\), temps total \+7 min en moyenne\.$/,
-      'Validation on 25 real 500 km Challenge tests, including the EV5 and the 2027 Bolt (temperature only, no wind): consumption +1.1% on average, mean absolute deviation 5.8% (6.1% without the EPA coefficients), total time +7 min on average.'],
+    [/^Validation sur 25 essais réels du Défi 500 km, dont l'EV5 et le Bolt 2027 \(température seulement, sans vent\) : conso \+1,1 % en moyenne, écart absolu moyen 5,8 % \(6,1 % sans les coefficients EPA\), temps du Défi à environ 6 min près en moyenne\.$/,
+      'Validation on 25 real 500 km Challenge tests, including the EV5 and the 2027 Bolt (temperature only, no wind): consumption +1.1% on average, mean absolute deviation 5.8% (6.1% without the EPA coefficients), Challenge time within about 6 min on average.'],
     // Trajet sans arrêt
     [/^Impossible sans arrêt avec ces conditions, même à 70 km\/h\.$/, 'Not possible without stopping in these conditions, even at 70 km/h.'],
     [/^Il manquerait environ (\S+) points de % à l'arrivée \(réserve (\S+) % incluse\)\. Le plan avec recharge ci-dessus est le plus rapide ; un seul arrêt court à mi-parcours suffit souvent\.$/,
