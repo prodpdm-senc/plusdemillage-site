@@ -7,9 +7,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 TITRE = '500 km Challenge Simulator | Plus de Millage'
-DESC = ("Range simulator for the Plus de Millage 500 km Challenge route: LaSalle → Lévis (exit 314) → return, at 110 km/h (509 km), "
+DESC = ("Range simulator for the Plus de Millage 500 km Challenge route: LaSalle → Lévis (exit 314) → return, at 110 km/h, "
         "based on NRCan ratings.")
-FR_DESC = "Simulateur d'autonomie pour le trajet du Défi 500 km de Plus de Millage : LaSalle → Lévis (sortie 314) → retour, à 110 km/h (509 km), selon les cotes RNCan."
+FR_DESC = "Simulateur d'autonomie pour le trajet du Défi 500 km de Plus de Millage : LaSalle → Lévis (sortie 314) → retour, à 110 km/h, selon les cotes RNCan."
 assert FR_DESC in src, "description française introuvable"
 
 p = src
