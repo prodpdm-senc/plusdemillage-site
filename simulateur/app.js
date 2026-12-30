@@ -427,7 +427,7 @@
         <div class="kpi hero"><div class="lbl">Autonomie à ${opts.speedHwy} km/h (100 → 0 %)</div><div class="val">${f0(r.rangeHwy)}<small>km</small></div>
           <div class="foot">RNCan ${f0(r.rangeRncan)} km · <span class="delta ${dRange < 0 ? 'neg' : 'pos'}">${dRange >= 0 ? '+' : ''}${f0(dRange)} %</span> · 100 → 10 % : ${f0(r.rangeHwy100to10)} km</div></div>
         <div class="kpi"><div class="lbl">Temps du Défi (500 km)</div><div class="val">${r.feasible ? hm(r.challengeH * 60) : '—'}</div>
-          <div class="foot">Départ ${clock(r.departMs)} · retour ${clock(r.arrivalMs)} · ${f0(r.totalKm)} km</div></div>
+          <div class="foot">Départ ${clock(r.departMs)} · retour à LaSalle ${clock(r.arrivalMs)}</div></div>
         <div class="kpi"><div class="lbl">Arrêts de recharge</div><div class="val">${r.feasible ? r.stops.length : '—'}<small>${r.stops.length > 1 ? 'arrêts' : 'arrêt'}</small></div>
           <div class="foot">${f0(chMin)} min branché · ${f0(r.stopMin)} min d'arrêt au total</div></div>
         <div class="kpi"><div class="lbl">Consommation moyenne</div><div class="val">${f1(r.per100Trip)}<small>kWh/100 km</small></div>
@@ -502,7 +502,7 @@
   }
   function emptyTxt(b) {
     const tr = b.r.socTrace, z = tr.find(p => p.soc <= 0);
-    return z ? `À la vitesse choisie, sans recharge, la batterie serait vide vers le km ${f0(z.km)} sur ${f0(b.r.totalKm)}.`
+    return z ? `À la vitesse choisie, sans recharge, la batterie serait vide vers le km ${f0(z.km)}.`
              : `À la vitesse choisie, sans recharge, tu arriverais à ${f0(b.soc * 100)} %.`;
   }
   function renderNoStop(veh, opts, W) {
