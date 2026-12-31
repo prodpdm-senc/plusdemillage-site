@@ -31,12 +31,17 @@ ENTETES_SOURCE = {
     "Note du producteur": "note",
 }
 
+BLOC_OFFICIEL = "A20 MTL-QC"
+
 TEXTES = {
     "fr": {
         "titre": "Résultats du Défi 500 km",
         "desc": "Tous les véhicules testés au Défi 500 km de Plus de Millage : temps total, recharges, consommation et conditions de chaque essai.",
         "lead": "Chaque véhicule du tableau officiel du Défi 500 km, avec les mesures prises par Alex sur la route. La Fiat 500e 2025 est hors série : elle est sous le classement et n'entre dans aucune moyenne.",
-        "tous": "Tous", "ete": "Été", "hiver": "Hiver", "cherche": "Chercher un véhicule…",
+        "tous": "Tous", "ete": "Été", "hiver": "Hiver", "a20": "A20 MTL-QC", "autres": "Autres trajets",
+        "hint_a20": "Liste officielle du Défi 500 km : même trajet pour tous, classée par temps total, du plus rapide au plus lent.",
+        "hint_autres": "Autres trajets (401 en Ontario, 403, A-10 / A-20…) : ils ne se comparent pas à la liste officielle. Classés par temps total.",
+        "cherche": "Chercher un véhicule…",
         "compte": "%d véhicules", "aucun": "Aucun véhicule ne correspond.",
         "vehicule": "Véhicule", "saison": "Saison pneus", "temps_total": "Temps total", "recharges": "Recharges",
         "temps_recharge": "Temps de recharge", "conso": "Conso (kWh/100 km)", "temp": "Temp. (°C)",
@@ -68,7 +73,10 @@ TEXTES = {
         "titre": "500 km Challenge results",
         "desc": "Every vehicle tested in the Plus de Millage 500 km Challenge: total time, charging stops, consumption and the conditions of each run.",
         "lead": "Every vehicle in the official 500 km Challenge table, with the readings Alex took on the road. The 2025 Fiat 500e is outside the series: it sits below the ranking and is left out of every average.",
-        "tous": "All", "ete": "Summer", "hiver": "Winter", "cherche": "Search a vehicle…",
+        "tous": "All", "ete": "Summer", "hiver": "Winter", "a20": "A20 MTL-QC", "autres": "Other routes",
+        "hint_a20": "Official 500 km Challenge list: same route for every vehicle, ranked by total time, fastest to slowest.",
+        "hint_autres": "Other routes (401 in Ontario, 403, A-10 / A-20…): they are not comparable with the official list. Ranked by total time.",
+        "cherche": "Search a vehicle…",
         "compte": "%d vehicles", "aucun": "No vehicle matches.",
         "vehicule": "Vehicle", "saison": "Tire season", "temps_total": "Total time", "recharges": "Charging stops",
         "temps_recharge": "Charging time", "conso": "Consumption (kWh/100 km)", "temp": "Temp. (°C)",
@@ -289,7 +297,8 @@ JS = r"""
   var T = CFG.t, tbody = document.querySelector(".res tbody"), table = document.querySelector(".res table");
   var count = document.querySelector(".res .count"), search = document.querySelector(".res .search");
   var vide = document.querySelector(".res .vide");
-  var data = CFG.rows, season = "all", sortKey = "minutes", sortDir = 1;
+  var data = CFG.rows, season = "all", route = "a20", sortKey = "minutes", sortDir = 1;
+  var hint = document.getElementById("route-hint");
   var ORDER = ["rk","veh","saison","temps_total","recharges","temps_recharge","conso","temp","vmoy","vmoy_recharge","batterie","pmax","trajet","note"];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function isW(d){return /^h/i.test(d.saison)}
@@ -329,6 +338,7 @@ JS = r"""
     var list = data.filter(function(d){
       if (season==="hiver" && !isW(d)) return false;
       if (season==="ete" && isW(d)) return false;
+      if ((d.bloc==="A20 MTL-QC") !== (route==="a20")) return false;
       return !q || (d.constructeur+" "+d.modele).toLowerCase().indexOf(q) > -1;
     });
     list.sort(function(a,b){
@@ -340,14 +350,22 @@ JS = r"""
     tbody.innerHTML = list.map(function(d,i){return row(i,d)}).join("");
     count.textContent = T.compte.replace("%d", list.length);
     vide.hidden = list.length > 0;
+    hint.textContent = route==="a20" ? T.hint_a20 : T.hint_autres;
+    document.querySelectorAll(".res .seg button[data-s]").forEach(function(x){x.setAttribute("aria-pressed", x.dataset.s===season)});
+    document.querySelectorAll(".res .seg button[data-r]").forEach(function(x){x.setAttribute("aria-pressed", x.dataset.r===route)});
+    try { history.replaceState(null, "", "#" + route + (season==="all" ? "" : "-" + season)); } catch(e) {}
+  }
+  function lireHash(){
+    var m = /^#(a20|autres|other)(?:-(ete|hiver|summer|winter))?$/.exec(location.hash);
+    if (m) { route = m[1]==="other" ? "autres" : m[1]; season = {summer:"ete", winter:"hiver"}[m[2]] || m[2] || "all"; }
   }
   document.querySelectorAll(".res .seg button").forEach(function(b){
     b.addEventListener("click", function(){
-      season = b.dataset.s;
-      document.querySelectorAll(".res .seg button").forEach(function(x){x.setAttribute("aria-pressed", x===b)});
+      if (b.dataset.s) season = b.dataset.s; else route = b.dataset.r;
       render();
     });
   });
+  window.addEventListener("hashchange", function(){ lireHash(); render(); });
   search.addEventListener("input", render);
   table.querySelectorAll("thead th[data-k]").forEach(function(th){
     th.addEventListener("click", function(){
@@ -358,6 +376,7 @@ JS = r"""
       render();
     });
   });
+  lireHash();
   render();
 })();
 </script>
@@ -375,8 +394,10 @@ def contenu_page(lang, lignes, hors=None):
                          for c in ("temps_total", "recharges", "temps_recharge", "conso", "temp", "vmoy", "vmoy_recharge", "batterie", "pmax"))
                + th("trajet", t["trajet"], "l") + th("note", t["note"], "l"))
     base = base_fiches(lang)
-    corps = "\n".join(_ligne_html(i + 1, d, t, base) for i, d in enumerate(lignes))
-    cfg = {"url": URL_CSV, "base": base, "t": {k: t[k] for k in ("tous", "ete", "hiver", "compte", "so")},
+    # La vue par défaut est la liste officielle (A20 MTL-QC) ; le JS affiche les autres trajets sur demande.
+    visibles = [d for d in lignes if d["bloc"] == BLOC_OFFICIEL]
+    corps = "\n".join(_ligne_html(i + 1, d, t, base) for i, d in enumerate(visibles))
+    cfg = {"url": URL_CSV, "base": base, "t": {k: t[k] for k in ("tous", "ete", "hiver", "compte", "so", "hint_a20", "hint_autres")},
            "rows": _lignes_note(lignes, t), "heads": ENTETES_SOURCE, "cols": len(COLONNES)}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
     accueil = "/en/" if lang == "en" else "/"
@@ -396,10 +417,14 @@ def contenu_page(lang, lignes, hors=None):
           <button type="button" data-s="ete" aria-pressed="false">%(ete)s</button>
           <button type="button" data-s="hiver" aria-pressed="false">%(hiver)s</button>
         </div>
+        <div class="seg" role="group" aria-label="%(trajet)s">
+          <button type="button" data-r="a20" aria-pressed="true">%(a20)s</button>
+          <button type="button" data-r="autres" aria-pressed="false">%(autres)s</button>
+        </div>
         <input class="search" type="search" placeholder="%(cherche)s" aria-label="%(cherche)s">
         <span class="count" aria-live="polite">%(compte)s</span>
       </div>
-      <p class="hint">%(classement)s</p>
+      <p class="hint" id="route-hint">%(hint)s</p>
       <div class="scroll" tabindex="0">
         <table>
           <thead><tr>%(entetes)s</tr></thead>
@@ -424,7 +449,8 @@ def contenu_page(lang, lignes, hors=None):
         "donnees": esc(t["donnees"]), "donnees_href": esc(t["donnees_href"]),
         "defi": esc(t["defi"]), "titre": esc(t["titre"]), "lead": esc(t["lead"]),
         "saison": esc(t["saison"]), "tous": esc(t["tous"]), "ete": esc(t["ete"]), "hiver": esc(t["hiver"]),
-        "cherche": esc(t["cherche"]), "compte": esc(t["compte"] % len(lignes)), "classement": esc(t["classement"]),
+        "cherche": esc(t["cherche"]), "compte": esc(t["compte"] % len(visibles)), "hint": esc(t["hint_a20"]),
+        "trajet": esc(t["trajet"]), "a20": esc(t["a20"]), "autres": esc(t["autres"]),
         "entetes": entetes, "corps": corps, "aucun": esc(t["aucun"]), "notes_titre": esc(t["notes_titre"]),
         "notes": notes, "url_vue": t["donnees_href"], "source": esc(t["source"]),
         "hors": _bloc_hors(lang, hors or [], base), "cfg": cfg_json, "js": JS}
@@ -694,7 +720,7 @@ def contenu_fiche(lang, essai, lies, articles, simulateur):
     base = base_fiches(lang)
     accueil = "/en/" if lang == "en" else "/"
     nom = nom_vehicule(essai)
-    index = base
+    index = base + ("" if essai.get("bloc") == BLOC_OFFICIEL else "#autres")
     lignes = []
     for libelle, valeur in mesures_affichees(essai, lang):
         lignes.append("<tr><th scope=\"row\">%s</th><td>%s</td></tr>" % (esc(libelle), esc(valeur)))
