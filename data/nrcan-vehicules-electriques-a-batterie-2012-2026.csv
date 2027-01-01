@@ -1249,3 +1249,230 @@ Année modèle,Marque,Modèle,Catégorie de véhicule,Moteur (kW),Transmission,T
 2026,Volvo,"EX30 Cross Country (19"" Wheels)",Véhicule utilitaire sport : petit,315,A1,B,19.8,22.9,21.2,2.2,2.6,2.4,365,0,10,10,8
 2026,Volvo,EX40,Véhicule utilitaire sport : petit,185,A1,B,17.7,22.2,19.7,2.0,2.5,2.2,476,0,10,10,8
 2026,Volvo,EX40 Twin,Véhicule utilitaire sport : petit,300,A1,B,20.4,24.8,22.4,2.3,2.8,2.5,418,0,10,10,8
+2027,Audi,A6 e-tron quattro,Grande berline,315,A1,B,19.2,20.7,19.9,2.2,2.3,2.2,526,0,10,10,12
+2027,Audi,A6 e-tron quattro ultra,Grande berline,315,A1,B,17.3,18.5,17.9,1.9,2.1,2.0,579,0,10,10,12
+2027,Audi,"Q6 e-tron quattro (19"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,19.1,21.8,20.3,2.1,2.4,2.3,523,0,10,10,12
+2027,Audi,"Q6 e-tron quattro (20"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,20.4,23.5,21.8,2.3,2.6,2.5,484,0,10,10,12
+2027,Audi,"Q6 e-tron quattro (21"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,20.7,23.9,22.2,2.3,2.7,2.5,475,0,10,10,12
+2027,Audi,"Q6 Sportback e-tron quattro (19"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,19.1,21.8,20.3,2.1,2.4,2.3,523,0,10,10,12
+2027,Audi,"Q6 Sportback e-tron quattro (20"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,20.4,23.5,21.8,2.3,2.6,2.5,484,0,10,10,12
+2027,Audi,"Q6 Sportback e-tron quattro (21"" Wheels)",Véhicule utilitaire sport : ordinaire,315,A1,B,20.7,23.9,22.2,2.3,2.7,2.5,475,0,10,10,12
+2027,Audi,RS e-tron GT performance,Compacte,550,A1,B,24.5,25.5,25.0,2.8,2.9,2.8,447,0,10,10,15.5
+2027,Audi,"S e-tron GT (20"" Wheels)",Compacte,435,A1,B,23.0,23.9,23.4,2.6,2.7,2.6,483,0,10,10,15.5
+2027,Audi,"S e-tron GT (21"" Wheels)",Compacte,435,A1,B,23.4,24.5,23.9,2.6,2.8,2.7,473,0,10,10,15.5
+2027,Audi,"S6 e-tron (20"" Wheels)",Grande berline,370,A1,B,19.8,20.9,20.3,2.2,2.3,2.3,525,0,10,10,12
+2027,Audi,"S6 e-tron (21"" Wheels)",Grande berline,370,A1,B,20.4,21.7,21.0,2.3,2.4,2.4,500,0,10,10,12
+2027,Audi,"SQ6 e-tron (20"" Wheels)",Véhicule utilitaire sport : ordinaire,360,A1,B,21.7,24.1,22.8,2.4,2.7,2.6,459,0,10,10,12
+2027,Audi,"SQ6 e-tron (21"" Wheels)",Véhicule utilitaire sport : ordinaire,360,A1,B,23.5,26.2,24.7,2.6,2.9,2.8,423,0,10,10,12
+2027,Audi,"SQ6 Sportback e-tron (20"" Wheels)",Véhicule utilitaire sport : ordinaire,360,A1,B,21.7,24.1,22.8,2.4,2.7,2.6,459,0,10,10,12
+2027,Audi,"SQ6 Sportback e-tron (21"" Wheels)",Véhicule utilitaire sport : ordinaire,360,A1,B,23.5,26.2,24.7,2.6,2.9,2.8,423,0,10,10,12
+2027,BMW,"i5 xDrive40 Sedan (19"" Wheels)",Compacte,290,A1,B,20.7,21.3,21.0,2.3,2.4,2.4,455,0,10,10,8
+2027,BMW,"i5 xDrive40 Sedan (20"" Wheels)",Compacte,290,A1,B,21.3,22.3,21.8,2.4,2.5,2.4,439,0,10,10,8
+2027,BMW,"i5 xDrive40 Sedan (21"" Wheels)",Compacte,290,A1,B,22.1,23.4,22.7,2.5,2.6,2.5,422,0,10,10,8
+2027,BMW,"i5 M60 xDrive Sedan (19"" Wheels)",Compacte,442,A1,B,21.0,21.4,21.2,2.4,2.4,2.4,446,0,10,10,8
+2027,BMW,"i5 M60 xDrive Sedan (20"" Wheels)",Compacte,442,A1,B,21.8,22.8,22.3,2.5,2.6,2.5,428,0,10,10,8
+2027,BMW,"i5 M60 xDrive Sedan (21"" Wheels)",Compacte,442,A1,B,22.7,23.5,23.1,2.5,2.6,2.6,417,0,10,10,8
+2027,BMW,"i7 xDrive60 Sedan (20"" Summer Tires)",Grande berline,400,A1,B,23.0,22.3,22.7,2.6,2.5,2.5,583,0,10,10,11
+2027,BMW,"i7 xDrive60 Sedan (20"" All-Season Tires)",Grande berline,400,A1,B,23.9,23.8,23.8,2.7,2.7,2.7,554,0,10,10,11
+2027,BMW,"i7 xDrive60 Sedan (21"" Summer Tires)",Grande berline,400,A1,B,24.0,23.5,23.8,2.7,2.6,2.7,560,0,10,10,11
+2027,BMW,"i7 xDrive60 Sedan (21"" All-Season Tires)",Grande berline,400,A1,B,23.9,23.8,23.8,2.7,2.7,2.7,554,0,10,10,11
+2027,BMW,"iX3 50 xDrive (20"" Summer Tires)",Véhicule utilitaire sport : ordinaire,345,A1,B,16.7,19.0,17.7,1.9,2.1,2.0,698,0,10,10,8
+2027,BMW,"iX3 50 xDrive (20"" All-Season Tires)",Véhicule utilitaire sport : ordinaire,345,A1,B,19.7,21.7,20.6,2.2,2.4,2.3,616,0,10,10,8
+2027,BMW,"iX3 50 xDrive (21"" Summer Tires)",Véhicule utilitaire sport : ordinaire,345,A1,B,18.7,21.3,19.9,2.1,2.4,2.2,641,0,10,10,8
+2027,BMW,"iX3 50 xDrive (21"" All-Season Tires)",Véhicule utilitaire sport : ordinaire,345,A1,B,18.9,21.4,20.0,2.1,2.4,2.2,642,0,10,10,8
+2027,BMW,"iX3 50 xDrive (22"" Summer Tires)",Véhicule utilitaire sport : ordinaire,345,A1,B,18.9,21.7,20.2,2.1,2.4,2.3,631,0,10,10,8
+2027,Cadillac,CELESTIQ,Familiale : intermédiaire,440,A1,B,24.8,27.3,25.9,2.8,3.1,2.9,488,0,10,10,8
+2027,Cadillac,LYRIQ (11.5 kW Charger),Véhicule utilitaire sport : petit,255,A1,B,20.9,25.3,22.9,2.4,2.8,2.6,525,0,10,10,11.2
+2027,Cadillac,LYRIQ (19.2 kW Charger),Véhicule utilitaire sport : petit,255,A1,B,20.9,25.3,22.9,2.4,2.8,2.6,525,0,10,10,7
+2027,Cadillac,LYRIQ AWD (11.5 kW Charger),Véhicule utilitaire sport : petit,375,A1,B,21.4,26.3,23.6,2.4,2.9,2.7,513,0,10,10,11.2
+2027,Cadillac,LYRIQ AWD (19.2 kW Charger),Véhicule utilitaire sport : petit,375,A1,B,22.6,27.2,24.7,2.5,3.1,2.8,488,0,10,10,7
+2027,Cadillac,LYRIQ-V (11.5 kW Charger),Véhicule utilitaire sport : petit,375,A1,B,24.0,29.2,26.3,2.7,3.3,3.0,459,0,10,10,11.2
+2027,Cadillac,LYRIQ-V (19.2 kW Charger),Véhicule utilitaire sport : petit,375,A1,B,24.0,29.2,26.3,2.7,3.3,3.0,459,0,10,10,7
+2027,Cadillac,OPTIQ (11.5 kW Charger),Véhicule utilitaire sport : ordinaire,210,A1,B,17.8,22.5,19.9,2.0,2.5,2.2,510,0,10,10,9.5
+2027,Cadillac,OPTIQ (19.2 kW Charger),Véhicule utilitaire sport : ordinaire,210,A1,B,17.8,22.5,19.9,2.0,2.5,2.2,510,0,10,10,5.9
+2027,Cadillac,OPTIQ AWD (11.5 kW Charger),Véhicule utilitaire sport : ordinaire,345,A1,B,19.0,23.8,21.1,2.1,2.7,2.4,488,0,10,10,9.5
+2027,Cadillac,OPTIQ AWD (19.2 kW Charger),Véhicule utilitaire sport : ordinaire,345,A1,B,19.0,23.8,21.1,2.1,2.7,2.4,488,0,10,10,5.9
+2027,Cadillac,OPTIQ-V (11.5 kW Charger),Véhicule utilitaire sport : ordinaire,345,A1,B,20.3,25.8,22.8,2.3,2.9,2.6,447,0,10,10,9.5
+2027,Cadillac,OPTIQ-V (19.2 kW Charger),Véhicule utilitaire sport : ordinaire,345,A1,B,22.7,28.3,25.2,2.6,3.2,2.8,402,0,10,10,5.9
+2027,Cadillac,VISTIQ (11.5 kW Charger),Véhicule utilitaire sport : ordinaire,375,A1,B,22.5,26.9,24.4,2.5,3.0,2.7,491,0,10,10,11.2
+2027,Cadillac,VISTIQ (19.2 kW Charger),Véhicule utilitaire sport : ordinaire,375,A1,B,22.5,26.9,24.4,2.5,3.0,2.7,483,0,10,10,7
+2027,Chevrolet,Blazer EV LT/RS AWD,Véhicule utilitaire sport : petit,247,A1,B,20.5,24.2,22.2,2.3,2.7,2.5,455,0,10,10,9.5
+2027,Chevrolet,Blazer EV SS AWD,Véhicule utilitaire sport : petit,375,A1,B,22.7,27.1,24.7,2.5,3.0,2.8,486,0,10,10,11.2
+2027,Chevrolet,Bolt,Familiale : petite,180,A1,B,15.6,19.8,17.5,1.8,2.2,2.0,422,0,10,10,6.8
+2027,Chevrolet,Equinox EV,Véhicule utilitaire sport : petit,180,A1,B,17.9,21.0,19.3,2.0,2.4,2.2,513,0,10,10,9.5
+2027,Chevrolet,Equinox EV AWD,Véhicule utilitaire sport : petit,247,A1,B,18.8,22.1,20.3,2.1,2.5,2.3,494,0,10,10,9.5
+2027,Chevrolet,Silverado EV LT Extended Range,Camionnette : ordinaire,585,A1,B,29.0,35.1,31.8,3.3,3.9,3.6,637,0,10,10,18.6
+2027,Chevrolet,Silverado EV WT Extended Range,Camionnette : ordinaire,585,A1,B,26.9,33.2,29.7,3.0,3.7,3.3,682,0,10,10,11.5
+2027,Chevrolet,Silverado EV WT Max Range,Camionnette : ordinaire,585,A1,B,27.8,34.3,30.7,3.1,3.9,3.5,793,0,10,10,13.8
+2027,Dodge,Charger Daytona R/T AWD 245/55ZR18,Grande berline,370,A1,B,23.7,26.4,24.9,2.7,3.0,2.8,423,0,10,10,10
+2027,Dodge,Charger Daytona R/T AWD 255/45R20,Grande berline,370,A1,B,21.0,23.4,22.1,2.4,2.6,2.5,475,0,10,10,10
+2027,Dodge,Charger Daytona R/T AWD 275/40R20,Grande berline,370,A1,B,24.0,26.7,25.2,2.7,3.0,2.8,415,0,10,10,10
+2027,Dodge,Charger Daytona R/T AWD 305/35ZR20,Grande berline,370,A1,B,22.6,26.4,24.3,2.5,3.0,2.7,430,0,10,10,10
+2027,Dodge,Charger Daytona Scat Pack AWD 305/35ZR20,Grande berline,500,A1,B,22.6,26.4,24.3,2.5,3.0,2.7,430,0,10,10,10
+2027,Dodge,Charger Daytona Scat Pack AWD 325/35ZR20 Rear,Grande berline,500,A1,B,25.4,28.8,27.0,2.9,3.2,3.0,388,0,10,10,10
+2027,Dodge,Charger Daytona Scat Pack AWD 325/35ZR20 Rear 3S,Grande berline,500,A1,B,27.3,30.9,29.0,3.1,3.5,3.3,359,0,10,10,10
+2027,FIAT,500e,Minicompacte,87,A1,B,17.4,20.9,19.0,2.0,2.4,2.1,227,0,10,10,6.2
+2027,Ford,Mustang Mach-E Extended Range AWD,Véhicule utilitaire sport : petit,276,A1,B,19.1,21.7,20.3,2.1,2.4,2.3,483,0,10,10,9.7
+2027,Ford,Mustang Mach-E Trail Extended Range AWD,Véhicule utilitaire sport : petit,276,A1,B,21.9,24.9,23.3,2.5,2.8,2.6,426,0,10,10,9.7
+2027,Ford,Mustang Mach-E GT,Véhicule utilitaire sport : petit,358,A1,B,22.5,25.5,23.9,2.5,2.9,2.7,435,0,10,10,9.9
+2027,Ford,Mustang Mach-E Rally,Véhicule utilitaire sport : petit,358,A1,B,23.4,26.8,25.0,2.6,3.0,2.8,410,0,10,10,10
+2027,Genesis,GV60 Performance AWD,Véhicule utilitaire sport : petit,320,A1,B,21.7,25.5,23.3,2.4,2.8,2.6,406,0,10,10,7.2
+2027,Genesis,GV60 Magma,Véhicule utilitaire sport : petit,454,A1,B,24.9,29.2,26.7,2.8,3.3,3.0,357,0,10,10,7
+2027,Genesis,Electrified GV70,Véhicule utilitaire sport : petit,320,A1,B,21.7,25.0,23.2,2.4,2.8,2.6,402,0,10,10,9
+2027,GMC,Sierra EV Elevation Extended Range,Camionnette : ordinaire,585,A1,B,29.0,35.1,31.8,3.3,3.9,3.6,637,0,10,10,18.6
+2027,Hyundai,IONIQ 5 Long Range,Véhicule utilitaire sport : petit,168,A1,B,15.2,18.9,16.9,1.7,2.1,1.9,504,0,10,10,8.2
+2027,Hyundai,"IONIQ 5 Long Range AWD (19"" Wheels)",Véhicule utilitaire sport : petit,239,A1,B,18.3,22.3,20.1,2.1,2.5,2.3,463,0,10,10,8.9
+2027,Hyundai,IONIQ 5 N,Véhicule utilitaire sport : petit,478,A1,B,24.9,29.2,26.7,2.8,3.3,3.0,356,0,10,10,8.7
+2027,Hyundai,IONIQ 6 N,Intermédiaire,478,A1,B,22.4,25.5,23.6,2.5,2.9,2.7,394,0,10,10,9.1
+2027,Hyundai,IONIQ 9 AWD,Véhicule utilitaire sport : ordinaire,226,A1,B,22.0,26.1,23.8,2.5,2.9,2.7,515,0,10,10,11.8
+2027,Hyundai,IONIQ 9 AWD Performance,Véhicule utilitaire sport : ordinaire,315,A1,B,23.2,26.5,24.7,2.6,3.0,2.8,500,0,10,10,12.1
+2027,Hyundai,Kona Electric,Véhicule utilitaire sport : petit,150,A1,B,16.3,20.3,18.1,1.8,2.3,2.0,420,0,10,10,6.7
+2027,Jaecoo,ET,Véhicule utilitaire sport : ordinaire,353,A1,B,22.9,26.0,24.3,2.6,2.9,2.7,443,0,10,10,15.5
+2027,Kia,EV3 Light,Véhicule utilitaire sport : petit,150,A1,B,16.4,20.5,18.0,1.9,2.3,2.0,356,0,10,10,6.2
+2027,Kia,EV3 Wind,Véhicule utilitaire sport : petit,150,A1,B,16.2,20.5,18.0,1.8,2.3,2.0,517,0,10,10,8.8
+2027,Kia,EV3 Land,Véhicule utilitaire sport : petit,150,A1,B,16.2,20.5,18.0,1.8,2.3,2.0,517,0,10,10,8.8
+2027,Kia,EV3 GT-Line,Véhicule utilitaire sport : petit,150,A1,B,16.2,20.5,18.0,1.8,2.3,2.0,517,0,10,10,8.8
+2027,Kia,EV3 GT-Line Limited,Véhicule utilitaire sport : petit,150,A1,B,16.2,20.5,18.0,1.8,2.3,2.0,517,0,10,10,8.8
+2027,Kia,EV3 Wind AWD,Véhicule utilitaire sport : petit,195,A1,B,19.3,21.7,20.5,2.1,2.5,2.3,451,0,10,10,7.9
+2027,Kia,EV3 Land AWD,Véhicule utilitaire sport : petit,195,A1,B,19.3,21.7,20.5,2.1,2.5,2.3,451,0,10,10,7.9
+2027,Kia,EV3 GT-Line AWD,Véhicule utilitaire sport : petit,195,A1,B,19.3,21.7,20.5,2.1,2.5,2.3,451,0,10,10,7.9
+2027,Kia,EV3 GT-Line Limited AWD,Véhicule utilitaire sport : petit,195,A1,B,19.3,21.7,20.5,2.1,2.5,2.3,451,0,10,10,7.9
+2027,Kia,EV3 GT AWD,Véhicule utilitaire sport : petit,215,A1,B,18.6,22.4,20.5,2.1,2.5,2.3,451,0,10,10,8.8
+2027,Kia,EV4 Light,Intermédiaire,150,A1,B,15.5,18.6,16.8,1.8,2.1,1.9,391,0,10,10,5.9
+2027,Kia,EV4 Wind,Intermédiaire,150,A1,B,15.5,18.0,16.8,1.8,2.0,1.9,552,0,10,10,8.1
+2027,Kia,EV4 Wind Premium,Intermédiaire,150,A1,B,16.8,19.9,18.0,1.9,2.2,2.0,515,0,10,10,8.1
+2027,Kia,EV4 GT-Line,Intermédiaire,150,A1,B,18.0,20.5,19.3,2.0,2.3,2.1,488,0,10,10,9.1
+2027,Kia,EV4 GT-Line Limited,Intermédiaire,150,A1,B,18.0,20.5,19.3,2.0,2.3,2.1,488,0,10,10,9.1
+2027,Kia,EV4 Wind AWD,Intermédiaire,195,A1,B,18.0,19.9,18.6,2.0,2.3,2.1,488,0,10,10,8.9
+2027,Kia,EV4 Wind Premium AWD,Intermédiaire,195,A1,B,18.0,19.9,18.6,2.0,2.3,2.1,488,0,10,10,8.9
+2027,Kia,EV4 GT-Line AWD,Intermédiaire,195,A1,B,19.3,21.1,19.9,2.2,2.4,2.3,463,0,10,10,9.1
+2027,Kia,EV4 GT-Line Limited AWD,Intermédiaire,195,A1,B,19.3,21.1,19.9,2.2,2.4,2.3,463,0,10,10,9.1
+2027,Kia,EV4 GT AWD,Intermédiaire,215,A1,B,20.5,22.4,21.1,2.3,2.5,2.4,431,0,10,10,9
+2027,Kia,EV5 Wind,Véhicule utilitaire sport : petit,160,A1,B,17.7,22.0,19.6,2.0,2.5,2.2,457,0,10,10,8.5
+2027,Kia,EV5 Land,Véhicule utilitaire sport : petit,160,A1,B,17.7,22.0,19.6,2.0,2.5,2.2,457,0,10,10,8.5
+2027,Kia,EV5 GT-Line,Véhicule utilitaire sport : petit,160,A1,B,17.7,22.0,19.6,2.0,2.5,2.2,457,0,10,10,8.5
+2027,Kia,EV5 GT-Line Limited,Véhicule utilitaire sport : petit,160,A1,B,17.7,22.0,19.6,2.0,2.5,2.2,457,0,10,10,8.5
+2027,Kia,EV5 Wind AWD,Véhicule utilitaire sport : petit,195,A1,B,18.4,22.5,20.2,2.1,2.5,2.3,439,0,10,10,8.5
+2027,Kia,EV5 Land AWD,Véhicule utilitaire sport : petit,195,A1,B,18.4,22.5,20.2,2.1,2.5,2.3,439,0,10,10,8.5
+2027,Kia,EV5 GT-Line AWD,Véhicule utilitaire sport : petit,195,A1,B,18.4,22.5,20.2,2.1,2.5,2.3,439,0,10,10,8.5
+2027,Kia,EV5 GT-Line Limited AWD,Véhicule utilitaire sport : petit,195,A1,B,18.4,22.5,20.2,2.1,2.5,2.3,439,0,10,10,8.5
+2027,Kia,EV5 GT AWD,Véhicule utilitaire sport : petit,225,A1,B,21.1,24.2,22.4,2.4,2.7,2.5,402,0,10,10,8.6
+2027,Kia,EV9 Light,Véhicule utilitaire sport : ordinaire,160,A1,B,21.1,27.3,23.6,2.3,3.1,2.7,370,0,10,10,8.1
+2027,Kia,EV9 Wind,Véhicule utilitaire sport : ordinaire,149,A1,B,21.1,26.7,23.6,2.4,3.0,2.6,491,0,10,10,10.7
+2027,Kia,EV9 Land AWD,Véhicule utilitaire sport : ordinaire,282,A1,B,22.4,28.0,24.9,2.5,3.1,2.8,455,0,10,10,10.7
+2027,Kia,EV9 Land AWD GT-Line,Véhicule utilitaire sport : ordinaire,282,A1,B,23.0,29.2,25.5,2.6,3.3,2.9,451,0,10,10,10.5
+2027,Kia,EV9 GT,Véhicule utilitaire sport : ordinaire,374,A1,B,24.9,29.2,26.7,2.8,3.3,3.0,418,0,10,10,10.8
+2027,Kia,PV5,Fourgon : cargaison,120,A1,B,18.0,24.2,21.1,2.0,2.7,2.4,386,0,10,10,7.6
+2027,Lexus,"ES 350e (19"" Wheels)",Intermédiaire,167,A1,B,16.1,18.4,17.2,1.8,2.1,1.9,481,0,10,10,8
+2027,Lexus,"ES 350e (21"" Wheels)",Intermédiaire,167,A1,B,16.2,18.7,17.3,1.8,2.1,1.9,470,0,10,10,8
+2027,Lexus,"ES 500e AWD (19"" Wheels)",Intermédiaire,255,A1,B,17.5,19.4,18.4,2.0,2.2,2.1,444,0,10,10,8
+2027,Lexus,"ES 500e AWD (21"" Wheels)",Intermédiaire,255,A1,B,17.7,19.9,18.7,2.0,2.2,2.1,438,0,10,10,8
+2027,Lexus,RZ 350e,Véhicule utilitaire sport : petit,165,A1,B,15.8,18.5,17.0,1.8,2.1,1.9,478,0,10,10,8
+2027,Lexus,"RZ 450e AWD (18"" Wheels)",Véhicule utilitaire sport : petit,230,A1,B,18.0,21.1,19.4,2.0,2.4,2.2,418,0,10,10,8
+2027,Lexus,"RZ 450e AWD (20"" Wheels)",Véhicule utilitaire sport : petit,230,A1,B,18.2,21.3,19.6,2.0,2.4,2.2,415,0,10,10,8
+2027,Lexus,RZ 550e AWD,Véhicule utilitaire sport : petit,300,A1,B,20.5,23.9,22.0,2.3,2.7,2.5,369,0,10,10,8
+2027,Lexus,TZ 450e Standard Range,Véhicule utilitaire sport : petit,230,A1,B,18.4,21.4,19.8,2.1,2.4,2.2,410,0,10,10,8
+2027,Lexus,TZ 450e Long Range Luxury,Véhicule utilitaire sport : petit,230,A1,B,19.5,21.8,20.6,2.2,2.5,2.3,504,0,10,10,11
+2027,Lexus,TZ 450e Long Range Executive,Véhicule utilitaire sport : petit,230,A1,B,21.6,24.8,23.0,2.4,2.8,2.6,451,0,10,10,11
+2027,Lotus,Eletre S Long Range,Véhicule utilitaire sport : ordinaire,450,A1,B,27.1,28.1,27.5,3.0,3.2,3.1,467,0,10,10,18
+2027,Lotus,Eletre S Performance,Véhicule utilitaire sport : ordinaire,450,A1,B,28.0,28.8,28.4,3.2,3.2,3.2,460,0,10,10,18
+2027,Lotus,Eletre R Long Range,Véhicule utilitaire sport : ordinaire,675,A2,B,29.0,29.8,29.4,3.3,3.4,3.3,436,0,10,10,18
+2027,Lotus,Eletre R Performance,Véhicule utilitaire sport : ordinaire,675,A2,B,30.1,30.7,30.4,3.4,3.4,3.4,422,0,10,10,18
+2027,Mercedes-Benz,AMG GT 53 4-Door Coupe,Grande berline,400,A1,B,19.4,18.9,19.2,2.2,2.1,2.2,565,0,10,10,13
+2027,Mercedes-Benz,AMG GT 55 4-Door Coupe,Grande berline,600,A1,B,20.6,21.2,20.9,2.3,2.4,2.3,515,0,10,10,13
+2027,Mercedes-Benz,AMG GT 63 4-Door Coupe,Grande berline,860,A1,B,20.6,21.2,20.9,2.3,2.4,2.3,515,0,10,10,13
+2027,Mercedes-Benz,CLA 250+ Electric Sedan,Compacte,200,A2,B,18.7,19.9,19.2,2.1,2.2,2.2,510,0,10,10,10.5
+2027,Mercedes-Benz,"CLA 250+ Electric Sedan (17"" Summer Tires)",Compacte,200,A2,B,16.4,16.9,16.6,1.9,1.9,1.9,602,0,10,10,10.5
+2027,Mercedes-Benz,CLA 350 4MATIC Electric Sedan,Compacte,260,A2,B,17.4,18.2,17.7,2.0,2.0,2.0,502,0,10,10,10.5
+2027,Mercedes-Benz,EQE 320+ SUV,Familiale : intermédiaire,215,A1,B,21.3,24.0,22.5,2.4,2.7,2.5,486,0,10,10,11.5
+2027,Mercedes-Benz,EQE 320 4MATIC SUV,Familiale : intermédiaire,215,A1,B,25.0,26.9,25.9,2.8,3.0,2.9,407,0,10,10,10.75
+2027,Mercedes-Benz,EQS 400 4MATIC SUV,Véhicule utilitaire sport : ordinaire,265,A1,B,26.1,27.0,26.5,2.9,3.0,3.0,502,0,10,10,14
+2027,Mercedes-Benz,EQS 450+ Sedan,Grande berline,265,A2,B,17.5,17.2,17.4,2.0,1.9,1.9,752,0,10,10,15
+2027,Mercedes-Benz,EQS 500 4MATIC Sedan,Grande berline,350,A2,B,18.7,18.1,18.4,2.1,2.0,2.1,713,0,10,10,15
+2027,Mercedes-Benz,EQS 550 4MATIC SUV,Véhicule utilitaire sport : ordinaire,400,A1,B,25.6,26.9,26.2,2.9,3.0,2.9,510,0,10,10,14
+2027,Mercedes-Benz,EQS 580 4MATIC Sedan,Grande berline,430,A2,B,18.8,18.4,18.6,2.1,2.1,2.1,698,0,10,10,15
+2027,Mercedes-Benz,G 580 Electric SUV,Véhicule utilitaire sport : ordinaire,438,A2,B,27.1,32.9,29.7,3.0,3.7,3.3,401,0,10,10,13.75
+2027,Mercedes-Benz,"GLB 250+ Electric SUV (18"" Summer Tires)",Familiale : intermédiaire,165,A2,B,17.9,20.0,18.9,2.0,2.2,2.1,528,0,10,10,10.5
+2027,Mercedes-Benz,"GLB 250+ Electric SUV (19"" All-Season Tires)",Familiale : intermédiaire,165,A2,B,20.5,23.4,21.8,2.3,2.6,2.4,460,0,10,10,10.5
+2027,Mercedes-Benz,GLB 350 4MATIC Electric SUV,Familiale : intermédiaire,260,A2,B,21.3,23.2,22.2,2.4,2.6,2.5,454,0,10,10,10.5
+2027,Mercedes-Benz,"GLC 400 4MATIC Electric SUV (20"" Summer Tires)",Familiale : intermédiaire,360,A1,B,18.9,20.3,19.5,2.1,2.3,2.2,565,0,10,10,12
+2027,Mercedes-Benz,"GLC 400 4MATIC Electric SUV (20"" All-Season Tires)",Familiale : intermédiaire,360,A1,B,19.8,21.3,20.5,2.2,2.4,2.3,533,0,10,10,12
+2027,MINI,"Countryman SE ALL4 (18"" Wheels)",Véhicule utilitaire sport : petit,230,A1,B,20.7,22.5,21.5,2.3,2.5,2.4,348,0,10,10,7
+2027,MINI,"Countryman SE ALL4 (19"" Wheels)",Véhicule utilitaire sport : petit,230,A1,B,20.8,22.7,21.7,2.3,2.6,2.4,344,0,10,10,7
+2027,MINI,Countryman SE ALL4 Untamed,Véhicule utilitaire sport : petit,230,A1,B,22.1,24.2,23.0,2.5,2.7,2.6,325,0,10,10,7
+2027,Nissan,ARIYA SV,Véhicule utilitaire sport : petit,160,A1,B,19.9,23.1,21.4,2.2,2.6,2.4,341,0,10,10,11
+2027,Nissan,ARIYA SV+ e-4ORCE,Véhicule utilitaire sport : petit,290,A1,B,24.3,25.8,25.0,2.7,2.9,2.8,406,0,10,10,15
+2027,Nissan,ARIYA Platinum+ e-4ORCE,Véhicule utilitaire sport : petit,290,A1,B,24.6,26.7,25.5,2.8,3.0,2.9,394,0,10,10,14
+2027,Nissan,LEAF S,Familiale : petite,130,A1,B,16.0,19.2,17.4,1.8,2.2,2.0,341,0,10,10,9
+2027,Nissan,LEAF S+,Familiale : petite,160,A1,B,16.0,18.8,17.3,1.8,2.1,1.9,488,0,10,10,7
+2027,Nissan,LEAF SV+,Familiale : petite,160,A1,B,17.1,19.9,18.4,1.9,2.2,2.1,463,0,10,10,7
+2027,Nissan,LEAF PLATINUM+,Familiale : petite,160,A1,B,19.1,21.9,20.3,2.1,2.5,2.3,417,0,10,10,7
+2027,Polestar,"3 Rear Motor (20"" Wheels)",Véhicule utilitaire sport : ordinaire,245,A1,B,20.5,23.9,22.1,2.3,2.7,2.5,460,0,10,10,10
+2027,Polestar,"3 Rear Motor (21"" Wheels)",Véhicule utilitaire sport : ordinaire,245,A1,B,20.0,23.5,21.6,2.2,2.6,2.4,468,0,10,10,10
+2027,Polestar,"3 Dual Motor (20"" Wheels)",Véhicule utilitaire sport : ordinaire,400,A1,B,22.4,25.1,23.6,2.5,2.8,2.7,496,0,10,10,11
+2027,Polestar,"3 Dual Motor (21"" Wheels)",Véhicule utilitaire sport : ordinaire,400,A1,B,22.1,24.9,23.3,2.5,2.8,2.6,502,0,10,10,11
+2027,Polestar,"3 Dual Motor (22"" Wheels)",Véhicule utilitaire sport : ordinaire,400,A1,B,24.5,27.4,25.8,2.8,3.1,2.9,452,0,10,10,11
+2027,Polestar,"3 Performance (22"" Wheels)",Véhicule utilitaire sport : ordinaire,500,A1,B,24.5,27.4,25.8,2.8,3.1,2.9,452,0,10,10,11
+2027,Polestar,4 Long Range Single Motor,Véhicule utilitaire sport : ordinaire,200,A1,B,21.1,23.0,21.7,2.4,2.6,2.5,499,0,10,10,11
+2027,Polestar,4 Long Range Dual Motor,Véhicule utilitaire sport : ordinaire,400,A1,B,23.6,26.1,24.9,2.6,2.9,2.8,451,0,10,10,11
+2027,Polestar,4 Long Range Dual Motor Performance,Véhicule utilitaire sport : ordinaire,400,A1,B,26.1,28.6,27.3,2.9,3.2,3.1,410,0,10,10,11
+2027,Rivian,"R1S Premium (20"" Wheels)",Véhicule utilitaire sport : ordinaire,418,A1,B,24.6,29.1,26.6,2.8,3.3,3.0,483,0,10,10,12
+2027,Rivian,"R1S Premium (20"" Wheels AT)",Véhicule utilitaire sport : ordinaire,418,A1,B,25.6,30.0,27.6,2.9,3.4,3.1,465,0,10,10,12
+2027,Rivian,"R1S Premium (22"" Wheels)",Véhicule utilitaire sport : ordinaire,418,A1,B,22.3,27.3,24.5,2.5,3.1,2.8,529,0,10,10,12
+2027,Rivian,"R1S Premium Long Range (20"" Wheels)",Véhicule utilitaire sport : ordinaire,418,A1,B,24.2,28.3,26.1,2.7,3.2,2.9,612,0,10,10,15
+2027,Rivian,"R1S Premium Long Range (20"" Wheels AT)",Véhicule utilitaire sport : ordinaire,418,A1,B,25.5,28.5,26.9,2.9,3.2,3.0,595,0,10,10,15
+2027,Rivian,"R1S Premium Long Range (22"" Wheels)",Véhicule utilitaire sport : ordinaire,418,A1,B,22.9,27.1,24.8,2.6,3.0,2.8,660,0,10,10,15
+2027,Rivian,"R1S Performance (20"" Wheels)",Véhicule utilitaire sport : ordinaire,634,A1,B,27.3,31.5,29.2,3.1,3.5,3.3,560,0,10,10,15
+2027,Rivian,"R1S Performance (20"" Wheels AT)",Véhicule utilitaire sport : ordinaire,634,A1,B,29.2,33.2,31.0,3.3,3.7,3.5,529,0,10,10,15
+2027,Rivian,"R1S Performance (22"" Wheels)",Véhicule utilitaire sport : ordinaire,634,A1,B,25.8,30.0,27.7,2.9,3.4,3.1,597,0,10,10,15
+2027,Rivian,"R1S Quad (20"" Wheels AT)",Véhicule utilitaire sport : ordinaire,764,A1,B,29.5,33.1,31.1,3.3,3.7,3.5,523,0,10,10,14
+2027,Rivian,"R1S Quad (22"" Wheels)",Véhicule utilitaire sport : ordinaire,764,A1,B,26.1,29.4,27.6,2.9,3.3,3.1,602,0,10,10,14
+2027,Rivian,"R1S Quad (22"" Wheels UHP)",Véhicule utilitaire sport : ordinaire,764,A1,B,27.8,31.4,29.4,3.1,3.5,3.3,544,0,10,10,14
+2027,Rivian,"R1T Premium (20"" Wheels)",Camionnette : ordinaire,418,A1,B,24.6,29.1,26.6,2.8,3.3,3.0,483,0,10,10,12
+2027,Rivian,"R1T Premium (20"" Wheels AT)",Camionnette : ordinaire,418,A1,B,25.6,30.0,27.6,2.9,3.4,3.1,465,0,10,10,12
+2027,Rivian,"R1T Premium (22"" Wheels)",Camionnette : ordinaire,418,A1,B,22.3,27.3,24.5,2.5,3.1,2.8,529,0,10,10,12
+2027,Rivian,"R1T Premium Long Range (20"" Wheels)",Camionnette : ordinaire,418,A1,B,24.2,28.3,26.1,2.7,3.2,2.9,612,0,10,10,15
+2027,Rivian,"R1T Premium Long Range (20"" Wheels AT)",Camionnette : ordinaire,418,A1,B,25.5,28.5,26.9,2.9,3.2,3.0,595,0,10,10,15
+2027,Rivian,"R1T Premium Long Range (22"" Wheels)",Camionnette : ordinaire,418,A1,B,22.5,26.1,24.1,2.5,2.9,2.7,676,0,10,10,15
+2027,Rivian,"R1T Performance (20"" Wheels)",Camionnette : ordinaire,634,A1,B,27.3,31.5,29.2,3.1,3.5,3.3,560,0,10,10,15
+2027,Rivian,"R1T Performance (20"" Wheels AT)",Camionnette : ordinaire,634,A1,B,29.2,33.2,31.0,3.3,3.7,3.5,529,0,10,10,15
+2027,Rivian,"R1T Performance (22"" Wheels)",Camionnette : ordinaire,634,A1,B,25.8,30.0,27.7,2.9,3.4,3.1,597,0,10,10,15
+2027,Rivian,"R1T Quad (20"" Wheels AT)",Camionnette : ordinaire,764,A1,B,29.5,33.1,31.1,3.3,3.7,3.5,523,0,10,10,14
+2027,Rivian,"R1T Quad (22"" Wheels)",Camionnette : ordinaire,764,A1,B,26.1,29.4,27.6,2.9,3.3,3.1,602,0,10,10,14
+2027,Rivian,"R1T Quad (22"" Wheels UHP)",Camionnette : ordinaire,764,A1,B,27.8,31.4,29.4,3.1,3.5,3.3,544,0,10,10,14
+2027,Rivian,"R2 Performance AWD (20"" Wheels AT)",Véhicule utilitaire sport : ordinaire,489,A1,B,19.3,23.5,21.2,2.2,2.6,2.4,494,0,10,10,9.5
+2027,Rivian,"R2 Performance AWD (21"" Wheels)",Véhicule utilitaire sport : ordinaire,489,A1,B,18.4,21.9,20.0,2.1,2.5,2.2,531,0,10,10,9.5
+2027,Rolls-Royce,"Spectre (22"" Wheels)",Compacte,442,A1,B,26.2,24.9,25.6,2.9,2.8,2.9,521,0,10,10,11
+2027,Rolls-Royce,"Spectre (23"" Wheels)",Compacte,442,A1,B,27.3,26.2,26.8,3.1,2.9,3.0,496,0,10,10,11
+2027,Rolls-Royce,"Black Badge Spectre (22"" Wheels)",Compacte,500,A1,B,26.2,24.9,25.6,2.9,2.8,2.9,521,0,10,10,11
+2027,Rolls-Royce,"Black Badge Spectre (23"" Wheels)",Compacte,500,A1,B,27.3,26.2,26.8,3.1,2.9,3.0,496,0,10,10,11
+2027,Subaru,Solterra AWD,Véhicule utilitaire sport : petit,254,A1,B,17.0,20.5,18.5,1.9,2.3,2.1,439,0,10,10,8
+2027,Subaru,Trailseeker AWD,Véhicule utilitaire sport : petit,334,A1,B,16.8,20.0,18.2,1.9,2.2,2.0,446,0,10,10,8
+2027,Subaru,Uncharted,Véhicule utilitaire sport : petit,167,A1,B,13.7,17.2,15.3,1.5,1.9,1.7,399,0,10,10,6
+2027,Subaru,Uncharted Long Range,Véhicule utilitaire sport : petit,167,A1,B,15.0,17.8,16.2,1.7,2.0,1.8,496,0,10,10,8
+2027,Subaru,Uncharted AWD,Véhicule utilitaire sport : petit,254,A1,B,16.9,20.8,18.7,1.9,2.3,2.1,438,0,10,10,8
+2027,Tesla,Cybertruck Premium,Camionnette : ordinaire,449,A1,B,24.8,29.0,26.7,2.8,3.3,3.0,523,0,10,10,11.7
+2027,Tesla,Model 3 Premium-I,Intermédiaire,208,A1,B,14.6,16.1,15.3,1.6,1.8,1.7,463,0,10,10,8
+2027,Tesla,Model 3 Premium AWD-I,Intermédiaire,280,A1,B,15.7,17.3,16.4,1.8,1.9,1.8,570,0,10,10,8
+2027,Tesla,Model 3 Performance AWD,Intermédiaire,380,A1,B,17.9,19.8,18.8,2.0,2.2,2.1,509,0,10,10,8
+2027,Tesla,Model Y RWD-B,Véhicule utilitaire sport : petit,220,A1,B,14.6,16.3,15.4,1.6,1.8,1.7,463,0,10,10,8
+2027,Tesla,Model Y Premium AWD-B,Véhicule utilitaire sport : petit,296,A1,B,16.7,18.2,17.3,1.9,2.0,1.9,542,0,10,10,8
+2027,Tesla,Model Y Performance-B,Véhicule utilitaire sport : petit,380,A1,B,18.3,20.2,19.2,2.1,2.3,2.2,494,0,10,10,8
+2027,Toyota,bZ,Véhicule utilitaire sport : petit,125,A1,B,14.6,17.9,16.1,1.6,2.0,1.8,380,0,10,10,6
+2027,Toyota,bZ AWD,Véhicule utilitaire sport : petit,250,A1,B,15.8,19.1,17.3,1.8,2.1,1.9,468,0,10,10,8
+2027,Toyota,bZ Limited AWD,Véhicule utilitaire sport : petit,250,A1,B,17.0,20.5,18.6,1.9,2.3,2.1,436,0,10,10,8
+2027,Toyota,bZ Woodland AWD,Véhicule utilitaire sport : petit,280,A1,B,16.5,19.6,17.9,1.9,2.2,2.0,452,0,10,10,8
+2027,Toyota,bZ Woodland AWD (All-Terrain Tire),Véhicule utilitaire sport : petit,280,A1,B,17.9,20.8,19.2,2.0,2.3,2.2,418,0,10,10,8
+2027,Toyota,C-HR,Véhicule utilitaire sport : petit,167,A1,B,15.0,17.8,16.2,1.7,2.0,1.8,496,0,10,10,8
+2027,Toyota,"C-HR AWD (18"" Wheels)",Véhicule utilitaire sport : petit,255,A1,B,16.7,19.7,18.1,1.9,2.2,2.0,452,0,10,10,8
+2027,Toyota,"C-HR AWD (20"" Wheels)",Véhicule utilitaire sport : petit,255,A1,B,17.2,20.6,18.7,1.9,2.3,2.1,438,0,10,10,8
+2027,VinFast,VF8 ECO,Véhicule utilitaire sport : ordinaire,260,A1,B,27.3,30.5,28.7,3.1,3.4,3.2,412,0,10,10,12
+2027,VinFast,VF8 PLUS Performance,Véhicule utilitaire sport : ordinaire,300,A1,B,27.8,29.5,28.6,3.1,3.3,3.2,360,0,10,10,12
+2027,VinFast,VF9 ECO,Véhicule utilitaire sport : ordinaire,300,A1,B,27.2,30.2,28.6,3.1,3.4,3.2,518,0,10,10,15
+2027,VinFast ,VF9 PLUS,Véhicule utilitaire sport : ordinaire,300,A1,B,29.8,32.3,30.9,3.3,3.6,3.5,462,0,10,10,15
+2027,Volkswagen,ID. Buzz 4MOTION,Fourgonnette,250,A1,B,23.6,28.2,25.7,2.7,3.2,2.9,369,0,10,10,8.5
+2027,Volvo,EX30 P5 Long Range,Véhicule utilitaire sport : petit,200,A1,B,16.5,20.1,18.1,1.9,2.3,2.0,420,0,10,10,8
+2027,Volvo,EX30 P8 AWD,Véhicule utilitaire sport : petit,315,A1,B,17.8,21.1,19.3,2.0,2.4,2.2,402,0,10,10,8
+2027,Volvo,EX30 Cross Country P8 AWD,Véhicule utilitaire sport : petit,315,A1,B,19.8,22.9,21.2,2.2,2.6,2.4,365,0,10,10,8
+2027,Volvo,EX60 P10 AWD,Véhicule utilitaire sport : ordinaire,375,A1,B,18.0,20.5,18.6,2.0,2.3,2.1,531,0,10,10,9
+2027,Volvo,"EX60 P10 AWD (22"" Wheels)",Véhicule utilitaire sport : ordinaire,375,A1,B,19.2,21.4,20.2,2.2,2.4,2.3,502,0,10,10,9
