@@ -195,7 +195,8 @@ def charger_articles(lang="fr"):
         if a["meta"].get("brouillon", "").lower() in ("true", "oui", "1"):
             print("IGNORÉ  %s : brouillon: true" % chemin.name)
             continue
-        if FLAG in a["corps"] or FLAG in a["meta"].get("resume", ""):
+        if (FLAG in a["corps"] or FLAG in a["meta"].get("resume", "")
+                or FLAG in a["meta"].get("titre_seo", "") or FLAG in a["meta"].get("description_seo", "")):
             print("BLOQUÉ  %s : contient %s, à relire avant publication" % (chemin.name, FLAG))
             continue
         articles.append(a)
@@ -1136,8 +1137,10 @@ def page_article(a, index_html, lang, autre_existe):
         href_autre = "/blog/" if lang == "en" else "/en/blog/"
         alternates = []
     url = SITE + (chemin_en if lang == "en" else chemin_fr)
-    return gabarit_page(index_html, a["meta"]["titre"] + " | Plus de Millage",
-                        a["meta"].get("resume", ""), lang, 2, contenu, href_autre, alternates,
+    # titre_seo / description_seo : titre et meta description du document, distincts du h1 et des cartes.
+    titre_doc = a["meta"].get("titre_seo") or (a["meta"]["titre"] + " | Plus de Millage")
+    description_doc = a["meta"].get("description_seo") or a["meta"].get("resume", "")
+    return gabarit_page(index_html, titre_doc, description_doc, lang, 2, contenu, href_autre, alternates,
                         url, graph_article(a, lang, url), "article", image_article(a))
 
 
